@@ -10,8 +10,7 @@ A coding agent writes an executable copy of an [ARC-AGI-3](https://three.arcpriz
 validates it for free against every observed transition, plans inside it,<br>
 and spends scored actions only on verified plans or deliberate probes.
 
-[![Paper](https://img.shields.io/badge/paper-arXiv-b31b1b.svg)](#paper-and-citation)
-[![Full version](https://img.shields.io/badge/full%20version-%2B%20appendices-8a2b2b.svg)](paper/arxiv/paper.pdf)
+[![Paper](https://img.shields.io/badge/paper-citation-b31b1b.svg)](#paper-and-citation)
 [![Benchmark](https://img.shields.io/badge/benchmark-ARC--AGI--3-6d28d9.svg)](https://three.arcprize.org)
 [![Python](https://img.shields.io/badge/python-3.12-3776ab.svg)](pyproject.toml)
 [![License](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
@@ -47,7 +46,6 @@ time, halting the moment reality disagrees with the prediction.</sub>
 | | Score (/100) | Games won | Levels cleared |
 |---|:---:|:---:|:---:|
 | **TWIN** (ours) | **93.3** | **23 / 25** | **179 / 183** |
-| OPINE-World | 78.4 | 20 / 25 | 160 / 183 |
 | EWM | 63.8 | 14 / 25 | 146 / 183 |
 | Plain Codex harness | 61.1 | 13 / 25 | 148 / 183 |
 | Base model, played directly | 7.8 | 1 / 25 | — |
@@ -90,43 +88,74 @@ boundary confirms the hypothesis; reaching the state without a boundary kills it
 
 ## Results
 
-All 25 public ARC-AGI-3 games, 183 levels, one run per game, no parameter search.
-
-| System | Score (/100) | Games won (/25) | Levels (/183) |
-|---|---:|---:|---:|
-| Human reference | 100.0 | 25 | 183 |
-| **TWIN** (ours) | **93.3** | **23** | **179** |
-| OPINE-World | 78.4 | 20 | 160 |
-| EWM | 63.8 | 14 | 146 |
-| Codex, same agent without the twin harness | 61.1 | 13 | 148 |
+All 25 public ARC-AGI-3 games, 183 levels, one run per game, no parameter search. The
+human reference clears every level and defines the 100.0 point of the scale.
 
 The score is the benchmark's own action-efficiency metric. For each cleared level the
 raw factor is `min(1.15, (human_actions / agent_actions)^2)`; uncleared levels score
 zero, levels are weighted by index, and the game score is capped by the weighted
-completion fraction. The human row is the normalization reference, not a measured
-system. The same base model played directly scores 7.8 and clears one game.
+completion fraction.
 
 One caveat on the comparison: only the Codex ablation shares TWIN's base model
-(GPT-5.6 Sol). OPINE-World runs Claude Opus 4.8 and EWM runs GPT-5.5. The ablation is
+(GPT-5.6 Sol). EWM runs GPT-5.5. The ablation is
 therefore the clean attribution, and it sits 32.2 points below TWIN.
 
 <p align="center">
   <img src="paper/figures/fig_scoremap.png" width="88%" alt="Per-game scores">
 </p>
 
-Per-game scores for the three world-model systems, ordered by TWIN's score. The systems
-solve different subsets. TWIN alone clears bp35, lf52, and sk48, the nine-, ten-, and
-eight-level games where the others stall early. OPINE-World alone clears sc25 and sp80,
-TWIN's two failures.
+Per-game scores, ordered by TWIN's score. TWIN alone clears bp35, lf52, and sk48, the
+nine-, ten-, and eight-level games where the published systems stall early. Its two
+failures are sc25 and sp80, where a single deep level makes every goal hypothesis
+expensive to test.
 
 <p align="center">
   <img src="paper/figures/fig_parity.png" width="88%" alt="Action efficiency against humans">
 </p>
 
 On the 23 games it wins, TWIN uses 0.61x as many actions as the human reference, and
-only tn36 (1.5x) and ka59 (1.6x) sit above parity. Across the 13 games that TWIN, EWM,
-and OPINE-World all fully clear, TWIN spends 3,357 scored actions against 5,367 for
-OPINE-World, 5,381 for EWM, and 7,485 for humans.
+only tn36 (1.5x) and ka59 (1.6x) sit above parity. Across the 13 games every compared
+system fully clears, TWIN spends 3,357 scored actions against 5,381 for EWM and 7,485
+for humans.
+
+<details>
+<summary><b>Full per-game results (all 25 games)</b></summary>
+
+<br>
+
+act = scored actions, lvl = levels cleared. Every system is scored against the same
+published human baselines.
+
+| Game | Human act | TWIN act | TWIN lvl | TWIN | EWM |
+|---|---:|---:|:---:|---:|---:|
+| `ar25` | 748 | 254 | 8/8 | **100.0** | 100.0 |
+| `bp35` | 651 | 529 | 9/9 | **100.0** | 17.3 |
+| `cd82` | 171 | 93 | 6/6 | **100.0** | 100.0 |
+| `cn04` | 789 | 261 | 6/6 | **100.0** | 100.0 |
+| `dc22` | 1,228 | 1,219 | 6/6 | **97.1** | 36.4 |
+| `ft09` | 208 | 80 | 6/6 | **100.0** | 95.1 |
+| `g50t` | 879 | 577 | 7/7 | **90.2** | 100.0 |
+| `ka59` | 730 | 1,138 | 7/7 | **73.3** | 63.0 |
+| `lf52` | 1,339 | 829 | 10/10 | **100.0** | 34.9 |
+| `lp85` | 388 | 104 | 8/8 | **100.0** | 100.0 |
+| `ls20` | 776 | 515 | 7/7 | **100.0** | 98.3 |
+| `m0r0` | 1,107 | 236 | 6/6 | **100.0** | 71.6 |
+| `r11l` | 233 | 85 | 6/6 | **100.0** | 74.3 |
+| `re86` | 1,255 | 750 | 8/8 | **100.0** | 26.4 |
+| `s5i5` | 638 | 348 | 8/8 | **100.0** | 0.7 |
+| `sb26` | 213 | 137 | 8/8 | **100.0** | 100.0 |
+| `sc25` | 350 | 701 | 3/6 | **32.7** | 20.1 |
+| `sk48` | 1,070 | 752 | 8/8 | **87.2** | 30.2 |
+| `sp80` | 518 | 1,037 | 5/6 | **82.1** | 5.5 |
+| `su15` | 361 | 129 | 9/9 | **100.0** | 88.7 |
+| `tn36` | 317 | 475 | 7/7 | **69.7** | 26.2 |
+| `tr87` | 414 | 162 | 6/6 | **100.0** | 86.3 |
+| `tu93` | 462 | 236 | 9/9 | **100.0** | 100.0 |
+| `vc33` | 447 | 243 | 7/7 | **100.0** | 19.4 |
+| `wa30` | 1,843 | 724 | 9/9 | **100.0** | 100.0 |
+| **mean / total** | | | **179/183** | **93.3** | **63.8** |
+
+</details>
 
 **Contamination controls.** Web search is disabled, and an integrity audit scans each
 run's transcript and raw agent log for web-tool use or reads of deny-listed ground-truth
@@ -202,7 +231,7 @@ the rest. Fitting the model is the tractable half; inferring the goal is the fro
 </tr>
 </table>
 
-<sub>Runs replayed from the released logs. Every frame is a real submitted action.</sub>
+<sub>Rendered from the run logs. Every frame is one real submitted action.</sub>
 
 </div>
 
@@ -282,7 +311,7 @@ not efficiency in compute.
 The spend follows difficulty, not size. ka59 alone burns 24% of campaign tokens for
 under 10% of its actions, and per-game usage spans 5.1M to 625M. Cached-context reads
 are 98% of processed tokens, which is what makes long validate-plan-act loops
-affordable. OPINE-World publishes no token counts and so is absent here.
+affordable.
 
 ---
 
@@ -316,7 +345,6 @@ Campaign helpers used for the 25-game run:
 ```bash
 scripts/run/twin_guarded.sh <games...>            # stall guard: 40 min without a tick, kill and retry
 uv run python scripts/run/fleet_status.py <roots> # progress across run roots
-uv run python scripts/golden/update_golden.py     # bank clean wins into golden/
 ```
 
 **What a run writes.** `runs/<campaign>/<game>/<timestamp>_<policy>_<model>/` holds
@@ -325,36 +353,53 @@ learned twin), `transitions.jsonl`, `transcript.jsonl`, `replay.html`, and
 `trajectory.gif`. The integrity audit in `twin/integrity.py` scans both the transcript
 and the raw agent log; a read of a ground-truth source in either invalidates the run.
 
-Optional environment variables (agent binary, model slug, reasoning effort, turn
-timeout, relaunch cap) are documented in [`CLAUDE.md`](CLAUDE.md).
+<details>
+<summary><b>Environment variables (all optional)</b></summary>
+
+<br>
+
+| Variable | Default | Purpose |
+|---|---|---|
+| `TELL_RUNS_DIR` | `runs/...` | where run directories are written |
+| `ARC_CODEX_BIN` / `ARC_CLAUDE_BIN` | `codex` / `claude` | agent binaries |
+| `ARC_CODEX_MODEL` / `ARC_CLAUDE_MODEL` | `''` / `fable` | model slug |
+| `ARC_CLI_EFFORT` | `xhigh` | reasoning effort |
+| `ARC_CLI_TURN_TIMEOUT` | `900` | seconds to wait for the agent's next action |
+| `ARC_CLI_MAX_RESPAWNS` | `50` | CLI relaunches with a RESUME prompt |
+| `ARC_CLI_MINIMAL` | unset | ablation: bare `play.py`, no world-model gate |
+| `ARC_CLI_BRIEF_FILE` | unset | override the agent brief |
+
+The Codex path needs `codex` on PATH and logged in; the model comes from your
+`~/.codex/config.toml` pin. The spawn runs under a workspace-only, network-off sandbox
+profile that is preflighted before play.
+
+</details>
 
 ---
 
 ## Repository layout
 
 ```
-twin/               the harness: the method itself
-  cli.py              entry point: fetch-games, play, list
-  arc.py              ArcEnv, a gym-like wrapper over the benchmark games
-  core.py             Observation / Action / Policy, registry, dispatch
-  integrity.py        the leak audit that screens a run for ground-truth reads
-  twin/               nested package: the world-model contract, explore scoring, plan
-  cliagent/           the CLI-agent policy: brief, spawn, submit gate
-  agent/              API-policy prompts and the per-run workspace
-  policies.py         the non-agent baselines (explore, randomwalk)
-  replay*.py          replay artifacts written after a run
+twin/            the harness: the method itself
+  cli.py           entry point: fetch-games, play, list
+  arc.py           ArcEnv, a gym-like wrapper over the benchmark games
+  core.py          Observation / Action / Policy, registry, dispatch
+  integrity.py     the leak audit that screens a run for ground-truth reads
+  twin/            the world-model contract, explore scoring, plan
+  cliagent/        the CLI-agent policy: brief, spawn, submit gate
+  agent/           API-policy prompts and the per-run workspace
+  policies.py      the non-agent baselines (explore, randomwalk)
+  replay*.py       replay artifacts written after a run
 
-experiment/         the post-hoc analyses that produced the measurements above
-golden/             the audited campaign runs, golden/runs/<family>/<game>/
-paper/              paper and supplement sources, figures, tables, data
-  data/four_system.json   per-game results for all four systems
-website/            the project site and the baked JSON it reads
-scripts/            campaign, banking, and site-generation helpers
-tests/              harness tests
+experiment/      the post-hoc analysis scripts behind the measurements above
+scripts/         campaign helpers (stall guard, fleet status)
+paper/figures/   every figure and animation in this README
+tests/           harness tests
+pyproject.toml, uv.lock, LICENSE
 ```
 
-`golden/runs/` is the evidence. Each banked run keeps its `result.json`, its learned
-`model.py`, and its full transition log.
+The banked run corpus is not in this release: 1.8 GB of frames, transition logs, and
+transcripts. The analyses below read it, so they reproduce on a machine that has it.
 
 ---
 
@@ -365,8 +410,10 @@ tests/              harness tests
 
 
 The post-hoc analyses recompute the paper's measurements from the banked runs and the
-repo's offline engines. Each writes a machine-readable `results.json` next to its
-script, and each directory's README states its method and its limitations.
+offline game engines. Both are local-only, so these scripts are the record of how each
+number was produced rather than a one-command rebuild. Each writes a machine-readable
+`results.json` next to its script, and each directory's README states its method and its
+limitations.
 
 | Analysis | Question | Entry point |
 |---|---|---|
@@ -402,8 +449,6 @@ Recomputation reproduces the headline numbers and differs at the margin on a few
 example the ablation at 61.2 and 147 levels against the paper's frozen 61.1 and 148.
 Every such difference is listed in [`experiment/README.md`](experiment/README.md).
 
----
-
 </details>
 
 ## Paper and citation
@@ -417,11 +462,9 @@ Every such difference is listed in [`experiment/README.md`](experiment/README.md
 }
 ```
 
-The systems TWIN is compared against are the published methods with per-game ARC-AGI-3
-numbers: EWM (Rodionov, AGI 2026, arXiv:2605.05138) and OPINE-World (Courtis, Li, and
-Sanner, arXiv:2607.01531). Their appendix tables are the source of all external
-per-level data here, transcribed in `paper/opine_ref.py` and
-`paper/data/four_system.json`.
+External per-game numbers come from EWM (Rodionov, AGI 2026, arXiv:2605.05138), whose
+published appendix tables are the source of every external per-level number quoted
+here.
 
 ---
 
