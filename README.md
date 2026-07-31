@@ -391,7 +391,6 @@ twin/            the harness: the method itself
   policies.py      the non-agent baselines (explore, randomwalk)
   replay*.py       replay artifacts written after a run
 
-experiment/      the post-hoc analysis scripts behind the measurements above
 scripts/         campaign helpers (stall guard, fleet status)
 paper/figures/   every figure and animation in this README
 tests/           harness tests
@@ -399,57 +398,8 @@ pyproject.toml, uv.lock, LICENSE
 ```
 
 The banked run corpus is not in this release: 1.8 GB of frames, transition logs, and
-transcripts. The analyses below read it, so they reproduce on a machine that has it.
-
----
-
-## Reproducing the paper's analyses
-
-<details>
-<summary><b>Show the five analyses and their entry points</b></summary>
-
-
-The post-hoc analyses recompute the paper's measurements from the banked runs and the
-offline game engines. Both are local-only, so these scripts are the record of how each
-number was produced rather than a one-command rebuild. Each writes a machine-readable
-`results.json` next to its script, and each directory's README states its method and its
-limitations.
-
-| Analysis | Question | Entry point |
-|---|---|---|
-| World-model accuracy | Did the twin converge to the engine beyond its log? | `experiment/world_model_accuracy/run_world_model_accuracy.py` |
-| Plan recovery | Does BFS in the twin propose the action the agent took? | `experiment/plan_choice/run_plan_recovery.py` |
-| Plan validity | Are endgame plans valid and optimal in the real engine? | `experiment/plan_choice/run_plan_choice.py` |
-| Compute | What did the scores cost in tokens, actions, and hours? | `experiment/compute/run_compute.py` |
-| Goal ablation | What if there is no goal machinery at all? | `experiment/goal_ablation/run_goal_ablation.py` |
-
-```bash
-uv run python experiment/world_model_accuracy/run_world_model_accuracy.py  # ~6 min
-uv run python experiment/world_model_accuracy/make_wm_figures.py
-uv run python experiment/plan_choice/run_plan_recovery.py                  # ~30 min, 4 processes
-uv run python experiment/plan_choice/run_plan_choice.py                    # ~30 min, 4 processes
-uv run python experiment/plan_choice/make_plan_figures.py
-uv run python experiment/compute/run_compute.py
-uv run python experiment/compute/make_compute_figures.py
-uv run python experiment/goal_ablation/run_goal_ablation.py                # ~35 s, 5 processes
-```
-
-The goal ablation replaces goal discovery with uniform random actions drawn from the
-run's own action alphabet, simulated inside the real engines with no model in the loop.
-It scores 1.06 and clears 5 of 174 measurable levels, against TWIN's 93.3 and 179. That
-arm is generous to itself, since it draws from the winning run's alphabet rather than
-the full action space, so read 1.06 as an upper bound.
-
-Before any ground-truth measurement, each run's action log is replayed in the offline
-engine and checked bit-exactly against every logged transition. 22 of 25 runs reproduce
-end to end; the other three (sc25, dc22, tn36) are used only up to their last verified
-action.
-
-Recomputation reproduces the headline numbers and differs at the margin on a few, for
-example the ablation at 61.2 and 147 levels against the paper's frozen 61.1 and 148.
-Every such difference is listed in [`experiment/README.md`](experiment/README.md).
-
-</details>
+transcripts that the paper's post-hoc measurements read. Fresh runs write the same
+artifacts under `runs/`.
 
 ## Paper and citation
 

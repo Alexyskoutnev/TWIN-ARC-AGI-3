@@ -146,3 +146,7 @@ AGENTS.md
 paper/paper.pdf
 paper/arxiv/paper.pdf
 paper/sm.pdf
+
+# local-only: site sources and post-hoc analysis corpus
+website/
+experiment/
