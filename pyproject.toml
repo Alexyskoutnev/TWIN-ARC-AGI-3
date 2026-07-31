@@ -1,0 +1,69 @@
+[project]
+name = "twin"
+version = "0.1.0"
+description = "TWIN: Test-time World-model INference for ARC-AGI-3."
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    # The ARC-AGI SDK. Pulls arcengine, numpy, matplotlib, pydantic, requests,
+    # python-dotenv transitively — that's all the framework needs.
+    "arc-agi>=0.9.1",
+    # Provider-agnostic LLM routing for the agent policies (imported lazily).
+    "fastapi>=0.139.0",
+    "litellm>=1.92.0",
+    "openai>=1.40",
+    "orjson>=3.11.9",
+    "python-dotenv>=1.0",
+]
+
+[project.scripts]
+twin = "twin.cli:main"
+
+[dependency-groups]
+dev = [
+    "pytest>=8.0",
+    "ruff>=0.11",
+    "pyright>=1.1.411",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["twin"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = ["unit: fast, deterministic unit test (no network)"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+# tests/golden + paper/world_models are captured/hand-translated research
+# artifacts (oracles, agent-authored twins) — frozen, not style-governed.
+extend-exclude = ["_attic", "runs", "environment_files", "tests/golden", "paper/world_models"]
+
+[tool.ruff.lint]
+# E/W pycodestyle, F pyflakes, I import order, N naming, UP modernize,
+# B bugbear, SIM simplify, D docstrings (Google convention; the missing-docstring
+# D1xx family is left to judgment rather than mandated on every private helper).
+select = ["E", "F", "W", "I", "N", "UP", "B", "SIM", "D"]
+ignore = ["D100", "D101", "D102", "D103", "D104", "D105", "D107", "D203", "D213"]
+
+[tool.ruff.lint.pydocstyle]
+convention = "google"
+
+[tool.pyright]
+include = ["twin", "tests", "paper"]
+exclude = [
+    "**/__pycache__",
+    "_attic",
+    "runs",
+    "environment_files",
+    "tests/golden",
+    "paper/world_models",
+]
+typeCheckingMode = "basic"
+venvPath = "."
+venv = ".venv"

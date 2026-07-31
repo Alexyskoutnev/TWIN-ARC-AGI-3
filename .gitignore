@@ -1,0 +1,148 @@
+# ---------------------------------------------------------------------------
+# TWIN — public repository ignore rules
+#
+# This repo publishes a minimal research release: the harness (twin/), the
+# analysis scripts (experiment/), the few scripts a public user would run
+# (scripts/), the built paper PDFs and figures, and packaging metadata.
+#
+# Everything ignored below still exists on the author's disk. These paths were
+# removed from the index with `git rm -r --cached` only — no local file was
+# ever deleted.
+# ---------------------------------------------------------------------------
+
+
+# === BENCHMARK GROUND TRUTH — MUST NEVER BE PUBLISHED ======================
+# Official ARC-AGI-3 environment sources and every local reimplementation of
+# them. Publishing these would leak the benchmark and invalidate the results.
+/environment_files/
+/_ground_truth_env_src/
+/scripts/ground_truth/
+/tests/golden/
+/ARC-AGI-3/
+
+
+# === RUN DATA (large; local only) ==========================================
+# Banked golden runs (1.8 GB) and raw campaign runs (5.1 GB): replay frames,
+# transition logs, transcripts, agent logs, rendered HTML and GIFs.
+# The experiment/ analyses read golden/runs/, so they reproduce only on a
+# machine that has this data.
+/golden/
+/runs/
+/_attic/
+/downloads/
+
+
+# === PAPER — publish only the built PDFs and figures =======================
+# LaTeX sources, .bbl/.aux/.log, tables, backups, review notes and submission
+# bundles are not part of the public release.
+/paper/*
+!/paper/figures/
+!/paper/paper.pdf
+!/paper/sm.pdf
+!/paper/arxiv/
+/paper/arxiv/*
+!/paper/arxiv/paper.pdf
+
+
+# === SITE / DEPLOY (not part of the code release) ==========================
+//docs/
+/release/
+/scripts/site/
+/scripts/golden/
+.vercel/
+/vercel.json
+/.vercelignore
+/middleware.js
+
+
+# === SECRETS ===============================================================
+# .env holds ARC_API_KEY / OPENAI_API_KEY. Only .env.example is tracked.
+.env
+.env.*
+!.env.example
+
+
+# === PYTHON ================================================================
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.mypy_cache/
+.pytest_cache/
+.ruff_cache/
+
+
+# === LATEX BUILD DROPPINGS =================================================
+# .bbl is intentionally NOT ignored: the arXiv upload needs it.
+*.aux
+*.blg
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+*.out
+*.toc
+*.lof
+*.lot
+texput.log
+
+
+# === ARCHIVES / MEDIA ======================================================
+*.zip
+*.tar.gz
+*.tgz
+*.gif
+# ...except any demo loop the README embeds from the figure set
+!paper/figures/*.gif
+
+
+# === AGENT SANDBOX ARTIFACTS ===============================================
+# Per-run agent home caches created inside run directories.
+.home/
+**/.home/
+.xdg/
+.cache/
+
+
+# === LOGS ==================================================================
+*.log
+
+
+# === EDITOR / OS ===========================================================
+.DS_Store
+.vscode/
+.idea/
+*.swp
+
+
+# === LOCAL AGENT CONFIG ====================================================
+.claude/
+
+# local-only: notes, site, and the run corpus
+docs/
+golden/
+runs/
+_attic/
+downloads/
+environment_files/
+_ground_truth_env_src/
+release/*.zip
+paper/sm.pdf
+
+# README demo animations
+!paper/figures/demo/
+!paper/figures/demo/*.gif
+
+# AI/agent working artifacts and internal notes (local only)
+CLAUDE.md
+SECURITY_SWEEP.md
+PII_HISTORY_AUDIT.md
+AGENTS.md
+.claude/
+
+# manuscripts under review are not distributed from this repo
+paper/paper.pdf
+paper/arxiv/paper.pdf
+paper/sm.pdf

@@ -1,0 +1,3631 @@
+{
+ "aggregate": {
+  "chosen_is_true_best": 29,
+  "chosen_is_true_best_rate": 0.6590909090909091,
+  "chosen_valid": 82,
+  "chosen_valid_rate": 0.82,
+  "gap_hist": {
+   "0": 78,
+   "2": 1,
+   "3": 1
+  },
+  "gap_known": 80,
+  "gap_mean": 0.0625,
+  "gap_zero": 78,
+  "kendall_tau_b_mean": 0.6717521180499751,
+  "levels_attempted": 166,
+  "levels_skipped": 0,
+  "levels_total": 166,
+  "levels_with_rank": 8,
+  "levels_with_twin_plan": 102,
+  "mean_candidates": 1.96,
+  "plan_coverage": 0.6144578313253012
+ },
+ "config": {
+  "horizon": 6,
+  "k_alts": 5,
+  "max_alphabet": 16,
+  "max_first": 8,
+  "seed": 7,
+  "time_box_s": 300,
+  "true_bfs": {
+   "depth_cap": "min(chosen+2, 9)",
+   "max_nodes": 4000,
+   "timeout_s": 25.0
+  },
+  "twin_bfs": {
+   "max_depth": 8,
+   "max_nodes": 20000,
+   "timeout_s": 20.0
+  }
+ },
+ "per_game": {
+  "ar25": {
+   "levels": [
+    {
+     "agent_tail_len": 6,
+     "alphabet_size": 4,
+     "candidates": [
+      {
+       "died": false,
+       "plan_len": 6,
+       "steps_used": 6,
+       "valid": true
+      },
+      {
+       "died": false,
+       "plan_len": 6,
+       "steps_used": 6,
+       "valid": true
+      }
+     ],
+     "chosen_is_true_best": true,
+     "chosen_len": 6,
+     "chosen_steps_used": 6,
+     "chosen_valid": true,
+     "gap": 0,
+     "horizon": 6,
+     "kendall_tau_b": null,
+     "level": 0,
+     "true_bfs_status": "goal",
+     "true_shortest_len": 6,
+     "twin_plan_found": true,
+     "twin_plan_status": "goal"
+    },
+    {
+     "agent_tail_len": 6,
+     "alphabet_size": 5,
+     "candidates": [
+      {
+       "died": false,
+       "plan_len": 6,
+       "steps_used": 6,
+       "valid": true
+      }
+     ],
+     "chosen_len": 6,
+     "chosen_steps_used": 6,
+     "chosen_valid": true,
+     "gap": 0,
+     "horizon": 6,
+     "level": 1,
+     "true_bfs_status": "goal",
+     "true_shortest_len": 6,
+     "twin_plan_found": true,
+     "twin_plan_status": "goal"
+    },
+    {
+     "agent_tail_len": 6,
+     "alphabet_size": 6,
+     "candidates": [
+      {
+       "died": false,
+       "plan_len": 6,
+       "steps_used": 6,
+       "valid": true
+      },
+      {
+       "died": false,
+       "plan_len": 6,
+       "steps_used": 6,
+       "valid": true
+      }
+     ],
+     "chosen_is_true_best": true,
+     "chosen_len": 6,
+     "chosen_steps_used": 6,
+     "chosen_valid": true,
+     "gap": 0,
+     "horizon": 6,
+     "kendall_tau_b": null,
+     "level": 2,
+     "true_bfs_status": "goal",
+     "true_shortest_len": 6,
+     "twin_plan_found": true,
+     "twin_plan_status": "goal"
+    },
+    {
+     "agent_tail_len": 6,
+     "alphabet_size": 6,
+     "candidates": [
+      {
+       "died": false,
+       "plan_len": 6,
+       "steps_used": 6,
+       "valid": true
+      }
+     ],
+     "chosen_len": 6,
+     "chosen_steps_used": 6,
+     "chosen_valid": true,
+     "gap": 0,
+     "horizon": 6,
+     "level": 3,
+     "true_bfs_status": "goal",
+     "true_shortest_len": 6,
+     "twin_plan_found": true,
+     "twin_plan_status": "goal"
+    },
+    {
+     "agent_tail_len": 6,
+     "alphabet_size": 6,
+     "candidates": [
+      {
+       "died": false,
+       "plan_len": 6,
+       "steps_used": 6,
+       "valid": true
+      }
+     ],
+     "chosen_len": 6,
+     "chosen_steps_used": 6,
+     "chosen_valid": true,
+     "gap": 0,
+     "horizon": 6,
+     "level": 4,
+     "true_bfs_status": "goal",
+     "true_shortest_len": 6,
+     "twin_plan_found": true,
+     "twin_plan_status": "goal"
+    },
+    {
+     "agent_tail_len": 6,
+     "alphabet_size": 7,
+     "candidates": [
+      {
+       "died": false,
+       "plan_len": 6,
+       "steps_used": 6,
+       "valid": true
+      }
+     ],
+     "chosen_len": 6,
+     "chosen_steps_used": 6,
+     "chosen_valid": true,
+     "gap": 0,
+     "horizon": 6,
+     "level": 5,
+     "true_bfs_status": "goal",
+     "true_shortest_len": 6,
+     "twin_plan_found": true,
+     "twin_plan_status": "goal"
+    },
+    {
+     "agent_tail_len": 6,
+     "alphabet_size": 7,
+     "candidates": [
+      {
+       "died": false,
+       "plan_len": 6,
+       "steps_used": 6,
+       "valid": true
+      }
+     ],
+     "chosen_len": 6,
+     "chosen_steps_used": 6,
+     "chosen_valid": true,
+     "gap": 0,
+     "horizon": 6,
+     "level": 6,
+     "true_bfs_status": "goal",
+     "true_shortest_len": 6,
+     "twin_plan_found": true,
+     "twin_plan_status": "goal"
+    },
+    {
+     "agent_tail_len": 6,
+     "alphabet_size": 7,
+     "candidates": [
+      {
+       "died": false,
+       "plan_len": 6,
+       "steps_used": 6,
+       "valid": true
+      }
+     ],
+     "chosen_len": 6,
+     "chosen_steps_used": 6,
+     "chosen_valid": true,
+     "gap": 0,
+     "horizon": 6,
+     "level": 7,
+     "true_bfs_status": "goal",
+     "true_shortest_len": 6,
+     "twin_plan_found": true,
+     "twin_plan_status": "goal"
+    }
+   ],
+   "replay_full": true,
+   "seconds": 36.7,
+   "total_records": 254,
+   "verified_records": 254,
+   "won": true
+  },
+  "bp35": {
+   "levels": [
+    {
+     "agent_tail_len": 6,
+     "alphabet_size": 6,
+     "horizon": 6,
+     "level": 0,
+     "twin_plan_found": false,
+     "twin_plan_status": "none"
+    },
+    {
+     "agent_tail_len": 6,
+     "alphabet_size": 10,
+     "horizon": 6,
+     "level": 1,
+     "twin_plan_found": false,
+     "twin_plan_status": "none"
+    },
+    {
+     "agent_tail_len": 6,
+     "alphabet_size": 8,
+     "horizon": 6,
+     "level": 2,
+     "twin_plan_found": false,
+     "twin_plan_status": "none"
+    },
+    {
+     "agent_tail_len": 6,
+     "alphabet_size": 9,
+     "horizon": 6,
+     "level": 3,
+     "twin_plan_found": false,
+     "twin_plan_status": "none"
+    },
+    {
+     "agent_tail_len": 6,
+     "alphabet_size": 10,
+     "horizon": 6,
+     "level": 4,
+     "twin_plan_found": false,
+     "twin_plan_status": "none"
+    },
+    {
+     "agent_tail_len": 6,
+     "alphabet_size": 8,
+     "horizon": 6,
+     "level": 5,
+     "twin_plan_found": false,
+     "twin_plan_status": "none"
+    },
+    {
+     "agent_tail_len": 6,
+     "alphabet_size": 10,
+     "horizon": 6,
+     "level": 6,
+     "twin_plan_found": false,
+     "twin_plan_status": "none"
+    },
+    {
+     "agent_tail_len": 6,
+     "alphabet_size": 10,
+     "horizon": 6,
+     "level": 7,
+     "twin_plan_found": false,
+     "twin_plan_status": "none"
+    },
+    {
+     "agent_tail_len": 6,
+     "alphabet_size": 11,
+     "horizon": 6,
+     "level": 8,
+     "twin_plan_found": false,
+     "twin_plan_status": "none"
+    }
+   ],
+   "replay_full": true,
+   "seconds": 7.7,
+   "total_records": 522,
+   "verified_records": 522,
+   "won": true
+  },
+  "cd82": {
+   "levels": [
+    {
+     "agent_tail_len": 6,
+     "alphabet_size": 6,
+     "horizon": 6,
+     "level": 0,
+     "twin_plan_found": false,
+     "twin_plan_status": "none"
+    },
+    {
+     "agent_tail_len": 6,
+     "alphabet_size": 6,
+     "horizon": 6,
+     "level": 1,
+     "twin_plan_found": false,
+     "twin_plan_status": "none"
+    },
+    {
+     "agent_tail_len": 6,
+     "alphabet_size": 12,
+     "horizon": 6,
+     "level": 2,
+     "twin_plan_found": false,
+     "twin_plan_status": "none"
+    },
+    {
+     "agent_tail_len": 6,
+     "alphabet_size": 13,
+     "horizon": 6,
+     "level": 3,
+     "twin_plan_found": false,
+     "twin_plan_status": "none"
+    },
+    {
+     "agent_tail_len": 6,
+     "alphabet_size": 10,
+     "horizon": 6,
+     "level": 4,
+     "twin_plan_found": false,
+     "twin_plan_status": "none"
+    },
+    {
+     "agent_tail_len": 6,
+     "alphabet_size": 11,
+     "candidates": [
+      {
+       "died": false,
+       "plan_len": 6,
+       "steps_used": 6,
+       "valid": true
+      }
+     ],
+     "chosen_len": 6,
+     "chosen_steps_used": 6,
+     "chosen_valid": true,
+     "horizon": 6,
+     "level": 5,
+     "true_bfs_status": "none",
+     "true_shortest_len": null,
+     "twin_plan_found": true,
+     "twin_plan_status": "goal"
+    }
+   ],
+   "replay_full": true,
+   "seconds": 24.7,
+   "total_records": 93,
+   "verified_records": 93,
+   "won": true
+  },
+  "cn04": {
+   "levels": [
+    {
+     "agent_tail_len": 6,
+     "alphabet_size": 5,
+     "candidates": [
+      {
+       "died": false,
+       "plan_len": 6,
+       "steps_used": 6,
+       "valid": true
+      },
+      {
+       "died": false,
+       "plan_len": 6,
+       "steps_used": 6,
+       "valid": true
+      }
+     ],
+     "chosen_is_true_best": true,
+     "chosen_len": 6,
+     "chosen_steps_used": 6,
+     "chosen_valid": true,
+     "gap": 0,
+     "horizon": 6,
+     "kendall_tau_b": null,
+     "level": 0,
+     "true_bfs_status": "goal",
+     "true_shortest_len": 6,
+     "twin_plan_found": true,
+     "twin_plan_status": "goal"
+    },
+    {
+     "agent_tail_len": 6,
+     "alphabet_size": 7,
+     "horizon": 6,
+     "level": 1,
+     "twin_plan_found": false,
+     "twin_plan_status": "none"
+    },
+    {
+     "agent_tail_len": 6,
+     "alphabet_size": 12,
+     "candidates": [
+      {
+       "died": false,
+       "plan_len": 4,
+       "steps_used": null,
+       "valid": false
+      },
+      {
+       "died": false,
+       "plan_len": 4,
+       "steps_used": null,
+       "valid": false
+      },
+      {
+       "died": false,
+       "plan_len": 4,
+       "steps_used": null,
+       "valid": false
+      },
+      {
+       "died": false,
+       "plan_len": 4,
+       "steps_used": null,
+       "valid": false
+      },
+      {
+       "died": false,
+       "plan_len": 5,
+       "steps_used": null,
+       "valid": false
+      }
+     ],
+     "chosen_is_true_best": false,
+     "chosen_len": 4,
+     "chosen_steps_used": null,
+     "chosen_valid": false,
+     "horizon": 6,
+     "kendall_tau_b": null,
+     "level": 2,
+     "true_bfs_status": "none",
+     "true_shortest_len": null,
+     "twin_plan_found": true,
+     "twin_plan_status": "goal"
+    },
+    {
+     "agent_tail_len": 6,
+     "alphabet_size": 8,
+     "candidates": [
+      {
+       "died": false,
+       "plan_len": 3,
+       "steps_used": null,
+       "valid": false
+      },
+      {
+       "died": false,
+       "plan_len": 4,
+       "steps_used": null,
+       "valid": false
+      },
+      {
+       "died": false,
+       "plan_len": 4,
+       "steps_used": null,
+       "valid": false
+      },
+      {
+       "died": false,
+       "plan_len": 4,
+       "steps_used": null,
+       "valid": false
+      },
+      {
+       "died": false,
+       "plan_len": 4,
+       "steps_used": null,
+       "valid": false
+      },
+      {
+       "died": false,
+       "plan_len": 4,
+       "steps_used": null,
+       "valid": false
+      }
+     ],
+     "chosen_is_true_best": false,
+     "chosen_len": 3,
+     "chosen_steps_used": null,
+     "chosen_valid": false,
+     "horizon": 6,
+     "kendall_tau_b": null,
+     "level": 3,
+     "true_bfs_status": "none",
+     "true_shortest_len": null,
+     "twin_plan_found": true,
+     "twin_plan_status": "goal"
+    },
+    {
+     "agent_tail_len": 6,
+     "alphabet_size": 12,
+     "horizon": 6,
+     "level": 4,
+     "twin_plan_found": true,
+     "twin_plan_status": "goal"
+    },
+    {
+     "agent_tail_len": 6,
+     "alphabet_size": 11,
+     "candidates": [
+      {
+       "died": false,
+       "plan_len": 6,
+       "steps_used": 6,
+       "valid": true
+      },
+      {
+       "died": false,
+       "plan_len": 6,
+       "steps_used": 6,
+       "valid": true
+      }
+     ],
+     "chosen_is_true_best": true,
+     "chosen_len": 6,
+     "chosen_steps_used": 6,
+     "chosen_valid": true,
+     "horizon": 6,
+     "kendall_tau_b": null,
+     "level": 5,
+     "true_bfs_status": "none",
+     "true_shortest_len": null,
+     "twin_plan_found": true,
+     "twin_plan_status": "goal"
+    }
+   ],
+   "replay_full": true,
+   "seconds": 39.5,
+   "total_records": 261,
+   "verified_records": 261,
+   "won": true
+  },
+  "dc22": {
+   "levels": [
+    {
+     "agent_tail_len": 6,
+     "alphabet_size": 7,
+     "candidates": [
+      {
+       "died": false,
+       "plan_len": 6,
+       "steps_used": 6,
+       "valid": true
+      },
+      {
+       "died": false,
+       "plan_len": 6,
+       "steps_used": null,
+       "valid": false
+      }
+     ],
+     "chosen_is_true_best": true,
+     "chosen_len": 6,
+     "chosen_steps_used": 6,
+     "chosen_valid": true,
+     "gap": 0,
+     "horizon": 6,
+     "kendall_tau_b": null,
+     "level": 0,
+     "true_bfs_status": "goal",
+     "true_shortest_len": 6,
+     "twin_plan_found": true,
+     "twin_plan_status": "goal"
+    },
+    {
+     "agent_tail_len": 6,
+     "alphabet_size": 9,
+     "candidates": [
+      {
+       "died": false,
+       "plan_len": 6,
+       "steps_used": 6,
+       "valid": true
+      },
+      {
+       "died": false,
+       "plan_len": 6,
+       "steps_used": null,
+       "valid": false
+      }
+     ],
+     "chosen_is_true_best": true,
+     "chosen_len": 6,
+     "chosen_steps_used": 6,
+     "chosen_valid": true,
+     "gap": 0,
+     "horizon": 6,
+     "kendall_tau_b": null,
+     "level": 1,
+     "true_bfs_status": "goal",
+     "true_shortest_len": 6,
+     "twin_plan_found": true,
+     "twin_plan_status": "goal"
+    },
+    {
+     "agent_tail_len": 6,
+     "alphabet_size": 9,
+     "candidates": [
+      {
+       "died": false,
+       "plan_len": 6,
+       "steps_used": 6,
+       "valid": true
+      },
+      {
+       "died": false,
+       "plan_len": 6,
+       "steps_used": 6,
+       "valid": true
+      }
+     ],
+     "chosen_is_true_best": true,
+     "chosen_len": 6,
+     "chosen_steps_used": 6,
+     "chosen_valid": true,
+     "gap": 0,
+     "horizon": 6,
+     "kendall_tau_b": null,
+     "level": 2,
+     "true_bfs_status": "goal",
+     "true_shortest_len": 6,
+     "twin_plan_found": true,
+     "twin_plan_status": "goal"
+    },
+    {
+     "agent_tail_len": 6,
+     "alphabet_size": 8,
+     "candidates": [
+      {
+       "died": false,
+       "plan_len": 6,
+       "steps_used": 6,
+       "valid": true
+      }
+     ],
+     "chosen_len": 6,
+     "chosen_steps_used": 6,
+     "chosen_valid": true,
+     "gap": 0,
+     "horizon": 6,
+     "level": 3,
+     "true_bfs_status": "goal",
+     "true_shortest_len": 6,
+     "twin_plan_found": true,
+     "twin_plan_status": "goal"
+    }
+   ],
+   "replay_full": false,
+   "seconds": 34.5,
+   "total_records": 1218,
+   "verified_records": 358,
+   "won": true
+  },
+  "ft09": {
+   "levels": [
+    {
+     "agent_tail_len": 4,
+     "alphabet_size": 4,
+     "candidates": [
+      {
+       "died": false,
+       "plan_len": 4,
+       "steps_used": 4,
+       "valid": true
+      },
+      {
+       "died": false,
+       "plan_len": 4,
+       "steps_used": 4,
+       "valid": true
+      },
+      {
+       "died": false,
+       "plan_len": 4,
+       "steps_used": 4,
+       "valid": true
+      },
+      {
+       "died": false,
+       "plan_len": 4,
+       "steps_used": 4,
+       "valid": true
+      }
+     ],
+     "chosen_is_true_best": true,
+     "chosen_len": 4,
+     "chosen_steps_used": 4,
+     "chosen_valid": true,
+     "gap": 0,
+     "horizon": 4,
+     "kendall_tau_b": null,
+     "level": 0,
+     "true_bfs_status": "goal",
+     "true_shortest_len": 4,
+     "twin_plan_found": true,
+     "twin_plan_status": "goal"
+    },
+    {
+     "agent_tail_len": 6,
+     "alphabet_size": 7,
+     "candidates": [
+      {
+       "died": false,
+       "plan_len": 6,
+       "steps_used": 6,
+       "valid": true
+      }
+     ],
+     "chosen_len": 6,
+     "chosen_steps_used": 6,
+     "chosen_valid": true,
+     "gap": 0,
+     "horizon": 6,
+     "level": 1,
+     "true_bfs_status": "goal",
+     "true_shortest_len": 6,
+     "twin_plan_found": true,
+     "twin_plan_status": "goal"
+    },
+    {
+     "agent_tail_len": 6,
+     "alphabet_size": 12,
+     "horizon": 6,
+     "level": 2,
+     "twin_plan_found": false,
+     "twin_plan_status": "timeout"
+    },
+    {
+     "agent_tail_len": 6,
+     "alphabet_size": 9,
+     "horizon": 6,
+     "level": 3,
+     "twin_plan_found": false,
+     "twin_plan_status": "timeout"
+    },
+    {
+     "agent_tail_len": 6,
+     "alphabet_size": 12,
+     "horizon": 6,
+     "level": 4,
+     "twin_plan_found": false,
+     "twin_plan_status": "timeout"
+    },
+    {
+     "agent_tail_len": 6,
+     "alphabet_size": 12,
+     "horizon": 6,
+     "level": 5,
+     "twin_plan_found": false,
+     "twin_plan_status": "timeout"
+    }
+   ],
+   "replay_full": true,
+   "seconds": 132.5,
+   "total_records": 80,
+   "verified_records": 80,
+   "won": true
+  },
+  "g50t": {
+   "levels": [
+    {
+     "agent_tail_len": 6,
+     "alphabet_size": 5,
+     "candidates": [
+      {
+       "died": false,
+       "plan_len": 6,
+       "steps_used": 6,
+       "valid": true
+      }
+     ],
+     "chosen_len": 6,
+     "chosen_steps_used": 6,
+     "chosen_valid": true,
+     "gap": 0,
+     "horizon": 6,
+     "level": 0,
+     "true_bfs_status": "goal",
+     "true_shortest_len": 6,
+     "twin_plan_found": true,
+     "twin_plan_status": "goal"
+    },
+    {
+     "agent_tail_len": 6,
+     "alphabet_size": 5,
+     "candidates": [
+      {
+       "died": false,
+       "plan_len": 6,
+       "steps_used": 6,
+       "valid": true
+      }
+     ],
+     "chosen_len": 6,
+     "chosen_steps_used": 6,
+     "chosen_valid": true,
+     "gap": 0,
+     "horizon": 6,
+     "level": 1,
+     "true_bfs_status": "goal",
+     "true_shortest_len": 6,
+     "twin_plan_found": true,
+     "twin_plan_status": "goal"
+    },
+    {
+     "agent_tail_len": 6,
+     "alphabet_size": 5,
+     "horizon": 6,
+     "level": 2,
+     "twin_plan_found": false,
+     "twin_plan_status": "none"
+    },
+    {
+     "agent_tail_len": 6,
+     "alphabet_size": 5,
+     "candidates": [
+      {
+       "died": false,
+       "plan_len": 6,
+       "steps_used": 6,
+       "valid": true
+      }
+     ],
+     "chosen_len": 6,
+     "chosen_steps_used": 6,
+     "chosen_valid": true,
+     "gap": 0,
+     "horizon": 6,
+     "level": 3,
+     "true_bfs_status": "goal",
+     "true_shortest_len": 6,
+     "twin_plan_found": true,
+     "twin_plan_status": "goal"
+    },
+    {
+     "agent_tail_len": 6,
+     "alphabet_size": 5,
+     "candidates": [
+      {
+       "died": false,
+       "plan_len": 6,
+       "steps_used": 6,
+       "valid": true
+      }
+     ],
+     "chosen_len": 6,
+     "chosen_steps_used": 6,
+     "chosen_valid": true,
+     "gap": 0,
+     "horizon": 6,
+     "level": 4,
+     "true_bfs_status": "goal",
+     "true_shortest_len": 6,
+     "twin_plan_found": true,
+     "twin_plan_status": "goal"
+    },
+    {
+     "agent_tail_len": 6,
+     "alphabet_size": 5,
+     "candidates": [
+      {
+       "died": false,
+       "plan_len": 6,
+       "steps_used": 6,
+       "valid": true
+      }
+     ],
+     "chosen_len": 6,
+     "chosen_steps_used": 6,
+     "chosen_valid": true,
+     "gap": 0,
+     "horizon": 6,
+     "level": 5,
+     "true_bfs_status": "goal",
+     "true_shortest_len": 6,
+     "twin_plan_found": true,
+     "twin_plan_status": "goal"
+    },
+    {
+     "agent_tail_len": 6,
+     "alphabet_size": 5,
+     "candidates": [
+      {
+       "died": false,
+       "plan_len": 6,
+       "steps_used": 6,
+       "valid": true
+      }
+     ],
+     "chosen_len": 6,
+     "chosen_steps_used": 6,
+     "chosen_valid": true,
+     "gap": 0,
+     "horizon": 6,
+     "level": 6,
+     "true_bfs_status": "goal",
+     "true_shortest_len": 6,
+     "twin_plan_found": true,
+     "twin_plan_status": "goal"
+    }
+   ],
+   "replay_full": true,
+   "seconds": 45.2,
+   "total_records": 577,
+   "verified_records": 577,
+   "won": true
+  },
+  "ka59": {
+   "levels": [
+    {
+     "agent_tail_len": 6,
+     "alphabet_size": 10,
+     "horizon": 6,
+     "level": 0,
+     "twin_plan_found": false,
+     "twin_plan_status": "timeout"
+    },
+    {
+     "agent_tail_len": 6,
+     "alphabet_size": 10,
+     "horizon": 6,
+     "level": 1,
+     "twin_plan_found": false,
+     "twin_plan_status": "timeout"
+    },
+    {
+     "agent_tail_len": 6,
+     "alphabet_size": 7,
+     "candidates": [
+      {
+       "died": false,
+       "plan_len": 6,
+       "steps_used": 6,
+       "valid": true
+      },
+      {
+       "died": false,
+       "plan_len": 6,
+       "steps_used": 6,
+       "valid": true
+      }
+     ],
+     "chosen_is_true_best": true,
+     "chosen_len": 6,
+     "chosen_steps_used": 6,
+     "chosen_valid": true,
+     "gap": 0,
+     "horizon": 6,
+     "kendall_tau_b": null,
+     "level": 2,
+     "true_bfs_status": "goal",
+     "true_shortest_len": 6,
+     "twin_plan_found": true,
+     "twin_plan_status": "goal"
+    },
+    {
+     "agent_tail_len": 6,
+     "alphabet_size": 6,
+     "candidates": [
+      {
+       "died": false,
+       "plan_len": 6,
+       "steps_used": 6,
+       "valid": true
+      }
+     ],
+     "chosen_len": 6,
+     "chosen_steps_used": 6,
+     "chosen_valid": true,
+     "gap": 0,
+     "horizon": 6,
+     "level": 3,
+     "true_bfs_status": "goal",
+     "true_shortest_len": 6,
+     "twin_plan_found": true,
+     "twin_plan_status": "goal"
+    },
+    {
+     "agent_tail_len": 6,
+     "alphabet_size": 4,
+     "horizon": 6,
+     "level": 4,
+     "twin_plan_found": false,
+     "twin_plan_status": "none"
+    },
+    {
+     "agent_tail_len": 6,
+     "alphabet_size": 5,
+     "candidates": [
+      {
+       "died": false,
+       "plan_len": 6,
+       "steps_used": 6,
+       "valid": true
+      }
+     ],
+     "chosen_len": 6,
+     "chosen_steps_used": 6,
+     "chosen_valid": true,
+     "gap": 0,
+     "horizon": 6,
+     "level": 5,
+     "true_bfs_status": "goal",
+     "true_shortest_len": 6,
+     "twin_plan_found": true,
+     "twin_plan_status": "goal"
+    },
+    {
+     "agent_tail_len": 6,
+     "alphabet_size": 12,
+     "horizon": 6,
+     "level": 6,
+     "twin_plan_found": false,
+     "twin_plan_status": "timeout"
+    }
+   ],
+   "replay_full": true,
+   "seconds": 206.5,
+   "total_records": 1134,
+   "verified_records": 1134,
+   "won": true
+  },
+  "lf52": {
+   "levels": [
+    {
+     "agent_tail_len": 6,
+     "alphabet_size": 9,
+     "candidates": [
+      {
+       "died": false,
+       "plan_len": 6,
+       "steps_used": 6,
+       "valid": true
+      }
+     ],
+     "chosen_len": 6,
+     "chosen_steps_used": 6,
+     "chosen_valid": true,
+     "gap": 0,
+     "horizon": 6,
+     "level": 0,
+     "true_bfs_status": "goal",
+     "true_shortest_len": 6,
+     "twin_plan_found": true,
+     "twin_plan_status": "goal"
+    },
+    {
+     "agent_tail_len": 6,
+     "alphabet_size": 10,
+     "horizon": 6,
+     "level": 1,
+     "twin_plan_found": false,
+     "twin_plan_status": "none"
+    },
+    {
+     "agent_tail_len": 6,
+     "alphabet_size": 13,
+     "horizon": 6,
+     "level": 2,
+     "twin_plan_found": false,
+     "twin_plan_status": "timeout"
+    },
+    {
+     "agent_tail_len": 6,
+     "alphabet_size": 14,
+     "horizon": 6,
+     "level": 3,
+     "twin_plan_found": false,
+     "twin_plan_status": "timeout"
+    },
+    {
+     "agent_tail_len": 6,
+     "alphabet_size": 15,
+     "horizon": 6,
+     "level": 4,
+     "twin_plan_found": false,
+     "twin_plan_status": "none"
+    },
+    {
+     "agent_tail_len": 6,
+     "alphabet_size": 15,
+     "horizon": 6,
+     "level": 5,
+     "twin_plan_found": false,
+     "twin_plan_status": "none"
+    },
+    {
+     "agent_tail_len": 6,
+     "alphabet_size": 12,
+     "horizon": 6,
+     "level": 6,
+     "twin_plan_found": false,
+     "twin_plan_status": "timeout"
+    },
+    {
+     "agent_tail_len": 6,
+     "alphabet_size": 13,
+     "horizon": 6,
+     "level": 7,
+     "twin_plan_found": false,
+     "twin_plan_status": "timeout"
+    },
+    {
+     "agent_tail_len": 6,
+     "alphabet_size": 16,
+     "candidates": [
+      {
+       "died": false,
+       "plan_len": 4,
+       "steps_used": null,
+       "valid": false
+      }
+     ],
+     "chosen_len": 4,
+     "chosen_steps_used": null,
+     "chosen_valid": false,
+     "horizon": 6,
+     "level": 8,
+     "true_bfs_status": "timeout",
+     "true_shortest_len": null,
+     "twin_plan_found": true,
+     "twin_plan_status": "goal"
+    },
+    {
+     "agent_tail_len": 6,
+     "alphabet_size": 15,
+     "horizon": 6,
+     "level": 9,
+     "twin_plan_found": false,
+     "twin_plan_status": "timeout"
+    }
+   ],
+   "replay_full": true,
+   "seconds": 260.0,
+   "total_records": 829,
+   "verified_records": 829,
+   "won": true
+  },
+  "lp85": {
+   "levels": [
+    {
+     "agent_tail_len": 5,
+     "alphabet_size": 1,
+     "candidates": [
+      {
+       "died": false,
+       "plan_len": 5,
+       "steps_used": 5,
+       "valid": true
+      }
+     ],
+     "chosen_len": 5,
+     "chosen_steps_used": 5,
+     "chosen_valid": true,
+     "gap": 0,
+     "horizon": 5,
+     "level": 0,
+     "true_bfs_status": "goal",
+     "true_shortest_len": 5,
+     "twin_plan_found": true,
+     "twin_plan_status": "goal"
+    },
+    {
+     "agent_tail_len": 6,
+     "alphabet_size": 2,
+     "candidates": [
+      {
+       "died": false,
+       "plan_len": 6,
+       "steps_used": 6,
+       "valid": true
+      },
+      {
+       "died": false,
+       "plan_len": 6,
+       "steps_used": 6,
+       "valid": true
+      }
+     ],
+     "chosen_is_true_best": true,
+     "chosen_len": 6,
+     "chosen_steps_used": 6,
+     "chosen_valid": true,
+     "gap": 0,
+     "horizon": 6,
+     "kendall_tau_b": null,
+     "level": 1,
+     "true_bfs_status": "goal",
+     "true_shortest_len": 6,
+     "twin_plan_found": true,
+     "twin_plan_status": "goal"
+    },
+    {
+     "agent_tail_len": 6,
+     "alphabet_size": 2,
+     "candidates": [
+      {
+       "died": false,
+       "plan_len": 6,
+       "steps_used": 6,
+       "valid": true
+      },
+      {
+       "died": false,
+       "plan_len": 6,
+       "steps_used": 6,
+       "valid": true
+      }
+     ],
+     "chosen_is_true_best": true,
+     "chosen_len": 6,
+     "chosen_steps_used": 6,
+     "chosen_valid": true,
+     "gap": 0,
+     "horizon": 6,
+     "kendall_tau_b": null,
+     "level": 2,
+     "true_bfs_status": "goal",
+     "true_shortest_len": 6,
+     "twin_plan_found": true,
+     "twin_plan_status": "goal"
+    },
+    {
+     "agent_tail_len": 6,
+     "alphabet_size": 2,
+     "candidates": [
+      {
+       "died": false,
+       "plan_len": 6,
+       "steps_used": 6,
+       "valid": true
+      }
+     ],
+     "chosen_len": 6,
+     "chosen_steps_used": 6,
+     "chosen_valid": true,
+     "gap": 0,
+     "horizon": 6,
+     "level": 3,
+     "true_bfs_status": "goal",
+     "true_shortest_len": 6,
+     "twin_plan_found": true,
+     "twin_plan_status": "goal"
+    },
+    {
+     "agent_tail_len": 6,
+     "alphabet_size": 4,
+     "horizon": 6,
+     "level": 4,
+     "twin_plan_found": false,
+     "twin_plan_status": "timeout"
+    },
+    {
+     "agent_tail_len": 6,
+     "alphabet_size": 7,
+     "horizon": 6,
+     "level": 5,
+     "twin_plan_found": false,
+     "twin_plan_status": "timeout"
+    },
+    {
+     "agent_tail_len": 6,
+     "alphabet_size": 4,
+     "horizon": 6,
+     "level": 6,
+     "twin_plan_found": false,
+     "twin_plan_status": "timeout"
+    },
+    {
+     "agent_tail_len": 6,
+     "alphabet_size": 5,
+     "horizon": 6,
+     "level": 7,
+     "twin_plan_found": false,
+     "twin_plan_status": "timeout"
+    }
+   ],
+   "replay_full": true,
+   "seconds": 96.4,
+   "total_records": 104,
+   "verified_records": 104,
+   "won": true
+  },
+  "ls20": {
+   "levels": [
+    {
+     "agent_tail_len": 6,
+     "alphabet_size": 4,
+     "candidates": [
+      {
+       "died": false,
+       "plan_len": 6,
+       "steps_used": 6,
+       "valid": true
+      }
+     ],
+     "chosen_len": 6,
+     "chosen_steps_used": 6,
+     "chosen_valid": true,
+     "gap": 0,
+     "horizon": 6,
+     "level": 0,
+     "true_bfs_status": "goal",
+     "true_shortest_len": 6,
+     "twin_plan_found": true,
+     "twin_plan_status": "goal"
+    },
+    {
+     "agent_tail_len": 6,
+     "alphabet_size": 4,
+     "candidates": [
+      {
+       "died": false,
+       "plan_len": 6,
+       "steps_used": 6,
+       "valid": true
+      }
+     ],
+     "chosen_len": 6,
+     "chosen_steps_used": 6,
+     "chosen_valid": true,
+     "gap": 0,
+     "horizon": 6,
+     "level": 1,
+     "true_bfs_status": "goal",
+     "true_shortest_len": 6,
+     "twin_plan_found": true,
+     "twin_plan_status": "goal"
+    },
+    {
+     "agent_tail_len": 6,
+     "alphabet_size": 4,
+     "candidates": [
+      {
+       "died": false,
+       "plan_len": 6,
+       "steps_used": 6,
+       "valid": true
+      }
+     ],
+     "chosen_len": 6,
+     "chosen_steps_used": 6,
+     "chosen_valid": true,
+     "gap": 0,
+     "horizon": 6,
+     "level": 2,
+     "true_bfs_status": "goal",
+     "true_shortest_len": 6,
+     "twin_plan_found": true,
+     "twin_plan_status": "goal"
+    },
+    {
+     "agent_tail_len": 6,
+     "alphabet_size": 4,
+     "horizon": 6,
+     "level": 3,
+     "twin_plan_found": false,
+     "twin_plan_status": "none"
+    },
+    {
+     "agent_tail_len": 6,
+     "alphabet_size": 4,
+     "candidates": [
+      {
+       "died": false,
+       "plan_len": 6,
+       "steps_used": 6,
+       "valid": true
+      }
+     ],
+     "chosen_len": 6,
+     "chosen_steps_used": 6,
+     "chosen_valid": true,
+     "gap": 0,
+     "horizon": 6,
+     "level": 4,
+     "true_bfs_status": "goal",
+     "true_shortest_len": 6,
+     "twin_plan_found": true,
+     "twin_plan_status": "goal"
+    },
+    {
+     "agent_tail_len": 6,
+     "alphabet_size": 4,
+     "candidates": [
+      {
+       "died": false,
+       "plan_len": 6,
+       "steps_used": 6,
+       "valid": true
+      }
+     ],
+     "chosen_len": 6,
+     "chosen_steps_used": 6,
+     "chosen_valid": true,
+     "gap": 0,
+     "horizon": 6,
+     "level": 5,
+     "true_bfs_status": "goal",
+     "true_shortest_len": 6,
+     "twin_plan_found": true,
+     "twin_plan_status": "goal"
+    },
+    {
+     "agent_tail_len": 6,
+     "alphabet_size": 4,
+     "candidates": [
+      {
+       "died": false,
+       "plan_len": 6,
+       "steps_used": 6,
+       "valid": true
+      }
+     ],
+     "chosen_len": 6,
+     "chosen_steps_used": 6,
+     "chosen_valid": true,
+     "gap": 0,
+     "horizon": 6,
+     "level": 6,
+     "true_bfs_status": "goal",
+     "true_shortest_len": 6,
+     "twin_plan_found": true,
+     "twin_plan_status": "goal"
+    }
+   ],
+   "replay_full": true,
+   "seconds": 81.0,
+   "total_records": 515,
+   "verified_records": 515,
+   "won": true
+  },
+  "m0r0": {
+   "levels": [
+    {
+     "agent_tail_len": 6,
+     "alphabet_size": 5,
+     "candidates": [
+      {
+       "died": false,
+       "plan_len": 5,
+       "steps_used": 5,
+       "valid": true
+      },
+      {
+       "died": false,
+       "plan_len": 6,
+       "steps_used": 6,
+       "valid": true
+      },
+      {
+       "died": false,
+       "plan_len": 6,
+       "steps_used": 6,
+       "valid": true
+      },
+      {
+       "died": false,
+       "plan_len": 6,
+       "steps_used": 6,
+       "valid": true
+      }
+     ],
+     "chosen_is_true_best": true,
+     "chosen_len": 5,
+     "chosen_steps_used": 5,
+     "chosen_valid": true,
+     "gap": 0,
+     "horizon": 6,
+     "kendall_tau_b": 1.0,
+     "level": 0,
+     "true_bfs_status": "goal",
+     "true_shortest_len": 5,
+     "twin_plan_found": true,
+     "twin_plan_status": "goal"
+    },
+    {
+     "agent_tail_len": 6,
+     "alphabet_size": 5,
+     "candidates": [
+      {
+       "died": false,
+       "plan_len": 6,
+       "steps_used": 6,
+       "valid": true
+      },
+      {
+       "died": false,
+       "plan_len": 6,
+       "steps_used": 6,
+       "valid": true
+      }
+     ],
+     "chosen_is_true_best": true,
+     "chosen_len": 6,
+     "chosen_steps_used": 6,
+     "chosen_valid": true,
+     "gap": 0,
+     "horizon": 6,
+     "kendall_tau_b": null,
+     "level": 1,
+     "true_bfs_status": "goal",
+     "true_shortest_len": 6,
+     "twin_plan_found": true,
+     "twin_plan_status": "goal"
+    },
+    {
+     "agent_tail_len": 6,
+     "alphabet_size": 12,
+     "candidates": [
+      {
+       "died": false,
+       "plan_len": 6,
+       "steps_used": 6,
+       "valid": true
+      }
+     ],
+     "chosen_len": 6,
+     "chosen_steps_used": 6,
+     "chosen_valid": true,
+     "gap": 0,
+     "horizon": 6,
+     "level": 2,
+     "true_bfs_status": "goal",
+     "true_shortest_len": 6,
+     "twin_plan_found": true,
+     "twin_plan_status": "goal"
+    },
+    {
+     "agent_tail_len": 6,
+     "alphabet_size": 7,
+     "candidates": [
+      {
+       "died": false,
+       "plan_len": 6,
+       "steps_used": 6,
+       "valid": true
+      }
+     ],
+     "chosen_len": 6,
+     "chosen_steps_used": 6,
+     "chosen_valid": true,
+     "gap": 0,
+     "horizon": 6,
+     "level": 3,
+     "true_bfs_status": "goal",
+     "true_shortest_len": 6,
+     "twin_plan_found": true,
+     "twin_plan_status": "goal"
+    },
+    {
+     "agent_tail_len": 6,
+     "alphabet_size": 5,
+     "horizon": 6,
+     "level": 4,
+     "twin_plan_found": false,
+     "twin_plan_status": "none"
+    },
+    {
+     "agent_tail_len": 6,
+     "alphabet_size": 8,
+     "candidates": [
+      {
+       "died": false,
+       "plan_len": 6,
+       "steps_used": 6,
+       "valid": true
+      }
+     ],
+     "chosen_len": 6,
+     "chosen_steps_used": 6,
+     "chosen_valid": true,
+     "gap": 0,
+     "horizon": 6,
+     "level": 5,
+     "true_bfs_status": "goal",
+     "true_shortest_len": 6,
+     "twin_plan_found": true,
+     "twin_plan_status": "goal"
+    }
+   ],
+   "replay_full": true,
+   "seconds": 27.1,
+   "total_records": 236,
+   "verified_records": 236,
+   "won": true
+  },
+  "r11l": {
+   "levels": [
+    {
+     "agent_tail_len": 5,
+     "alphabet_size": 4,
+     "candidates": [
+      {
+       "died": false,
+       "plan_len": 3,
+       "steps_used": 3,
+       "valid": true
+      },
+      {
+       "died": false,
+       "plan_len": 3,
+       "steps_used": 3,
+       "valid": true
+      },
+      {
+       "died": false,
+       "plan_len": 4,
+       "steps_used": 4,
+       "valid": true
+      }
+     ],
+     "chosen_is_true_best": true,
+     "chosen_len": 3,
+     "chosen_steps_used": 3,
+     "chosen_valid": true,
+     "gap": 0,
+     "horizon": 5,
+     "kendall_tau_b": 1.0,
+     "level": 0,
+     "true_bfs_status": "goal",
+     "true_shortest_len": 3,
+     "twin_plan_found": true,
+     "twin_plan_status": "goal"
+    },
+    {
+     "agent_tail_len": 6,
+     "alphabet_size": 11,
+     "horizon": 6,
+     "level": 1,
+     "twin_plan_found": false,
+     "twin_plan_status": "timeout"
+    },
+    {
+     "agent_tail_len": 6,
+     "alphabet_size": 12,
+     "horizon": 6,
+     "level": 2,
+     "twin_plan_found": false,
+     "twin_plan_status": "timeout"
+    },
+    {
+     "agent_tail_len": 6,
+     "alphabet_size": 12,
+     "candidates": [
+      {
+       "died": false,
+       "plan_len": 4,
+       "steps_used": null,
+       "valid": false
+      }
+     ],
+     "chosen_len": 4,
+     "chosen_steps_used": null,
+     "chosen_valid": false,
+     "horizon": 6,
+     "level": 3,
+     "true_bfs_status": "none",
+     "true_shortest_len": null,
+     "twin_plan_found": true,
+     "twin_plan_status": "goal"
+    },
+    {
+     "agent_tail_len": 6,
+     "alphabet_size": 12,
+     "candidates": [
+      {
+       "died": false,
+       "plan_len": 1,
+       "steps_used": null,
+       "valid": false
+      },
+      {
+       "died": false,
+       "plan_len": 2,
+       "steps_used": null,
+       "valid": false
+      },
+      {
+       "died": false,
+       "plan_len": 2,
+       "steps_used": null,
+       "valid": false
+      },
+      {
+       "died": false,
+       "plan_len": 2,
+       "steps_used": null,
+       "valid": false
+      },
+      {
+       "died": false,
+       "plan_len": 2,
+       "steps_used": null,
+       "valid": false
+      },
+      {
+       "died": false,
+       "plan_len": 2,
+       "steps_used": null,
+       "valid": false
+      }
+     ],
+     "chosen_is_true_best": false,
+     "chosen_len": 1,
+     "chosen_steps_used": null,
+     "chosen_valid": false,
+     "horizon": 6,
+     "kendall_tau_b": null,
+     "level": 4,
+     "true_bfs_status": "none",
+     "true_shortest_len": null,
+     "twin_plan_found": true,
+     "twin_plan_status": "goal"
+    },
+    {
+     "agent_tail_len": 6,
+     "alphabet_size": 11,
+     "horizon": 6,
+     "level": 5,
+     "twin_plan_found": false,
+     "twin_plan_status": "timeout"
+    }
+   ],
+   "replay_full": true,
+   "seconds": 160.0,
+   "total_records": 85,
+   "verified_records": 85,
+   "won": true
+  },
+  "re86": {
+   "levels": [
+    {
+     "agent_tail_len": 6,
+     "alphabet_size": 5,
+     "candidates": [
+      {
+       "died": false,
+       "plan_len": 6,
+       "steps_used": 6,
+       "valid": true
+      },
+      {
+       "died": false,
+       "plan_len": 6,
+       "steps_used": 6,
+       "valid": true
+      }
+     ],
+     "chosen_is_true_best": true,
+     "chosen_len": 6,
+     "chosen_steps_used": 6,
+     "chosen_valid": true,
+     "gap": 0,
+     "horizon": 6,
+     "kendall_tau_b": null,
+     "level": 0,
+     "true_bfs_status": "goal",
+     "true_shortest_len": 6,
+     "twin_plan_found": true,
+     "twin_plan_status": "goal"
+    },
+    {
+     "agent_tail_len": 6,
+     "alphabet_size": 5,
+     "candidates": [
+      {
+       "died": false,
+       "plan_len": 6,
+       "steps_used": 6,
+       "valid": true
+      },
+      {
+       "died": false,
+       "plan_len": 6,
+       "steps_used": 6,
+       "valid": true
+      }
+     ],
+     "chosen_is_true_best": true,
+     "chosen_len": 6,
+     "chosen_steps_used": 6,
+     "chosen_valid": true,
+     "gap": 0,
+     "horizon": 6,
+     "kendall_tau_b": null,
+     "level": 1,
+     "true_bfs_status": "goal",
+     "true_shortest_len": 6,
+     "twin_plan_found": true,
+     "twin_plan_status": "goal"
+    },
+    {
+     "agent_tail_len": 6,
+     "alphabet_size": 5,
+     "candidates": [
+      {
+       "died": false,
+       "plan_len": 6,
+       "steps_used": 6,
+       "valid": true
+      }
+     ],
+     "chosen_len": 6,
+     "chosen_steps_used": 6,
+     "chosen_valid": true,
+     "gap": 0,
+     "horizon": 6,
+     "level": 2,
+     "true_bfs_status": "goal",
+     "true_shortest_len": 6,
+     "twin_plan_found": true,
+     "twin_plan_status": "goal"
+    },
+    {
+     "agent_tail_len": 6,
+     "alphabet_size": 5,
+     "candidates": [
+      {
+       "died": false,
+       "plan_len": 5,
+       "steps_used": null,
+       "valid": false
+      },
+      {
+       "died": false,
+       "plan_len": 5,
+       "steps_used": null,
+       "valid": false
+      }
+     ],
+     "chosen_is_true_best": false,
+     "chosen_len": 5,
+     "chosen_steps_used": null,
+     "chosen_valid": false,
+     "horizon": 6,
+     "kendall_tau_b": null,
+     "level": 3,
+     "true_bfs_status": "goal",
+     "true_shortest_len": 6,
+     "twin_plan_found": true,
+     "twin_plan_status": "goal"
+    },
+    {
+     "agent_tail_len": 6,
+     "alphabet_size": 5,
+     "candidates": [
+      {
+       "died": false,
+       "plan_len": 3,
+       "steps_used": null,
+       "valid": false
+      },
+      {
+       "died": false,
+       "plan_len": 3,
+       "steps_used": null,
+       "valid": false
+      },
+      {
+       "died": false,
+       "plan_len": 4,
+       "steps_used": null,
+       "valid": false
+      },
+      {
+       "died": false,
+       "plan_len": 4,
+       "steps_used": null,
+       "valid": false
+      },
+      {
+       "died": false,
+       "plan_len": 6,
+       "steps_used": null,
+       "valid": false
+      }
+     ],
+     "chosen_is_true_best": false,
+     "chosen_len": 3,
+     "chosen_steps_used": null,
+     "chosen_valid": false,
+     "horizon": 6,
+     "kendall_tau_b": null,
+     "level": 4,
+     "true_bfs_status": "none",
+     "true_shortest_len": null,
+     "twin_plan_found": true,
+     "twin_plan_status": "goal"
+    },
+    {
+     "agent_tail_len": 6,
+     "alphabet_size": 5,
+     "horizon": 6,
+     "level": 5,
+     "twin_plan_found": false,
+     "twin_plan_status": "none"
+    },
+    {
+     "agent_tail_len": 6,
+     "alphabet_size": 5,
+     "horizon": 6,
+     "level": 6,
+     "twin_plan_found": false,
+     "twin_plan_status": "none"
+    },
+    {
+     "agent_tail_len": 6,
+     "alphabet_size": 5,
+     "candidates": [
+      {
+       "died": false,
+       "plan_len": 6,
+       "steps_used": 6,
+       "valid": true
+      }
+     ],
+     "chosen_len": 6,
+     "chosen_steps_used": 6,
+     "chosen_valid": true,
+     "gap": 0,
+     "horizon": 6,
+     "level": 7,
+     "true_bfs_status": "goal",
+     "true_shortest_len": 6,
+     "twin_plan_found": true,
+     "twin_plan_status": "goal"
+    }
+   ],
+   "replay_full": true,
+   "seconds": 91.7,
+   "total_records": 749,
+   "verified_records": 749,
+   "won": true
+  },
+  "s5i5": {
+   "levels": [
+    {
+     "agent_tail_len": 6,
+     "alphabet_size": 3,
+     "candidates": [
+      {
+       "died": false,
+       "plan_len": 6,
+       "steps_used": 6,
+       "valid": true
+      },
+      {
+       "died": false,
+       "plan_len": 6,
+       "steps_used": 6,
+       "valid": true
+      }
+     ],
+     "chosen_is_true_best": true,
+     "chosen_len": 6,
+     "chosen_steps_used": 6,
+     "chosen_valid": true,
+     "gap": 0,
+     "horizon": 6,
+     "kendall_tau_b": null,
+     "level": 0,
+     "true_bfs_status": "goal",
+     "true_shortest_len": 6,
+     "twin_plan_found": true,
+     "twin_plan_status": "goal"
+    },
+    {
+     "agent_tail_len": 6,
+     "alphabet_size": 7,
+     "candidates": [
+      {
+       "died": false,
+       "plan_len": 6,
+       "steps_used": 6,
+       "valid": true
+      }
+     ],
+     "chosen_len": 6,
+     "chosen_steps_used": 6,
+     "chosen_valid": true,
+     "gap": 0,
+     "horizon": 6,
+     "level": 1,
+     "true_bfs_status": "goal",
+     "true_shortest_len": 6,
+     "twin_plan_found": true,
+     "twin_plan_status": "goal"
+    },
+    {
+     "agent_tail_len": 6,
+     "alphabet_size": 7,
+     "candidates": [
+      {
+       "died": false,
+       "plan_len": 6,
+       "steps_used": 6,
+       "valid": true
+      }
+     ],
+     "chosen_len": 6,
+     "chosen_steps_used": 6,
+     "chosen_valid": true,
+     "gap": 0,
+     "horizon": 6,
+     "level": 2,
+     "true_bfs_status": "goal",
+     "true_shortest_len": 6,
+     "twin_plan_found": true,
+     "twin_plan_status": "goal"
+    },
+    {
+     "agent_tail_len": 6,
+     "alphabet_size": 6,
+     "horizon": 6,
+     "level": 3,
+     "twin_plan_found": false,
+     "twin_plan_status": "none"
+    },
+    {
+     "agent_tail_len": 6,
+     "alphabet_size": 7,
+     "candidates": [
+      {
+       "died": false,
+       "plan_len": 6,
+       "steps_used": null,
+       "valid": false
+      },
+      {
+       "died": false,
+       "plan_len": 6,
+       "steps_used": null,
+       "valid": false
+      }
+     ],
+     "chosen_is_true_best": false,
+     "chosen_len": 6,
+     "chosen_steps_used": null,
+     "chosen_valid": false,
+     "horizon": 6,
+     "kendall_tau_b": null,
+     "level": 4,
+     "true_bfs_status": "goal",
+     "true_shortest_len": 6,
+     "twin_plan_found": true,
+     "twin_plan_status": "goal"
+    },
+    {
+     "agent_tail_len": 6,
+     "alphabet_size": 7,
+     "horizon": 6,
+     "level": 5,
+     "twin_plan_found": false,
+     "twin_plan_status": "none"
+    },
+    {
+     "agent_tail_len": 6,
+     "alphabet_size": 9,
+     "candidates": [
+      {
+       "died": false,
+       "plan_len": 3,
+       "steps_used": null,
+       "valid": false
+      },
+      {
+       "died": false,
+       "plan_len": 4,
+       "steps_used": null,
+       "valid": false
+      },
+      {
+       "died": false,
+       "plan_len": 4,
+       "steps_used": null,
+       "valid": false
+      },
+      {
+       "died": false,
+       "plan_len": 4,
+       "steps_used": null,
+       "valid": false
+      },
+      {
+       "died": false,
+       "plan_len": 4,
+       "steps_used": null,
+       "valid": false
+      },
+      {
+       "died": false,
+       "plan_len": 5,
+       "steps_used": null,
+       "valid": false
+      }
+     ],
+     "chosen_is_true_best": false,
+     "chosen_len": 3,
+     "chosen_steps_used": null,
+     "chosen_valid": false,
+     "horizon": 6,
+     "kendall_tau_b": null,
+     "level": 6,
+     "true_bfs_status": "none",
+     "true_shortest_len": null,
+     "twin_plan_found": true,
+     "twin_plan_status": "goal"
+    },
+    {
+     "agent_tail_len": 6,
+     "alphabet_size": 7,
+     "candidates": [
+      {
+       "died": false,
+       "plan_len": 6,
+       "steps_used": 6,
+       "valid": true
+      }
+     ],
+     "chosen_len": 6,
+     "chosen_steps_used": 6,
+     "chosen_valid": true,
+     "gap": 0,
+     "horizon": 6,
+     "level": 7,
+     "true_bfs_status": "goal",
+     "true_shortest_len": 6,
+     "twin_plan_found": true,
+     "twin_plan_status": "goal"
+    }
+   ],
+   "replay_full": true,
+   "seconds": 40.6,
+   "total_records": 348,
+   "verified_records": 348,
+   "won": true
+  },
+  "sb26": {
+   "levels": [
+    {
+     "agent_tail_len": 6,
+     "alphabet_size": 9,
+     "horizon": 6,
+     "level": 0,
+     "twin_plan_found": false,
+     "twin_plan_status": "timeout"
+    },
+    {
+     "agent_tail_len": 6,
+     "alphabet_size": 11,
+     "horizon": 6,
+     "level": 1,
+     "twin_plan_found": false,
+     "twin_plan_status": "timeout"
+    },
+    {
+     "agent_tail_len": 6,
+     "alphabet_size": 12,
+     "horizon": 6,
+     "level": 2,
+     "twin_plan_found": false,
+     "twin_plan_status": "timeout"
+    },
+    {
+     "agent_tail_len": 6,
+     "alphabet_size": 12,
+     "horizon": 6,
+     "level": 3,
+     "twin_plan_found": false,
+     "twin_plan_status": "timeout"
+    },
+    {
+     "agent_tail_len": 6,
+     "alphabet_size": 12,
+     "horizon": 6,
+     "level": 4,
+     "twin_plan_found": false,
+     "twin_plan_status": "timeout"
+    },
+    {
+     "agent_tail_len": 6,
+     "alphabet_size": 12,
+     "horizon": 6,
+     "level": 5,
+     "twin_plan_found": false,
+     "twin_plan_status": "timeout"
+    },
+    {
+     "agent_tail_len": 6,
+     "alphabet_size": 12,
+     "horizon": 6,
+     "level": 6,
+     "twin_plan_found": false,
+     "twin_plan_status": "timeout"
+    },
+    {
+     "agent_tail_len": 6,
+     "alphabet_size": 12,
+     "horizon": 6,
+     "level": 7,
+     "twin_plan_found": false,
+     "twin_plan_status": "timeout"
+    }
+   ],
+   "replay_full": true,
+   "seconds": 160.6,
+   "total_records": 137,
+   "verified_records": 137,
+   "won": true
+  },
+  "sc25": {
+   "skipped": "run did not win",
+   "won": false
+  },
+  "sk48": {
+   "levels": [
+    {
+     "agent_tail_len": 6,
+     "alphabet_size": 4,
+     "horizon": 6,
+     "level": 0,
+     "twin_plan_found": false,
+     "twin_plan_status": "none"
+    },
+    {
+     "agent_tail_len": 6,
+     "alphabet_size": 4,
+     "horizon": 6,
+     "level": 1,
+     "twin_plan_found": false,
+     "twin_plan_status": "none"
+    },
+    {
+     "agent_tail_len": 6,
+     "alphabet_size": 4,
+     "horizon": 6,
+     "level": 2,
+     "twin_plan_found": false,
+     "twin_plan_status": "none"
+    },
+    {
+     "agent_tail_len": 6,
+     "alphabet_size": 4,
+     "horizon": 6,
+     "level": 3,
+     "twin_plan_found": false,
+     "twin_plan_status": "none"
+    },
+    {
+     "agent_tail_len": 6,
+     "alphabet_size": 4,
+     "candidates": [
+      {
+       "died": false,
+       "plan_len": 5,
+       "steps_used": null,
+       "valid": false
+      }
+     ],
+     "chosen_len": 5,
+     "chosen_steps_used": null,
+     "chosen_valid": false,
+     "horizon": 6,
+     "level": 4,
+     "true_bfs_status": "goal",
+     "true_shortest_len": 6,
+     "twin_plan_found": true,
+     "twin_plan_status": "goal"
+    },
+    {
+     "agent_tail_len": 6,
+     "alphabet_size": 8,
+     "horizon": 6,
+     "level": 5,
+     "twin_plan_found": false,
+     "twin_plan_status": "none"
+    },
+    {
+     "agent_tail_len": 6,
+     "alphabet_size": 10,
+     "horizon": 6,
+     "level": 6,
+     "twin_plan_found": true,
+     "twin_plan_status": "goal"
+    },
+    {
+     "agent_tail_len": 6,
+     "alphabet_size": 10,
+     "horizon": 6,
+     "level": 7,
+     "twin_plan_found": false,
+     "twin_plan_status": "timeout"
+    }
+   ],
+   "replay_full": true,
+   "seconds": 72.1,
+   "total_records": 752,
+   "verified_records": 752,
+   "won": true
+  },
+  "sp80": {
+   "skipped": "run did not win",
+   "won": false
+  },
+  "su15": {
+   "levels": [
+    {
+     "agent_tail_len": 6,
+     "alphabet_size": 9,
+     "candidates": [
+      {
+       "died": false,
+       "plan_len": 6,
+       "steps_used": 6,
+       "valid": true
+      }
+     ],
+     "chosen_len": 6,
+     "chosen_steps_used": 6,
+     "chosen_valid": true,
+     "gap": 0,
+     "horizon": 6,
+     "level": 0,
+     "true_bfs_status": "goal",
+     "true_shortest_len": 6,
+     "twin_plan_found": true,
+     "twin_plan_status": "goal"
+    },
+    {
+     "agent_tail_len": 6,
+     "alphabet_size": 12,
+     "candidates": [
+      {
+       "died": false,
+       "plan_len": 4,
+       "steps_used": 4,
+       "valid": true
+      },
+      {
+       "died": false,
+       "plan_len": 4,
+       "steps_used": 4,
+       "valid": true
+      },
+      {
+       "died": false,
+       "plan_len": 5,
+       "steps_used": 5,
+       "valid": true
+      },
+      {
+       "died": false,
+       "plan_len": 5,
+       "steps_used": 5,
+       "valid": true
+      },
+      {
+       "died": false,
+       "plan_len": 5,
+       "steps_used": 5,
+       "valid": true
+      },
+      {
+       "died": false,
+       "plan_len": 5,
+       "steps_used": 5,
+       "valid": true
+      }
+     ],
+     "chosen_is_true_best": true,
+     "chosen_len": 4,
+     "chosen_steps_used": 4,
+     "chosen_valid": true,
+     "gap": 0,
+     "horizon": 6,
+     "kendall_tau_b": 1.0,
+     "level": 1,
+     "true_bfs_status": "goal",
+     "true_shortest_len": 4,
+     "twin_plan_found": true,
+     "twin_plan_status": "goal"
+    },
+    {
+     "agent_tail_len": 6,
+     "alphabet_size": 12,
+     "candidates": [
+      {
+       "died": false,
+       "plan_len": 6,
+       "steps_used": 6,
+       "valid": true
+      }
+     ],
+     "chosen_len": 6,
+     "chosen_steps_used": 6,
+     "chosen_valid": true,
+     "gap": 0,
+     "horizon": 6,
+     "level": 2,
+     "true_bfs_status": "goal",
+     "true_shortest_len": 6,
+     "twin_plan_found": true,
+     "twin_plan_status": "goal"
+    },
+    {
+     "agent_tail_len": 6,
+     "alphabet_size": 12,
+     "candidates": [
+      {
+       "died": false,
+       "plan_len": 4,
+       "steps_used": 4,
+       "valid": true
+      },
+      {
+       "died": false,
+       "plan_len": 5,
+       "steps_used": null,
+       "valid": false
+      },
+      {
+       "died": false,
+       "plan_len": 5,
+       "steps_used": null,
+       "valid": false
+      },
+      {
+       "died": false,
+       "plan_len": 5,
+       "steps_used": 5,
+       "valid": true
+      },
+      {
+       "died": false,
+       "plan_len": 5,
+       "steps_used": null,
+       "valid": false
+      },
+      {
+       "died": false,
+       "plan_len": 5,
+       "steps_used": null,
+       "valid": false
+      }
+     ],
+     "chosen_is_true_best": true,
+     "chosen_len": 4,
+     "chosen_steps_used": 4,
+     "chosen_valid": true,
+     "gap": 2,
+     "horizon": 6,
+     "kendall_tau_b": 0.7453559924999299,
+     "level": 3,
+     "true_bfs_status": "goal",
+     "true_shortest_len": 2,
+     "twin_plan_found": true,
+     "twin_plan_status": "goal"
+    },
+    {
+     "agent_tail_len": 5,
+     "alphabet_size": 5,
+     "candidates": [
+      {
+       "died": false,
+       "plan_len": 5,
+       "steps_used": 5,
+       "valid": true
+      },
+      {
+       "died": false,
+       "plan_len": 5,
+       "steps_used": 5,
+       "valid": true
+      }
+     ],
+     "chosen_is_true_best": true,
+     "chosen_len": 5,
+     "chosen_steps_used": 5,
+     "chosen_valid": true,
+     "gap": 0,
+     "horizon": 5,
+     "kendall_tau_b": null,
+     "level": 4,
+     "true_bfs_status": "goal",
+     "true_shortest_len": 5,
+     "twin_plan_found": true,
+     "twin_plan_status": "goal"
+    },
+    {
+     "agent_tail_len": 6,
+     "alphabet_size": 12,
+     "candidates": [
+      {
+       "died": false,
+       "plan_len": 4,
+       "steps_used": null,
+       "valid": false
+      },
+      {
+       "died": false,
+       "plan_len": 5,
+       "steps_used": 4,
+       "valid": true
+      },
+      {
+       "died": false,
+       "plan_len": 5,
+       "steps_used": 4,
+       "valid": true
+      },
+      {
+       "died": false,
+       "plan_len": 5,
+       "steps_used": null,
+       "valid": false
+      },
+      {
+       "died": false,
+       "plan_len": 5,
+       "steps_used": 4,
+       "valid": true
+      },
+      {
+       "died": false,
+       "plan_len": 5,
+       "steps_used": 4,
+       "valid": true
+      }
+     ],
+     "chosen_is_true_best": false,
+     "chosen_len": 4,
+     "chosen_steps_used": null,
+     "chosen_valid": false,
+     "horizon": 6,
+     "kendall_tau_b": -0.6324555320336759,
+     "level": 5,
+     "true_bfs_status": "goal",
+     "true_shortest_len": 3,
+     "twin_plan_found": true,
+     "twin_plan_status": "goal"
+    },
+    {
+     "agent_tail_len": 6,
+     "alphabet_size": 6,
+     "candidates": [
+      {
+       "died": false,
+       "plan_len": 6,
+       "steps_used": 6,
+       "valid": true
+      },
+      {
+       "died": false,
+       "plan_len": 6,
+       "steps_used": 6,
+       "valid": true
+      }
+     ],
+     "chosen_is_true_best": true,
+     "chosen_len": 6,
+     "chosen_steps_used": 6,
+     "chosen_valid": true,
+     "gap": 0,
+     "horizon": 6,
+     "kendall_tau_b": null,
+     "level": 6,
+     "true_bfs_status": "goal",
+     "true_shortest_len": 6,
+     "twin_plan_found": true,
+     "twin_plan_status": "goal"
+    },
+    {
+     "agent_tail_len": 6,
+     "alphabet_size": 8,
+     "candidates": [
+      {
+       "died": false,
+       "plan_len": 6,
+       "steps_used": 6,
+       "valid": true
+      },
+      {
+       "died": false,
+       "plan_len": 6,
+       "steps_used": 6,
+       "valid": true
+      }
+     ],
+     "chosen_is_true_best": true,
+     "chosen_len": 6,
+     "chosen_steps_used": 6,
+     "chosen_valid": true,
+     "gap": 0,
+     "horizon": 6,
+     "kendall_tau_b": null,
+     "level": 7,
+     "true_bfs_status": "goal",
+     "true_shortest_len": 6,
+     "twin_plan_found": true,
+     "twin_plan_status": "goal"
+    },
+    {
+     "agent_tail_len": 6,
+     "alphabet_size": 11,
+     "candidates": [
+      {
+       "died": false,
+       "plan_len": 4,
+       "steps_used": 4,
+       "valid": true
+      },
+      {
+       "died": false,
+       "plan_len": 5,
+       "steps_used": null,
+       "valid": false
+      },
+      {
+       "died": false,
+       "plan_len": 5,
+       "steps_used": 5,
+       "valid": true
+      },
+      {
+       "died": false,
+       "plan_len": 6,
+       "steps_used": null,
+       "valid": false
+      },
+      {
+       "died": false,
+       "plan_len": 6,
+       "steps_used": 1,
+       "valid": true
+      },
+      {
+       "died": false,
+       "plan_len": 6,
+       "steps_used": null,
+       "valid": false
+      }
+     ],
+     "chosen_is_true_best": false,
+     "chosen_len": 4,
+     "chosen_steps_used": 4,
+     "chosen_valid": true,
+     "gap": 3,
+     "horizon": 6,
+     "kendall_tau_b": 0.26111648393354675,
+     "level": 8,
+     "true_bfs_status": "goal",
+     "true_shortest_len": 1,
+     "twin_plan_found": true,
+     "twin_plan_status": "goal"
+    }
+   ],
+   "replay_full": true,
+   "seconds": 66.4,
+   "total_records": 129,
+   "verified_records": 129,
+   "won": true
+  },
+  "tn36": {
+   "levels": [
+    {
+     "agent_tail_len": 6,
+     "alphabet_size": 7,
+     "candidates": [
+      {
+       "died": false,
+       "plan_len": 5,
+       "steps_used": null,
+       "valid": false
+      },
+      {
+       "died": false,
+       "plan_len": 5,
+       "steps_used": null,
+       "valid": false
+      },
+      {
+       "died": false,
+       "plan_len": 5,
+       "steps_used": null,
+       "valid": false
+      },
+      {
+       "died": false,
+       "plan_len": 5,
+       "steps_used": null,
+       "valid": false
+      },
+      {
+       "died": false,
+       "plan_len": 5,
+       "steps_used": null,
+       "valid": false
+      },
+      {
+       "died": false,
+       "plan_len": 6,
+       "steps_used": null,
+       "valid": false
+      }
+     ],
+     "chosen_is_true_best": false,
+     "chosen_len": 5,
+     "chosen_steps_used": null,
+     "chosen_valid": false,
+     "horizon": 6,
+     "kendall_tau_b": null,
+     "level": 0,
+     "true_bfs_status": "none",
+     "true_shortest_len": null,
+     "twin_plan_found": true,
+     "twin_plan_status": "goal"
+    },
+    {
+     "agent_tail_len": 6,
+     "alphabet_size": 11,
+     "candidates": [
+      {
+       "died": false,
+       "plan_len": 5,
+       "steps_used": null,
+       "valid": false
+      },
+      {
+       "died": false,
+       "plan_len": 5,
+       "steps_used": null,
+       "valid": false
+      },
+      {
+       "died": false,
+       "plan_len": 5,
+       "steps_used": null,
+       "valid": false
+      },
+      {
+       "died": false,
+       "plan_len": 5,
+       "steps_used": null,
+       "valid": false
+      }
+     ],
+     "chosen_is_true_best": false,
+     "chosen_len": 5,
+     "chosen_steps_used": null,
+     "chosen_valid": false,
+     "horizon": 6,
+     "kendall_tau_b": null,
+     "level": 1,
+     "true_bfs_status": "timeout",
+     "true_shortest_len": null,
+     "twin_plan_found": true,
+     "twin_plan_status": "goal"
+    },
+    {
+     "agent_tail_len": 6,
+     "alphabet_size": 12,
+     "horizon": 6,
+     "level": 2,
+     "twin_plan_found": false,
+     "twin_plan_status": "timeout"
+    },
+    {
+     "agent_tail_len": 6,
+     "alphabet_size": 11,
+     "candidates": [
+      {
+       "died": false,
+       "plan_len": 4,
+       "steps_used": null,
+       "valid": false
+      },
+      {
+       "died": false,
+       "plan_len": 4,
+       "steps_used": null,
+       "valid": false
+      },
+      {
+       "died": false,
+       "plan_len": 4,
+       "steps_used": null,
+       "valid": false
+      },
+      {
+       "died": false,
+       "plan_len": 4,
+       "steps_used": null,
+       "valid": false
+      }
+     ],
+     "chosen_is_true_best": false,
+     "chosen_len": 4,
+     "chosen_steps_used": null,
+     "chosen_valid": false,
+     "horizon": 6,
+     "kendall_tau_b": null,
+     "level": 3,
+     "true_bfs_status": "timeout",
+     "true_shortest_len": null,
+     "twin_plan_found": true,
+     "twin_plan_status": "goal"
+    }
+   ],
+   "replay_full": false,
+   "seconds": 192.8,
+   "total_records": 472,
+   "verified_records": 228,
+   "won": true
+  },
+  "tr87": {
+   "levels": [
+    {
+     "agent_tail_len": 6,
+     "alphabet_size": 4,
+     "candidates": [
+      {
+       "died": false,
+       "plan_len": 6,
+       "steps_used": 6,
+       "valid": true
+      }
+     ],
+     "chosen_len": 6,
+     "chosen_steps_used": 6,
+     "chosen_valid": true,
+     "gap": 0,
+     "horizon": 6,
+     "level": 0,
+     "true_bfs_status": "goal",
+     "true_shortest_len": 6,
+     "twin_plan_found": true,
+     "twin_plan_status": "goal"
+    },
+    {
+     "agent_tail_len": 6,
+     "alphabet_size": 4,
+     "candidates": [
+      {
+       "died": false,
+       "plan_len": 6,
+       "steps_used": 6,
+       "valid": true
+      }
+     ],
+     "chosen_len": 6,
+     "chosen_steps_used": 6,
+     "chosen_valid": true,
+     "gap": 0,
+     "horizon": 6,
+     "level": 1,
+     "true_bfs_status": "goal",
+     "true_shortest_len": 6,
+     "twin_plan_found": true,
+     "twin_plan_status": "goal"
+    },
+    {
+     "agent_tail_len": 6,
+     "alphabet_size": 4,
+     "candidates": [
+      {
+       "died": false,
+       "plan_len": 6,
+       "steps_used": 6,
+       "valid": true
+      }
+     ],
+     "chosen_len": 6,
+     "chosen_steps_used": 6,
+     "chosen_valid": true,
+     "gap": 0,
+     "horizon": 6,
+     "level": 2,
+     "true_bfs_status": "goal",
+     "true_shortest_len": 6,
+     "twin_plan_found": true,
+     "twin_plan_status": "goal"
+    },
+    {
+     "agent_tail_len": 6,
+     "alphabet_size": 4,
+     "candidates": [
+      {
+       "died": false,
+       "plan_len": 6,
+       "steps_used": 6,
+       "valid": true
+      }
+     ],
+     "chosen_len": 6,
+     "chosen_steps_used": 6,
+     "chosen_valid": true,
+     "gap": 0,
+     "horizon": 6,
+     "level": 3,
+     "true_bfs_status": "goal",
+     "true_shortest_len": 6,
+     "twin_plan_found": true,
+     "twin_plan_status": "goal"
+    },
+    {
+     "agent_tail_len": 6,
+     "alphabet_size": 4,
+     "candidates": [
+      {
+       "died": false,
+       "plan_len": 6,
+       "steps_used": 6,
+       "valid": true
+      }
+     ],
+     "chosen_len": 6,
+     "chosen_steps_used": 6,
+     "chosen_valid": true,
+     "gap": 0,
+     "horizon": 6,
+     "level": 4,
+     "true_bfs_status": "goal",
+     "true_shortest_len": 6,
+     "twin_plan_found": true,
+     "twin_plan_status": "goal"
+    },
+    {
+     "agent_tail_len": 6,
+     "alphabet_size": 4,
+     "candidates": [
+      {
+       "died": false,
+       "plan_len": 6,
+       "steps_used": 6,
+       "valid": true
+      }
+     ],
+     "chosen_len": 6,
+     "chosen_steps_used": 6,
+     "chosen_valid": true,
+     "gap": 0,
+     "horizon": 6,
+     "level": 5,
+     "true_bfs_status": "goal",
+     "true_shortest_len": 6,
+     "twin_plan_found": true,
+     "twin_plan_status": "goal"
+    }
+   ],
+   "replay_full": true,
+   "seconds": 68.2,
+   "total_records": 162,
+   "verified_records": 162,
+   "won": true
+  },
+  "tu93": {
+   "levels": [
+    {
+     "agent_tail_len": 6,
+     "alphabet_size": 4,
+     "candidates": [
+      {
+       "died": false,
+       "plan_len": 6,
+       "steps_used": 6,
+       "valid": true
+      }
+     ],
+     "chosen_len": 6,
+     "chosen_steps_used": 6,
+     "chosen_valid": true,
+     "gap": 0,
+     "horizon": 6,
+     "level": 0,
+     "true_bfs_status": "goal",
+     "true_shortest_len": 6,
+     "twin_plan_found": true,
+     "twin_plan_status": "goal"
+    },
+    {
+     "agent_tail_len": 6,
+     "alphabet_size": 4,
+     "candidates": [
+      {
+       "died": false,
+       "plan_len": 6,
+       "steps_used": 6,
+       "valid": true
+      }
+     ],
+     "chosen_len": 6,
+     "chosen_steps_used": 6,
+     "chosen_valid": true,
+     "gap": 0,
+     "horizon": 6,
+     "level": 1,
+     "true_bfs_status": "goal",
+     "true_shortest_len": 6,
+     "twin_plan_found": true,
+     "twin_plan_status": "goal"
+    },
+    {
+     "agent_tail_len": 6,
+     "alphabet_size": 4,
+     "candidates": [
+      {
+       "died": false,
+       "plan_len": 6,
+       "steps_used": 6,
+       "valid": true
+      }
+     ],
+     "chosen_len": 6,
+     "chosen_steps_used": 6,
+     "chosen_valid": true,
+     "gap": 0,
+     "horizon": 6,
+     "level": 2,
+     "true_bfs_status": "goal",
+     "true_shortest_len": 6,
+     "twin_plan_found": true,
+     "twin_plan_status": "goal"
+    },
+    {
+     "agent_tail_len": 6,
+     "alphabet_size": 4,
+     "candidates": [
+      {
+       "died": false,
+       "plan_len": 6,
+       "steps_used": 6,
+       "valid": true
+      }
+     ],
+     "chosen_len": 6,
+     "chosen_steps_used": 6,
+     "chosen_valid": true,
+     "gap": 0,
+     "horizon": 6,
+     "level": 3,
+     "true_bfs_status": "goal",
+     "true_shortest_len": 6,
+     "twin_plan_found": true,
+     "twin_plan_status": "goal"
+    },
+    {
+     "agent_tail_len": 6,
+     "alphabet_size": 4,
+     "candidates": [
+      {
+       "died": false,
+       "plan_len": 6,
+       "steps_used": 6,
+       "valid": true
+      }
+     ],
+     "chosen_len": 6,
+     "chosen_steps_used": 6,
+     "chosen_valid": true,
+     "gap": 0,
+     "horizon": 6,
+     "level": 4,
+     "true_bfs_status": "goal",
+     "true_shortest_len": 6,
+     "twin_plan_found": true,
+     "twin_plan_status": "goal"
+    },
+    {
+     "agent_tail_len": 6,
+     "alphabet_size": 4,
+     "candidates": [
+      {
+       "died": false,
+       "plan_len": 6,
+       "steps_used": 6,
+       "valid": true
+      }
+     ],
+     "chosen_len": 6,
+     "chosen_steps_used": 6,
+     "chosen_valid": true,
+     "gap": 0,
+     "horizon": 6,
+     "level": 5,
+     "true_bfs_status": "goal",
+     "true_shortest_len": 6,
+     "twin_plan_found": true,
+     "twin_plan_status": "goal"
+    },
+    {
+     "agent_tail_len": 6,
+     "alphabet_size": 4,
+     "candidates": [
+      {
+       "died": false,
+       "plan_len": 6,
+       "steps_used": 6,
+       "valid": true
+      }
+     ],
+     "chosen_len": 6,
+     "chosen_steps_used": 6,
+     "chosen_valid": true,
+     "gap": 0,
+     "horizon": 6,
+     "level": 6,
+     "true_bfs_status": "goal",
+     "true_shortest_len": 6,
+     "twin_plan_found": true,
+     "twin_plan_status": "goal"
+    },
+    {
+     "agent_tail_len": 6,
+     "alphabet_size": 4,
+     "candidates": [
+      {
+       "died": false,
+       "plan_len": 6,
+       "steps_used": 6,
+       "valid": true
+      }
+     ],
+     "chosen_len": 6,
+     "chosen_steps_used": 6,
+     "chosen_valid": true,
+     "gap": 0,
+     "horizon": 6,
+     "level": 7,
+     "true_bfs_status": "goal",
+     "true_shortest_len": 6,
+     "twin_plan_found": true,
+     "twin_plan_status": "goal"
+    },
+    {
+     "agent_tail_len": 6,
+     "alphabet_size": 4,
+     "candidates": [
+      {
+       "died": false,
+       "plan_len": 6,
+       "steps_used": 6,
+       "valid": true
+      }
+     ],
+     "chosen_len": 6,
+     "chosen_steps_used": 6,
+     "chosen_valid": true,
+     "gap": 0,
+     "horizon": 6,
+     "level": 8,
+     "true_bfs_status": "goal",
+     "true_shortest_len": 6,
+     "twin_plan_found": true,
+     "twin_plan_status": "goal"
+    }
+   ],
+   "replay_full": true,
+   "seconds": 39.2,
+   "total_records": 232,
+   "verified_records": 232,
+   "won": true
+  },
+  "vc33": {
+   "levels": [
+    {
+     "agent_tail_len": 4,
+     "alphabet_size": 2,
+     "candidates": [
+      {
+       "died": false,
+       "plan_len": 3,
+       "steps_used": 3,
+       "valid": true
+      },
+      {
+       "died": false,
+       "plan_len": 4,
+       "steps_used": 4,
+       "valid": true
+      }
+     ],
+     "chosen_is_true_best": true,
+     "chosen_len": 3,
+     "chosen_steps_used": 3,
+     "chosen_valid": true,
+     "gap": 0,
+     "horizon": 4,
+     "kendall_tau_b": 1.0,
+     "level": 0,
+     "true_bfs_status": "goal",
+     "true_shortest_len": 3,
+     "twin_plan_found": true,
+     "twin_plan_status": "goal"
+    },
+    {
+     "agent_tail_len": 6,
+     "alphabet_size": 2,
+     "candidates": [
+      {
+       "died": false,
+       "plan_len": 5,
+       "steps_used": 5,
+       "valid": true
+      },
+      {
+       "died": false,
+       "plan_len": 6,
+       "steps_used": 6,
+       "valid": true
+      }
+     ],
+     "chosen_is_true_best": true,
+     "chosen_len": 5,
+     "chosen_steps_used": 5,
+     "chosen_valid": true,
+     "gap": 0,
+     "horizon": 6,
+     "kendall_tau_b": 1.0,
+     "level": 1,
+     "true_bfs_status": "goal",
+     "true_shortest_len": 5,
+     "twin_plan_found": true,
+     "twin_plan_status": "goal"
+    },
+    {
+     "agent_tail_len": 6,
+     "alphabet_size": 4,
+     "candidates": [
+      {
+       "died": false,
+       "plan_len": 6,
+       "steps_used": 6,
+       "valid": true
+      },
+      {
+       "died": false,
+       "plan_len": 6,
+       "steps_used": 6,
+       "valid": true
+      }
+     ],
+     "chosen_is_true_best": true,
+     "chosen_len": 6,
+     "chosen_steps_used": 6,
+     "chosen_valid": true,
+     "gap": 0,
+     "horizon": 6,
+     "kendall_tau_b": null,
+     "level": 2,
+     "true_bfs_status": "goal",
+     "true_shortest_len": 6,
+     "twin_plan_found": true,
+     "twin_plan_status": "goal"
+    },
+    {
+     "agent_tail_len": 6,
+     "alphabet_size": 8,
+     "candidates": [
+      {
+       "died": false,
+       "plan_len": 6,
+       "steps_used": 6,
+       "valid": true
+      },
+      {
+       "died": false,
+       "plan_len": 6,
+       "steps_used": 6,
+       "valid": true
+      }
+     ],
+     "chosen_is_true_best": true,
+     "chosen_len": 6,
+     "chosen_steps_used": 6,
+     "chosen_valid": true,
+     "gap": 0,
+     "horizon": 6,
+     "kendall_tau_b": null,
+     "level": 3,
+     "true_bfs_status": "goal",
+     "true_shortest_len": 6,
+     "twin_plan_found": true,
+     "twin_plan_status": "goal"
+    },
+    {
+     "agent_tail_len": 6,
+     "alphabet_size": 9,
+     "candidates": [
+      {
+       "died": false,
+       "plan_len": 6,
+       "steps_used": 6,
+       "valid": true
+      },
+      {
+       "died": false,
+       "plan_len": 6,
+       "steps_used": 6,
+       "valid": true
+      },
+      {
+       "died": false,
+       "plan_len": 6,
+       "steps_used": 6,
+       "valid": true
+      }
+     ],
+     "chosen_is_true_best": true,
+     "chosen_len": 6,
+     "chosen_steps_used": 6,
+     "chosen_valid": true,
+     "gap": 0,
+     "horizon": 6,
+     "kendall_tau_b": null,
+     "level": 4,
+     "true_bfs_status": "goal",
+     "true_shortest_len": 6,
+     "twin_plan_found": true,
+     "twin_plan_status": "goal"
+    },
+    {
+     "agent_tail_len": 6,
+     "alphabet_size": 6,
+     "candidates": [
+      {
+       "died": false,
+       "plan_len": 6,
+       "steps_used": 6,
+       "valid": true
+      }
+     ],
+     "chosen_len": 6,
+     "chosen_steps_used": 6,
+     "chosen_valid": true,
+     "gap": 0,
+     "horizon": 6,
+     "level": 5,
+     "true_bfs_status": "goal",
+     "true_shortest_len": 6,
+     "twin_plan_found": true,
+     "twin_plan_status": "goal"
+    },
+    {
+     "agent_tail_len": 6,
+     "alphabet_size": 8,
+     "candidates": [
+      {
+       "died": false,
+       "plan_len": 6,
+       "steps_used": 6,
+       "valid": true
+      },
+      {
+       "died": false,
+       "plan_len": 6,
+       "steps_used": 6,
+       "valid": true
+      }
+     ],
+     "chosen_is_true_best": true,
+     "chosen_len": 6,
+     "chosen_steps_used": 6,
+     "chosen_valid": true,
+     "gap": 0,
+     "horizon": 6,
+     "kendall_tau_b": null,
+     "level": 6,
+     "true_bfs_status": "goal",
+     "true_shortest_len": 6,
+     "twin_plan_found": true,
+     "twin_plan_status": "goal"
+    }
+   ],
+   "replay_full": true,
+   "seconds": 104.5,
+   "total_records": 243,
+   "verified_records": 243,
+   "won": true
+  },
+  "wa30": {
+   "levels": [
+    {
+     "agent_tail_len": 6,
+     "alphabet_size": 5,
+     "candidates": [
+      {
+       "died": false,
+       "plan_len": 5,
+       "steps_used": null,
+       "valid": false
+      },
+      {
+       "died": false,
+       "plan_len": 6,
+       "steps_used": null,
+       "valid": false
+      }
+     ],
+     "chosen_is_true_best": false,
+     "chosen_len": 5,
+     "chosen_steps_used": null,
+     "chosen_valid": false,
+     "horizon": 6,
+     "kendall_tau_b": null,
+     "level": 0,
+     "true_bfs_status": "goal",
+     "true_shortest_len": 6,
+     "twin_plan_found": true,
+     "twin_plan_status": "goal"
+    },
+    {
+     "agent_tail_len": 6,
+     "alphabet_size": 5,
+     "horizon": 6,
+     "level": 1,
+     "twin_plan_found": false,
+     "twin_plan_status": "none"
+    },
+    {
+     "agent_tail_len": 6,
+     "alphabet_size": 5,
+     "candidates": [
+      {
+       "died": false,
+       "plan_len": 6,
+       "steps_used": 6,
+       "valid": true
+      },
+      {
+       "died": false,
+       "plan_len": 6,
+       "steps_used": 6,
+       "valid": true
+      },
+      {
+       "died": false,
+       "plan_len": 6,
+       "steps_used": 6,
+       "valid": true
+      },
+      {
+       "died": false,
+       "plan_len": 6,
+       "steps_used": 6,
+       "valid": true
+      }
+     ],
+     "chosen_is_true_best": true,
+     "chosen_len": 6,
+     "chosen_steps_used": 6,
+     "chosen_valid": true,
+     "gap": 0,
+     "horizon": 6,
+     "kendall_tau_b": null,
+     "level": 2,
+     "true_bfs_status": "goal",
+     "true_shortest_len": 6,
+     "twin_plan_found": true,
+     "twin_plan_status": "goal"
+    },
+    {
+     "agent_tail_len": 6,
+     "alphabet_size": 5,
+     "horizon": 6,
+     "level": 3,
+     "twin_plan_found": false,
+     "twin_plan_status": "none"
+    },
+    {
+     "agent_tail_len": 6,
+     "alphabet_size": 5,
+     "horizon": 6,
+     "level": 4,
+     "twin_plan_found": false,
+     "twin_plan_status": "none"
+    },
+    {
+     "agent_tail_len": 6,
+     "alphabet_size": 5,
+     "candidates": [
+      {
+       "died": false,
+       "plan_len": 5,
+       "steps_used": null,
+       "valid": false
+      },
+      {
+       "died": false,
+       "plan_len": 6,
+       "steps_used": null,
+       "valid": false
+      },
+      {
+       "died": false,
+       "plan_len": 6,
+       "steps_used": null,
+       "valid": false
+      },
+      {
+       "died": false,
+       "plan_len": 6,
+       "steps_used": null,
+       "valid": false
+      }
+     ],
+     "chosen_is_true_best": false,
+     "chosen_len": 5,
+     "chosen_steps_used": null,
+     "chosen_valid": false,
+     "horizon": 6,
+     "kendall_tau_b": null,
+     "level": 5,
+     "true_bfs_status": "goal",
+     "true_shortest_len": 6,
+     "twin_plan_found": true,
+     "twin_plan_status": "goal"
+    },
+    {
+     "agent_tail_len": 6,
+     "alphabet_size": 5,
+     "candidates": [
+      {
+       "died": false,
+       "plan_len": 5,
+       "steps_used": null,
+       "valid": false
+      },
+      {
+       "died": false,
+       "plan_len": 6,
+       "steps_used": null,
+       "valid": false
+      }
+     ],
+     "chosen_is_true_best": false,
+     "chosen_len": 5,
+     "chosen_steps_used": null,
+     "chosen_valid": false,
+     "horizon": 6,
+     "kendall_tau_b": null,
+     "level": 6,
+     "true_bfs_status": "goal",
+     "true_shortest_len": 6,
+     "twin_plan_found": true,
+     "twin_plan_status": "goal"
+    },
+    {
+     "agent_tail_len": 6,
+     "alphabet_size": 5,
+     "horizon": 6,
+     "level": 7,
+     "twin_plan_found": false,
+     "twin_plan_status": "none"
+    },
+    {
+     "agent_tail_len": 6,
+     "alphabet_size": 5,
+     "candidates": [
+      {
+       "died": false,
+       "plan_len": 5,
+       "steps_used": null,
+       "valid": false
+      }
+     ],
+     "chosen_len": 5,
+     "chosen_steps_used": null,
+     "chosen_valid": false,
+     "horizon": 6,
+     "level": 8,
+     "true_bfs_status": "goal",
+     "true_shortest_len": 6,
+     "twin_plan_found": true,
+     "twin_plan_status": "goal"
+    }
+   ],
+   "replay_full": true,
+   "seconds": 154.7,
+   "total_records": 723,
+   "verified_records": 723,
+   "won": true
+  }
+ }
+}

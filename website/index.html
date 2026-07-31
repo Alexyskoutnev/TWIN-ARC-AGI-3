@@ -1,0 +1,2183 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Efficiently Solving ARC-AGI-3 Beyond Human Level</title>
+<meta name="description" content="TWIN plays an unknown ARC-AGI-3 game by writing an executable copy of it, model.py, validating the copy against every observed frame, and planning inside it. 21 of 25 games have a pixel-perfect world model. Live audited results." />
+<meta property="og:title" content="Efficiently Solving ARC-AGI-3 Beyond Human Level" />
+<meta property="og:description" content="Play an unknown game by writing an executable copy of it. 23 of 25 ARC-AGI-3 games cleared; ARC score 93.3 vs 78.4 for the prior best; matching human pace on every level scores 100." />
+<meta property="og:image" content="https://arc-agi-3-twin.vercel.app/media/fig_loop_v4.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>👾</text></svg>" />
+<style>
+:root{
+  --ink:#0A0D13; --panel:#0F131B; --panel2:#141926; --raise:#1A2130;
+  --line:#232C3D; --line2:#2E394D;
+  --mist:#8A94A8; --dim:#616C82; --chalk:#E9EDF4; --white:#F7F9FC;
+  --twin:#34D9C4; --twin-dim:#1E6E64; --twin-glow:rgba(52,217,196,.14);
+  --win:#4BCB80; --partial:#E7B44C; --loss:#EB6049; --probe:#E7B44C; --model:#34D9C4;
+  --sans:-apple-system,BlinkMacSystemFont,"Segoe UI","Helvetica Neue",system-ui,Arial,sans-serif;
+  --mono:ui-monospace,"SF Mono","JetBrains Mono","Cascadia Code","Roboto Mono",Menlo,Consolas,monospace;
+  --maxw:1180px;
+  --s1:6px; --s2:12px; --s3:20px; --s4:32px; --s5:52px; --s6:84px;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%; scroll-behavior:smooth}
+body{
+  margin:0; background:var(--ink); color:var(--chalk);
+  font-family:var(--sans); font-size:15px; line-height:1.6;
+  font-feature-settings:"kern" 1; -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility;
+  overflow-x:hidden;
+}
+body::before{ /* faint grid field, the ARC canvas motif */
+  content:""; position:fixed; inset:0; z-index:0; pointer-events:none;
+  background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);
+  background-size:44px 44px; opacity:.14;
+  mask-image:radial-gradient(120% 90% at 50% -10%,#000 30%,transparent 78%);
+}
+a{color:var(--twin); text-decoration:none}
+a:hover{text-decoration:underline; text-underline-offset:3px}
+:focus-visible{outline:2px solid var(--twin); outline-offset:2px; border-radius:3px}
+.mono{font-family:var(--mono); font-variant-numeric:tabular-nums}
+.wrap{max-width:var(--maxw); margin:0 auto; padding:0 24px; position:relative; z-index:1}
+.eyebrow{font-family:var(--mono); font-size:12px; letter-spacing:.16em; text-transform:uppercase; color:var(--twin); font-weight:600}
+h2{font-size:clamp(24px,3.4vw,36px); line-height:1.1; letter-spacing:-.02em; font-weight:750; margin:0; text-wrap:balance}
+p{margin:0}
+.lede{color:var(--mist); font-size:clamp(15px,1.6vw,17px); max-width:66ch}
+section{padding:var(--s6) 0; border-top:1px solid var(--line); position:relative}
+.sec-head{display:flex; flex-direction:column; gap:var(--s2); margin-bottom:var(--s5)}
+
+/* ---------- top bar ---------- */
+header.bar{
+  position:sticky; top:0; z-index:50; backdrop-filter:saturate(140%) blur(10px);
+  background:rgba(10,13,19,.72); border-bottom:1px solid var(--line);
+}
+.bar .row{display:flex; align-items:center; gap:var(--s3); height:56px}
+.brand{display:flex; align-items:center; gap:10px; font-weight:800; letter-spacing:-.01em; font-size:16px}
+.brand .glyph{width:22px; height:22px}
+.brand small{font-family:var(--mono); font-weight:500; font-size:11px; color:var(--mist); letter-spacing:.04em}
+.bar nav{margin-left:auto; display:flex; gap:var(--s3); align-items:center}
+.bar nav a{color:var(--mist); font-size:13px; font-family:var(--mono); letter-spacing:.02em}
+.bar nav a:hover{color:var(--chalk); text-decoration:none}
+.livepill{display:inline-flex; align-items:center; gap:7px; font-family:var(--mono); font-size:12px; color:var(--chalk);
+  padding:5px 10px; border:1px solid var(--line2); border-radius:999px; background:var(--panel)}
+.dot{width:7px; height:7px; border-radius:50%; background:var(--win); box-shadow:0 0 0 0 rgba(75,203,128,.5); animation:pulse 2.2s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(75,203,128,.45)}70%{box-shadow:0 0 0 7px rgba(75,203,128,0)}100%{box-shadow:0 0 0 0 rgba(75,203,128,0)}}
+@media (max-width:840px){.bar nav a.hidesm{display:none}}
+
+/* ---------- hero ---------- */
+.hero{padding-top:var(--s5); padding-bottom:var(--s5); border-top:none}
+.h1{font-size:clamp(36px,6.4vw,68px); line-height:1.0; letter-spacing:-.035em; font-weight:800; margin:14px 0 var(--s3); text-wrap:balance; max-width:20ch}
+.h1 .tw{color:var(--twin)}
+.hero .lede{font-size:clamp(15px,1.8vw,18px); max-width:66ch}
+.badges{display:flex; flex-wrap:wrap; gap:8px; margin-top:var(--s4)}
+.badge{font-family:var(--mono); font-size:12px; color:var(--mist); border:1px solid var(--line2); border-radius:6px; padding:6px 10px; background:var(--panel)}
+.badge b{color:var(--chalk); font-weight:600}
+
+/* ---------- replay player ---------- */
+.player{margin-top:var(--s5); border:1px solid var(--line2); border-radius:16px; background:linear-gradient(180deg,var(--panel2),var(--panel)); box-shadow:0 40px 100px -50px rgba(0,0,0,.95), 0 0 0 1px rgba(52,217,196,.05) inset; overflow:hidden}
+.ptabs{display:flex; flex-wrap:wrap; gap:6px; padding:14px 22px; border-bottom:1px solid var(--line)}
+.ptab{font-family:var(--mono); font-size:11.5px; padding:7px 11px; background:var(--panel); border:1px solid var(--line2); border-radius:8px; color:var(--mist); cursor:pointer; display:inline-flex; gap:7px; align-items:center; white-space:nowrap; transition:border-color .12s}
+.ptab:hover{color:var(--chalk); border-color:var(--twin-dim)}
+.ptab[aria-pressed="true"]{color:#04211D; background:var(--twin); border-color:var(--twin); font-weight:700}
+.ptab[aria-pressed="true"] .won,.ptab[aria-pressed="true"] .part{color:#04211D; border-color:rgba(4,33,29,.35); background:rgba(4,33,29,.12)}
+.ptab .won{font-size:9.5px; color:var(--win); border:1px solid #245c39; border-radius:4px; padding:1px 5px; background:rgba(75,203,128,.08)}
+.pbody{display:grid; grid-template-columns:1fr 1fr; gap:0}
+@media (max-width:860px){.pbody{grid-template-columns:1fr}}
+.pane{padding:22px; position:relative}
+.pane + .pane{border-left:1px solid var(--line)}
+@media (max-width:860px){.pane + .pane{border-left:none; border-top:1px solid var(--line)}}
+.pane .phead{display:flex; align-items:center; justify-content:space-between; font-family:var(--mono); font-size:11.5px; color:var(--mist); margin-bottom:12px; letter-spacing:.03em; gap:10px; flex-wrap:wrap; min-height:26px}
+.pane .phead .src{display:flex; align-items:center; gap:7px}
+.pane .phead .src i{width:8px;height:8px;border-radius:2px;display:inline-block}
+.stage{position:relative; border-radius:10px; overflow:hidden; border:1px solid var(--line); background:#05070B}
+.stage canvas{width:100%; aspect-ratio:1/1; display:block; image-rendering:pixelated}
+.stage .xh{position:absolute; width:26px; height:26px; margin:-13px 0 0 -13px; border:2px solid #fff; border-radius:50%; box-shadow:0 0 0 2px rgba(0,0,0,.55), 0 0 18px rgba(255,255,255,.5); pointer-events:none; opacity:0; transition:opacity .15s}
+.stage .xh::after{content:""; position:absolute; inset:9px; border-radius:50%; background:#fff; opacity:.85}
+.stage .wm{position:absolute; right:8px; top:8px; font-family:var(--mono); font-size:9.5px; letter-spacing:.08em; color:rgba(233,237,244,.55); background:rgba(10,13,19,.55); padding:3px 7px; border-radius:5px; backdrop-filter:blur(3px)}
+.pane .pfoot{margin-top:12px; font-family:var(--mono); font-size:12px; display:flex; justify-content:space-between; align-items:center; gap:10px; min-height:20px}
+.pane .pfoot .ok{color:var(--twin)} .pane .pfoot .bad{color:var(--loss)}
+.pcontrols{border-top:1px solid var(--line); padding:16px 22px 18px; display:flex; flex-direction:column; gap:12px}
+.tline{display:flex; align-items:center; gap:14px; flex-wrap:wrap}
+.tline .btn-play{width:40px; height:40px; border-radius:10px; border:1px solid var(--line2); background:var(--raise); color:var(--chalk); cursor:pointer; display:flex; align-items:center; justify-content:center; flex:none; transition:border-color .15s}
+.tline .btn-play:hover{border-color:var(--twin)}
+.tline .btn-play svg{width:15px; height:15px; fill:currentColor}
+.scrub{flex:1; min-width:180px; position:relative; height:26px; display:flex; align-items:center}
+.scrub .bands{position:absolute; inset:9px 0; border-radius:4px; overflow:hidden; display:flex}
+.scrub .bands i{height:100%}
+.scrub input[type=range]{position:relative; width:100%; margin:0; -webkit-appearance:none; appearance:none; background:transparent; height:26px; cursor:pointer; z-index:2}
+.scrub input[type=range]::-webkit-slider-thumb{-webkit-appearance:none; width:14px; height:22px; border-radius:5px; background:var(--white); border:1px solid var(--line2); box-shadow:0 2px 8px rgba(0,0,0,.6)}
+.scrub input[type=range]::-moz-range-thumb{width:14px; height:22px; border-radius:5px; background:var(--white); border:1px solid var(--line2)}
+.tstats{font-family:var(--mono); font-size:12px; color:var(--mist); display:flex; gap:16px; flex:none; white-space:nowrap}
+.tstats b{color:var(--chalk); font-weight:600}
+.speed{display:inline-flex; border:1px solid var(--line2); border-radius:7px; overflow:hidden; flex:none}
+.speed button{font-family:var(--mono); font-size:11px; background:var(--panel); color:var(--mist); border:none; padding:6px 9px; cursor:pointer; border-right:1px solid var(--line2)}
+.speed button:last-child{border-right:none}
+.speed button[aria-pressed="true"]{background:var(--raise); color:var(--chalk)}
+.reason{display:flex; gap:10px; align-items:flex-start; font-family:var(--mono); font-size:12.5px; color:var(--mist); min-height:40px; line-height:1.5}
+.reason .rtag{flex:none; font-size:10px; letter-spacing:.08em; padding:3px 7px; border-radius:4px; margin-top:1px}
+.reason .rtag.probe{color:var(--probe); border:1px solid #5f5228; background:rgba(231,180,76,.07)}
+.reason .rtag.model{color:var(--model); border:1px solid var(--twin-dim); background:var(--twin-glow)}
+.reason .rtxt{color:var(--chalk)}
+.reason .rtxt .act{color:var(--mist)}
+
+/* ---------- scoreboard ---------- */
+.score-band{display:grid; grid-template-columns:repeat(4,1fr); gap:1px; background:var(--line); border:1px solid var(--line); border-radius:12px; overflow:hidden; margin-top:var(--s5)}
+@media (max-width:760px){.score-band{grid-template-columns:repeat(2,1fr)}}
+.score{background:var(--panel); padding:22px 20px; display:flex; flex-direction:column; gap:4px}
+.score .k{font-family:var(--mono); font-size:11.5px; letter-spacing:.1em; text-transform:uppercase; color:var(--mist)}
+.score .v{font-size:clamp(30px,4.4vw,46px); font-weight:780; letter-spacing:-.02em; line-height:1; font-variant-numeric:tabular-nums}
+.score .s{font-family:var(--mono); font-size:12px; color:var(--mist)}
+.score.hi .v{color:var(--twin)}
+
+/* ---------- architecture ---------- */
+.arch{border:1px solid var(--line2); border-radius:14px; background:var(--panel); padding:18px 18px 8px; overflow-x:auto; margin-bottom:var(--s4)}
+.arch svg{display:block; min-width:980px; width:100%; height:auto}
+.loop{display:grid; grid-template-columns:repeat(5,1fr); gap:1px; background:var(--line); border:1px solid var(--line); border-radius:12px; overflow:hidden}
+@media (max-width:900px){.loop{grid-template-columns:1fr 1fr} .loop .step:last-child{grid-column:1 / -1}}
+@media (max-width:560px){.loop{grid-template-columns:1fr}}
+.step{background:var(--panel); padding:22px 20px; display:flex; flex-direction:column; gap:10px; position:relative; min-height:170px}
+.step .n{font-family:var(--mono); font-size:12px; color:var(--twin); letter-spacing:.06em}
+.step h3{margin:0; font-size:16px; letter-spacing:-.01em}
+.step p{color:var(--mist); font-size:13.5px; line-height:1.55}
+.step.free h3::after{content:"free"; font-family:var(--mono); font-size:9.5px; color:var(--twin); border:1px solid var(--twin-dim); border-radius:4px; padding:2px 5px; margin-left:8px; vertical-align:middle; letter-spacing:.05em}
+.step.scored h3::after{content:"scored"; font-family:var(--mono); font-size:9.5px; color:var(--partial); border:1px solid #6a5a2c; border-radius:4px; padding:2px 5px; margin-left:8px; vertical-align:middle}
+
+/* ---------- world model / code ---------- */
+.wm-grid{display:grid; grid-template-columns:1.15fr .85fr; gap:var(--s4); align-items:start}
+@media (max-width:960px){.wm-grid{grid-template-columns:1fr}}
+.codebox{border:1px solid var(--line2); border-radius:14px; background:#0B0F16; overflow:hidden}
+.codebox .chead{display:flex; align-items:center; gap:10px; padding:12px 16px; border-bottom:1px solid var(--line); font-family:var(--mono); font-size:12px; color:var(--mist); flex-wrap:wrap}
+.codebox .chead .fname{color:var(--chalk); font-weight:600}
+.codebox .chead .cstats{margin-left:auto; display:flex; gap:12px; font-size:11px}
+.codebox .chead .exact{color:var(--twin)}
+.ctabs{display:flex; flex-wrap:wrap; gap:5px; padding:12px 16px; border-bottom:1px solid var(--line)}
+.ctabs button{font-family:var(--mono); font-size:10.5px; padding:5px 9px; background:var(--panel); border:1px solid var(--line2); border-radius:7px; color:var(--mist); cursor:pointer; white-space:nowrap}
+.ctabs button:hover{color:var(--chalk); border-color:var(--twin-dim)}
+.ctabs button[aria-pressed="true"]{color:#04211D; background:var(--twin); border-color:var(--twin); font-weight:700}
+.codebox pre{margin:0; padding:16px 0; overflow:auto; max-height:520px; font-family:var(--mono); font-size:12px; line-height:1.65; tab-size:4}
+.codebox code{display:block; min-width:max-content; padding:0 18px}
+.codebox .ln{display:inline-block; width:3.2em; color:var(--dim); text-align:right; margin-right:16px; user-select:none; font-size:10.5px}
+.tok-k{color:#7EB8F0}.tok-s{color:#B8D9A0}.tok-c{color:#5A6A82; font-style:italic}.tok-n{color:#E0B080}.tok-d{color:#34D9C4}
+.codebox .cfoot{border-top:1px solid var(--line); padding:10px 16px; font-family:var(--mono); font-size:11px; color:var(--dim)}
+.wm-side{display:flex; flex-direction:column; gap:var(--s3)}
+.panelbox{border:1px solid var(--line); border-radius:14px; background:var(--panel); padding:20px}
+.panelbox h3{margin:0 0 6px; font-size:15px; letter-spacing:-.01em}
+.panelbox .sub{font-family:var(--mono); font-size:11.5px; color:var(--mist); margin-bottom:14px}
+.evo-svg{width:100%; height:auto; display:block}
+.sc-strip{display:flex; flex-wrap:wrap; gap:6px}
+.sc-cell{font-family:var(--mono); font-size:11px; padding:5px 8px; border-radius:6px; border:1px solid var(--line2); color:var(--mist); background:var(--panel2)}
+.sc-cell.perfect{color:var(--twin); border-color:var(--twin-dim); background:var(--twin-glow)}
+.sc-cell b{color:var(--chalk); font-weight:600}
+.bignum{font-size:clamp(26px,3vw,34px); font-weight:780; letter-spacing:-.02em; line-height:1.1}
+.bignum small{font-size:13px; color:var(--mist); font-weight:400; font-family:var(--mono)}
+
+/* ---------- level gallery ---------- */
+.lv-note{display:inline-flex; gap:8px; align-items:center; font-family:var(--mono); font-size:11.5px; color:var(--twin); border:1px solid var(--twin-dim); background:var(--twin-glow); border-radius:6px; padding:6px 10px; margin-bottom:var(--s3)}
+.lv-grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(190px,1fr)); gap:14px}
+.lv-card{border:1px solid var(--line2); border-radius:12px; background:var(--panel); overflow:hidden; display:flex; flex-direction:column}
+.lv-card .cv{position:relative; background:#05070B; border-bottom:1px solid var(--line)}
+.lv-card canvas{width:100%; aspect-ratio:1/1; display:block; image-rendering:pixelated}
+.lv-card .lbl{position:absolute; left:8px; top:8px; font-family:var(--mono); font-size:10px; letter-spacing:.06em; color:var(--chalk); background:rgba(10,13,19,.65); padding:3px 7px; border-radius:5px; backdrop-filter:blur(3px)}
+.lv-card .meta{padding:12px 14px; display:flex; flex-direction:column; gap:8px}
+.lv-card .r1{display:flex; justify-content:space-between; font-family:var(--mono); font-size:11.5px; color:var(--mist)}
+.lv-card .r1 b{color:var(--chalk)}
+.lv-card .fid{display:flex; align-items:center; gap:7px; font-family:var(--mono); font-size:10.5px}
+.lv-card .fid .bar{flex:1; height:5px; border-radius:3px; background:var(--panel2); border:1px solid var(--line); overflow:hidden}
+.lv-card .fid .bar i{display:block; height:100%; background:linear-gradient(90deg,var(--twin-dim),var(--twin))}
+.lv-card .fid .pv{color:var(--twin); font-weight:600}
+
+/* ---------- level wall ---------- */
+.wgroup{margin-top:var(--s4)}
+.wgroup .whead{display:flex; align-items:center; gap:10px; margin-bottom:12px; font-family:var(--mono)}
+.wgroup .whead .env{font-size:14px; font-weight:700; color:var(--chalk)}
+.wgroup .whead .tag{font-size:10.5px; padding:2px 7px; border-radius:4px; border:1px solid transparent}
+.wgroup .whead .tag.won{color:var(--win); border-color:#245c39; background:rgba(75,203,128,.08)}
+.wgroup .whead .tag.part{color:var(--partial); border-color:#5f5228; background:rgba(231,180,76,.07)}
+.wgroup .whead .rh{font-size:11px; color:var(--mist)}
+.wgroup .lv-grid{grid-template-columns:repeat(auto-fill,minmax(150px,1fr)); gap:10px}
+.wgroup .lv-card .meta{padding:9px 11px}
+.wdiv{margin:var(--s5) 0 var(--s3); padding-top:16px; border-top:1px solid var(--line)}
+.wdiv b{display:block; font-size:15px; color:var(--white); font-weight:660; letter-spacing:-.01em}
+.wdiv span{display:block; font-size:13px; color:var(--mist); margin-top:4px; max-width:70ch}
+.wkey{border:1px solid var(--line); border-radius:12px; background:var(--panel); padding:15px 18px; margin:2px 0 var(--s3)}
+.wkey-t{font-family:var(--mono); font-size:11px; letter-spacing:.1em; text-transform:uppercase; font-weight:700; color:var(--mist); margin-bottom:11px}
+.wkey-g{display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); gap:9px 28px}
+.wkey-g p{font-size:12.5px; line-height:1.5; color:var(--mist); margin:0}
+.wkey-g b{font-family:var(--mono); color:var(--chalk); font-weight:650; margin-right:6px}
+
+/* ---------- meters ---------- */
+.meters{display:flex; flex-direction:column; gap:16px; max-width:760px}
+.meter{display:grid; grid-template-columns:190px 1fr 66px; align-items:center; gap:16px}
+@media (max-width:620px){.meter{grid-template-columns:118px 1fr 52px; gap:10px}}
+.meter .lab{font-family:var(--mono); font-size:13px; color:var(--chalk); display:flex; align-items:center; gap:8px}
+.meter .lab .tag{font-size:10px; color:var(--mist)}
+.track{display:block; height:12px; background:var(--panel2); border:1px solid var(--line); border-radius:999px; overflow:hidden; position:relative}
+.track .fill{display:block; height:100%; border-radius:999px; transform-origin:left; transform:scaleX(0); transition:transform 1s cubic-bezier(.2,.7,.2,1)}
+.meter .num{font-family:var(--mono); font-size:15px; text-align:right; font-variant-numeric:tabular-nums; font-weight:600}
+.meter.human .fill{background:var(--line2)} .meter.human .lab{color:var(--mist)}
+.meter.twin .fill{background:linear-gradient(90deg,var(--twin-dim),var(--twin))} .meter.twin .lab{font-weight:700}
+.meter.opine .fill{background:#9F7CFF}
+.meter.ewm .fill{background:#5A6A8C}
+.meter.plain .fill{background:#485068}
+.meter.base .fill{background:#394054} .meter.base .lab{color:var(--mist)}
+.note{color:var(--dim); font-size:12px; font-family:var(--mono); margin-top:10px}
+.explainer{margin-top:var(--s3); max-width:760px; border:1px solid var(--line); border-left:3px solid var(--twin-dim);
+  border-radius:10px; background:var(--panel); padding:16px 18px}
+.explainer b{display:block; font-size:14.5px; color:var(--white); font-weight:660; margin-bottom:7px}
+.explainer p{font-size:13.5px; line-height:1.6; color:var(--mist); margin:0 0 8px}
+.explainer p:last-child{margin-bottom:0}
+
+/* ---------- controls + matrix ---------- */
+.controls{display:flex; gap:10px; flex-wrap:wrap; align-items:center; margin-bottom:var(--s3); font-family:var(--mono); font-size:12.5px}
+.seg{display:inline-flex; border:1px solid var(--line2); border-radius:8px; overflow:hidden}
+.seg button{font-family:var(--mono); font-size:12px; background:var(--panel); color:var(--mist); border:none; padding:8px 12px; cursor:pointer; border-right:1px solid var(--line2)}
+.seg button:last-child{border-right:none}
+.seg button[aria-pressed="true"]{background:var(--raise); color:var(--chalk)}
+.legend{margin-left:auto; display:flex; gap:14px; color:var(--mist); font-size:11.5px; align-items:center; flex-wrap:wrap}
+.legend i{width:9px; height:9px; border-radius:2px; display:inline-block; margin-right:5px; vertical-align:middle}
+.tablewrap{overflow-x:auto; border:1px solid var(--line); border-radius:12px; background:var(--panel)}
+table{border-collapse:collapse; width:100%; min-width:820px; font-size:13px}
+thead th{position:sticky; top:0; background:var(--panel2); text-align:left; font-family:var(--mono); font-size:11px; letter-spacing:.05em; text-transform:uppercase; color:var(--mist); font-weight:600; padding:12px 12px; border-bottom:1px solid var(--line); white-space:nowrap; z-index:2}
+thead th.sortable{cursor:pointer; user-select:none}
+thead th.sortable:hover{color:var(--chalk)}
+thead th .arw{opacity:.4; font-size:9px; margin-left:4px}
+thead th[aria-sort] .arw{opacity:1; color:var(--twin)}
+tbody td{padding:10px 12px; border-bottom:1px solid var(--line); white-space:nowrap; vertical-align:middle}
+tbody tr:hover td{background:rgba(52,217,196,.035)}
+td.env{font-family:var(--mono); font-weight:600; color:var(--chalk); letter-spacing:.01em}
+.cell{display:flex; flex-direction:column; gap:3px; line-height:1.1}
+.cell .lv{font-family:var(--mono); font-size:12.5px; display:flex; align-items:center; gap:6px}
+.cell .rh{font-family:var(--mono); font-size:11px; color:var(--mist)}
+.cell .rh b{color:var(--chalk); font-weight:600}
+.chip{font-family:var(--mono); font-size:10px; padding:1px 5px; border-radius:4px; border:1px solid transparent}
+.chip.won{color:var(--win); border-color:#245c39; background:rgba(75,203,128,.08)}
+.chip.part{color:var(--partial); border-color:#5f5228; background:rgba(231,180,76,.07)}
+.chip.zero{color:var(--loss); border-color:#5e3229; background:rgba(235,96,73,.07)}
+.dash{color:var(--dim); font-family:var(--mono)}
+.mini{display:inline-block; height:5px; border-radius:3px; background:var(--line2); vertical-align:middle}
+.verdict{font-family:var(--mono); font-size:11px}
+.verdict.up{color:var(--win)} .verdict.eq{color:var(--mist)} .verdict.dn{color:var(--loss)}
+
+/* ---------- live ---------- */
+.live-grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(220px,1fr)); gap:14px}
+.live-card{border:1px solid var(--line2); border-radius:12px; background:var(--panel); padding:16px; display:flex; flex-direction:column; gap:12px}
+.live-card .top{display:flex; align-items:center; justify-content:space-between}
+.live-card .env{font-family:var(--mono); font-weight:700; font-size:15px}
+.live-card .st{font-family:var(--mono); font-size:11px; color:var(--win); display:flex; align-items:center; gap:6px}
+.live-card .st.off{color:var(--mist)}
+.pbarx{height:8px; border-radius:5px; background:var(--panel2); border:1px solid var(--line); overflow:hidden}
+.pbarx i{display:block; height:100%; background:linear-gradient(90deg,var(--twin-dim),var(--twin)); border-radius:5px}
+.live-card .meta{font-family:var(--mono); font-size:11.5px; color:var(--mist); display:flex; justify-content:space-between}
+.empty{color:var(--mist); font-family:var(--mono); font-size:13px}
+
+/* ---------- leaderboard ---------- */
+.lb{border:1px solid var(--line); border-radius:12px; overflow:hidden; background:var(--panel)}
+.lb .lrow{display:grid; grid-template-columns:34px 1fr auto 120px; gap:14px; align-items:center; padding:14px 18px; border-bottom:1px solid var(--line)}
+.lb .lrow:last-child{border-bottom:none}
+.lb .lrow.ours{background:rgba(52,217,196,.05)}
+.lb .rk{font-family:var(--mono); color:var(--mist); font-size:13px}
+.lb .nm{font-weight:600; font-size:14.5px} .lb .nm small{display:block; color:var(--mist); font-weight:400; font-size:12px; font-family:var(--mono)}
+.lb .sc{font-family:var(--mono); font-size:16px; font-weight:700; font-variant-numeric:tabular-nums}
+.lb .scbar{height:6px; border-radius:4px; background:var(--panel2); border:1px solid var(--line); overflow:hidden}
+.lb .scbar i{display:block; height:100%; background:#5A6A8C; border-radius:4px}
+.lb .lrow.human .scbar i{background:var(--line2)}
+.lb .lrow.ours .scbar i{background:linear-gradient(90deg,var(--twin-dim),var(--twin))}
+.lb .lrow.ref{background:rgba(255,255,255,.015)}
+.lb .lrow.ref .nm,.lb .lrow.ref .sc{color:var(--mist)}
+.lb .lrow.ref .scbar i{background:var(--line2)}
+.lb .lrow.ctx{background:repeating-linear-gradient(135deg,rgba(255,255,255,.012) 0 8px,transparent 8px 16px);
+  border-top:1px dashed var(--line2)}
+.lb .lrow.ctx .nm,.lb .lrow.ctx .sc{color:var(--dim)}
+.lb .lrow.ctx .scbar i{background:repeating-linear-gradient(90deg,#4A5568 0 5px,transparent 5px 10px)}
+.lb .lbchip{display:block; font-style:normal; font-family:var(--mono); font-size:9.5px; font-weight:500;
+  letter-spacing:.05em; color:var(--dim); margin-top:3px}
+
+/* ---------- footer ---------- */
+footer{border-top:1px solid var(--line); padding:var(--s5) 0 var(--s6)}
+.cite{border:1px solid var(--line); border-radius:12px; background:var(--panel); padding:20px 22px; font-family:var(--mono); font-size:12.5px; color:var(--mist); overflow-x:auto}
+.cite pre{margin:8px 0 0; white-space:pre; color:var(--chalk)}
+.foot-row{display:flex; justify-content:space-between; gap:20px; flex-wrap:wrap; margin-top:var(--s4); color:var(--mist); font-family:var(--mono); font-size:12px}
+.updated{font-family:var(--mono); font-size:11.5px; color:var(--dim)}
+.prov{display:grid; grid-template-columns:minmax(0,280px) minmax(0,1fr); gap:var(--s4); align-items:start}
+@media (max-width:820px){.prov{grid-template-columns:1fr; gap:var(--s3)}}
+.prov-b{display:flex; flex-direction:column; gap:3px; font-family:var(--mono); font-size:12px; color:var(--mist); line-height:1.5}
+.prov-b b{font-family:var(--sans); font-size:14.5px; color:var(--white); font-weight:660; line-height:1.35; margin-bottom:8px}
+.prov-b em{font-style:normal; color:var(--dim)}
+.prov-t p{font-size:13px; line-height:1.62; color:var(--mist); margin:0 0 11px; max-width:78ch}
+.prov-t p:last-child{margin-bottom:0}
+.prov-t b{color:var(--chalk); font-weight:640}
+footer .cite{margin-top:var(--s4); white-space:pre; color:var(--chalk)}
+
+/* ---------- partial chip on player tabs ---------- */
+.ptab .part{font-size:9.5px; color:var(--partial); border:1px solid #5f5228; border-radius:4px; padding:1px 5px; background:rgba(231,180,76,.07)}
+.ptab .zero{font-size:9.5px; color:var(--loss); border:1px solid #5e3229; border-radius:4px; padding:1px 5px; background:rgba(235,96,73,.07)}
+.ptab[aria-pressed="true"] .zero{color:#04211D; border-color:rgba(4,33,29,.35); background:rgba(4,33,29,.12)}
+
+/* ---------- repair exhibit ---------- */
+.rep-grid{display:grid; grid-template-columns:1fr 1fr; gap:10px}
+.rep-grid figure{margin:0}
+.rep-grid canvas{width:100%; aspect-ratio:1/1; display:block; image-rendering:pixelated; border:1px solid var(--line); border-radius:8px; background:#05070B}
+.rep-grid figcaption{font-family:var(--mono); font-size:10.5px; color:var(--mist); margin-top:6px}
+
+/* ---------- fidelity quadrants ---------- */
+.quad-grid{display:grid; grid-template-columns:1fr 1fr; gap:1px; background:var(--line); border:1px solid var(--line); border-radius:12px; overflow:hidden; margin-top:var(--s4)}
+@media (max-width:700px){.quad-grid{grid-template-columns:1fr}}
+.quad{background:var(--panel); padding:18px 20px; display:flex; flex-direction:column; gap:8px; min-height:120px}
+.quad h4{margin:0; font-size:14.5px; letter-spacing:-.01em}
+.quad .ax{font-family:var(--mono); font-size:10px; letter-spacing:.08em; text-transform:uppercase; color:var(--dim)}
+.quad p{color:var(--mist); font-size:12.5px; line-height:1.5}
+.quad .envs{display:flex; flex-wrap:wrap; gap:5px; margin-top:auto}
+.quad .envs span{font-family:var(--mono); font-size:10.5px; padding:3px 7px; border-radius:5px; border:1px solid var(--line2); color:var(--chalk); background:var(--panel2)}
+.quad.hot{background:rgba(52,217,196,.04)}
+.quad.warn .envs span{border-color:#5f5228; color:var(--partial)}
+
+/* ---------- repairs strip ---------- */
+.rep-strip{display:grid; grid-template-columns:repeat(auto-fill,minmax(250px,1fr)); gap:14px; margin-top:var(--s3)}
+.rep-card{border:1px solid var(--line2); border-radius:12px; background:var(--panel); overflow:hidden}
+.rep-card .cv{position:relative; background:#05070B; border-bottom:1px solid var(--line)}
+.rep-card canvas{width:100%; aspect-ratio:1/1; display:block; image-rendering:pixelated}
+.rep-card .ph{position:absolute; left:8px; top:8px; font-family:var(--mono); font-size:10px; letter-spacing:.06em; padding:3px 8px; border-radius:5px; backdrop-filter:blur(3px)}
+.rep-card .ph.pred{color:#FF9C8A; background:rgba(16,8,6,.88); border:1px solid #7a4034}
+.rep-card .ph.real{color:#8AE8B0; background:rgba(6,16,10,.88); border:1px solid #2e7a4a}
+.rep-card .xh2{position:absolute; width:22px; height:22px; margin:-11px 0 0 -11px; border:2px solid #fff; border-radius:50%; box-shadow:0 0 0 2px rgba(0,0,0,.5); pointer-events:none}
+.rep-card .meta{padding:12px 14px; display:flex; flex-direction:column; gap:7px}
+.rep-card .r1{display:flex; justify-content:space-between; align-items:center; font-family:var(--mono); font-size:11.5px; color:var(--mist)}
+.rep-card .r1 b{color:var(--chalk)}
+.rep-card .chips{display:flex; gap:6px; flex-wrap:wrap}
+.rep-card .chips span{font-family:var(--mono); font-size:10px; padding:2px 7px; border-radius:4px; border:1px solid var(--line2)}
+.rep-card .chips .bad{color:var(--loss); border-color:#5e3229; background:rgba(235,96,73,.07)}
+.rep-card .chips .fix{color:var(--twin); border-color:var(--twin-dim); background:var(--twin-glow)}
+
+/* repair diff modal */
+.dvbtn{font-family:var(--mono); font-size:11px; text-align:left; padding:7px 10px; border-radius:7px; border:1px solid var(--twin-dim); background:var(--twin-glow); color:var(--twin); cursor:pointer}
+.dvbtn:hover{border-color:var(--twin)}
+#dmodal[hidden]{display:none}
+#dmodal{position:fixed; inset:0; z-index:120; display:flex; align-items:center; justify-content:center; background:rgba(5,7,11,.82); backdrop-filter:blur(5px); padding:24px}
+#dmodal .dbox{width:min(940px,94vw); max-height:86vh; display:flex; flex-direction:column; background:#0B0F16; border:1px solid var(--line2); border-radius:14px; box-shadow:0 40px 120px -40px #000}
+#dmodal .dhead{display:flex; align-items:center; justify-content:space-between; gap:14px; padding:14px 20px; border-bottom:1px solid var(--line); font-size:13px; color:var(--chalk)}
+#dmodal .dhead button{background:none; border:1px solid var(--line2); border-radius:7px; color:var(--mist); font-size:14px; padding:4px 10px; cursor:pointer}
+#dmodal .dhead button:hover{color:var(--chalk); border-color:var(--twin)}
+#dmodal pre{margin:0; overflow:auto; padding:18px 22px; font-family:var(--mono); font-size:13px; line-height:1.75}
+#dmodal i{font-style:normal; display:block; white-space:pre; color:var(--mist); padding:0 6px}
+#dmodal i.da{color:#7FE0A4; background:rgba(75,203,128,.10)} #dmodal i.dd{color:#FF9C8A; background:rgba(235,96,73,.09)} #dmodal i.dh{color:var(--twin); margin:8px 0 3px}
+
+/* ---------- head-to-head bars ---------- */
+.h2h{display:flex; flex-direction:column; gap:10px; margin-top:var(--s3); max-width:760px}
+.h2h .row{display:grid; grid-template-columns:52px 1fr; gap:12px; align-items:center; font-family:var(--mono); font-size:12px}
+.h2h .pair{display:flex; flex-direction:column; gap:2px}
+.h2h .b{height:11px; border-radius:3px; position:relative; min-width:3px}
+.h2h .b i{position:absolute; left:calc(100% + 7px); top:-1px; font-style:normal; font-size:10px; color:var(--mist); white-space:nowrap}
+.h2h .b.tw{background:linear-gradient(90deg,var(--twin-dim),var(--twin))}
+.h2h .b.op{background:#B07CF0}
+.h2h .b.ew{background:#F06CA8}
+.h2h .b.hu{background:#5A6A8C}
+.h2h .b.none{background:repeating-linear-gradient(90deg,#1A2130 0 6px,transparent 6px 12px); width:40px; opacity:.5}
+.h2h .b.dnf{opacity:.38}
+.h2h .env{color:var(--chalk); font-weight:600}
+.h2hkey{display:flex; gap:16px; font-family:var(--mono); font-size:11px; color:var(--mist); margin-top:var(--s2)}
+.h2hkey i{width:10px; height:10px; border-radius:3px; display:inline-block; margin-right:5px; vertical-align:middle}
+
+/* ---------- scroll reveal ---------- */
+.reveal{opacity:0; transform:translateY(16px); transition:opacity .62s cubic-bezier(.2,.7,.2,1), transform .62s cubic-bezier(.2,.7,.2,1)}
+.reveal.in{opacity:1; transform:none}
+.reveal.d1{transition-delay:.07s} .reveal.d2{transition-delay:.14s} .reveal.d3{transition-delay:.21s}
+.swap{animation:swapin .32s cubic-bezier(.2,.7,.2,1)}
+@keyframes swapin{from{opacity:0; transform:translateY(6px)}to{opacity:1; transform:none}}
+
+/* ---------- paper figure cards ---------- */
+.pfig{margin:0 0 var(--s4)}
+.pfig .plate{display:block; background:#fff; border:1px solid var(--line2); border-radius:12px; overflow:hidden; position:relative}
+.pfig .plate img{display:block; width:100%; height:auto}
+.pfig figcaption{font-size:12.5px; line-height:1.55; color:var(--dim); margin-top:10px; max-width:88ch}
+.pfig figcaption b{color:var(--mist); font-weight:640}
+.figrow{display:grid; grid-template-columns:1fr 1fr; gap:var(--s3)}
+@media (max-width:860px){.figrow{grid-template-columns:1fr}}
+.figrow>*{min-width:0}
+
+/* ---------- heatmap hover grid ---------- */
+.hmwrap{position:relative; line-height:0}
+.hmwrap .hspot{position:absolute; border:0; padding:0; background:transparent; cursor:crosshair; border-radius:3px;
+  box-shadow:0 0 0 0 rgba(52,217,196,0); transition:box-shadow .18s, background .18s}
+.hmwrap .hspot:hover,.hmwrap .hspot:focus-visible{background:rgba(52,217,196,.13); box-shadow:0 0 0 2px var(--twin)}
+.hmread{display:flex; flex-wrap:wrap; align-items:baseline; gap:8px 18px; margin-top:12px; min-height:24px;
+  font-family:var(--mono); font-size:12.5px; color:var(--mist)}
+.hmread .g{font-size:15px; font-weight:700; color:var(--chalk); letter-spacing:.02em}
+.hmread .p{color:var(--twin); font-weight:700}
+.hmread .hint{color:var(--dim)}
+.statrow{display:grid; grid-template-columns:repeat(4,1fr); gap:1px; background:var(--line); border:1px solid var(--line); border-radius:12px; overflow:hidden; margin:0 0 var(--s4)}
+@media (max-width:760px){.statrow{grid-template-columns:repeat(2,1fr)}}
+.statrow .score{padding:18px 18px}
+.statrow .score .v{font-size:clamp(24px,3.4vw,36px)}
+details.more{margin-top:var(--s3)}
+details.more>summary{cursor:pointer; font-family:var(--mono); font-size:12.5px; color:var(--mist); list-style:none}
+details.more>summary::-webkit-details-marker{display:none}
+details.more>summary::before{content:"+ "; color:var(--twin)}
+details.more[open]>summary::before{content:"– "}
+details.more>summary:hover{color:var(--chalk)}
+details.more>*:not(summary){margin-top:14px}
+
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important; transition:none!important}
+  .track .fill{transform:none!important}
+  .reveal{opacity:1!important; transform:none!important}
+}
+</style>
+</head>
+<body>
+
+<header class="bar">
+  <div class="wrap row">
+    <span class="brand">
+      <svg class="glyph" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <rect x="1.2" y="1.2" width="9.2" height="9.2" rx="1.4" stroke="#34D9C4" stroke-width="1.4"/>
+        <rect x="13.6" y="13.6" width="9.2" height="9.2" rx="1.4" stroke="#8A94A8" stroke-width="1.4"/>
+        <path d="M10.4 5.8h4.8v4.8" stroke="#34D9C4" stroke-width="1.4"/>
+      </svg>
+      TWIN <small>ARC-AGI-3</small>
+    </span>
+    <nav>
+      <a href="#replay" class="hidesm">Replay</a>
+      <a href="#method" class="hidesm">Method</a>
+      <a href="#algorithm" class="hidesm">Algorithm</a>
+      <a href="#interface" class="hidesm">Interface</a>
+      <a href="#worldmodel">The twin</a>
+      <a href="#accuracy">Accuracy</a>
+      <a href="#actions" class="hidesm">Actions</a>
+      <a href="#results">Results</a>
+      <a href="#leaderboard" class="hidesm">Leaderboard</a>
+      <a href="#efficiency" class="hidesm">Cost</a>
+    </nav>
+    <details class="navmenu">
+      <summary>Sections</summary>
+      <div class="navmenu-p">
+        <a href="#replay">Replay</a>
+        <a href="#method">Method</a>
+        <a href="#algorithm">Algorithm</a>
+        <a href="#interface">Interface</a>
+        <a href="#worldmodel">The twin</a>
+        <a href="#accuracy">Accuracy</a>
+        <a href="#actions">Actions</a>
+        <a href="#results">Results</a>
+        <a href="#leaderboard">Leaderboard</a>
+        <a href="#efficiency">Cost</a>
+      </div>
+    </details>
+  </div>
+</header>
+<style>
+/* mobile section menu: only under 840px, where the inline nav collapses */
+.navmenu{display:none}
+.navmenu>summary{list-style:none;cursor:pointer;font-family:var(--mono);font-size:12px;color:var(--mist);
+  border:1px solid var(--line2);border-radius:7px;padding:6px 11px;background:var(--panel)}
+.navmenu>summary::-webkit-details-marker{display:none}
+.navmenu>summary::after{content:" ▾"}
+.navmenu[open]>summary::after{content:" ▴"}
+.navmenu .navmenu-p{position:absolute;right:24px;top:52px;z-index:60;display:grid;gap:2px;
+  min-width:190px;padding:10px 12px;background:rgba(15,19,27,.98);border:1px solid var(--line2);
+  border-radius:10px;box-shadow:0 24px 60px -30px #000}
+.navmenu .navmenu-p a{font-family:var(--mono);font-size:12.5px;color:var(--mist);padding:5px 2px}
+.navmenu .navmenu-p a:hover{color:var(--chalk);text-decoration:none}
+@media (max-width:840px){.navmenu{display:block;margin-left:auto}}
+</style>
+
+<main>
+  <!-- HERO + REPLAY -->
+  <div class="wrap hero" id="replay">
+    <span class="eyebrow">Test-time World-model INference</span>
+    <h1 class="h1">Scoring <span class="tw" data-count="93.3" data-dp="1">93.3</span> on <span style="white-space:nowrap">ARC-AGI-3</span> by writing the game's source code at test time.</h1>
+    <p class="lede">The rules are hidden. The agent writes <span class="mono">model.py</span>, an executable copy of the game, and plans inside it. Left: the real game. Right: <b>the twin's prediction</b>, committed before the frame arrived.</p>
+    <div class="byline">
+      <span>Anonymous authors · paper under double-blind review</span>
+    </div>
+    <p class="verif">Self-reported on the 25 public games, one run each, integrity-audited, artifacts released. 20 of 25 runs started from an empty twin; lf52, sk48, sp80, tn36 and wa30 carried one over.</p>
+    <noscript><p class="verif">Interactive replay requires JavaScript. TWIN scores 93.3 of 100 on the 25-game ARC-AGI-3 public set, clearing 23 of 25 games and 179 of 183 levels.</p></noscript>
+    <div class="badges" id="badges"></div>
+<style>
+.hero .h1{max-width:26ch}
+.hero .byline{display:flex;flex-direction:column;gap:2px;margin-top:var(--s3);
+  font-family:var(--mono);font-size:12px;line-height:1.5;color:var(--mist)}
+.hero .byline em{font-style:normal;color:var(--dim)}
+.hero .verif{margin-top:var(--s3);max-width:66ch;font-size:13px;line-height:1.6;color:var(--dim)}
+.hero .verif b{color:var(--mist);font-weight:600}
+</style>
+
+    <!-- the player -->
+    <div class="player" id="player" hidden>
+      <div class="ptabs" id="ptabs" role="tablist"></div>
+      <div class="pbody">
+        <div class="pane">
+          <div class="phead"><span class="src"><i style="background:var(--mist)"></i>ARC-AGI-3 · GAME SERVER</span><span id="pv-env" class="mono">—</span></div>
+          <div class="stage"><canvas id="cReal" width="64" height="64"></canvas><span class="xh" id="xh"></span><span class="wm">recorded run</span></div>
+          <div class="pfoot"><span id="pv-lv">level —</span><span id="pv-act" style="color:var(--mist)">—</span></div>
+        </div>
+        <div class="pane">
+          <div class="phead"><span class="src"><i style="background:var(--twin)"></i><span id="twinLabel">AGENT'S WORLD MODEL · model.py</span></span></div>
+          <div class="stage"><canvas id="cTwin" width="64" height="64"></canvas><span class="wm" style="color:var(--twin)">model.py · per-frame verdict, committed before the frame arrived</span></div>
+          <div class="pfoot"><span id="pv-match" class="ok">—</span><span id="pv-exact" style="color:var(--mist)">—</span></div>
+        </div>
+      </div>
+      <style>
+      .primbar{display:flex;align-items:center;gap:12px;margin:14px 0 0;flex-wrap:wrap}
+      .primtoggle{display:inline-flex;align-items:center;line-height:1;font-family:var(--mono);font-size:11px;padding:7px 12px;border-radius:7px;border:1px solid var(--line2);background:var(--panel);color:var(--mist);cursor:pointer;flex:none}
+      .primtoggle[aria-pressed="true"]{color:var(--white);border-color:var(--twin);background:#0e1f24}
+      .primhint{font-family:var(--mono);font-size:10.5px;line-height:1.35;color:var(--mist);align-self:center}
+      .primstrip{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:12px}
+      .primstrip[hidden]{display:none}
+      .pcell{margin:0;display:flex;flex-direction:column;gap:6px}
+      .pcell canvas{width:100%;aspect-ratio:1/1;image-rendering:pixelated;border-radius:8px;border:1px solid var(--line2);background:#0b0e14}
+      .pcell figcaption{font-size:11px;color:var(--mist);display:flex;align-items:center;gap:5px;flex-wrap:wrap;line-height:1.4}
+      .pcell figcaption b{color:var(--white);font-weight:600}
+      .pcell figcaption i{width:9px;height:9px;border-radius:2px;display:inline-block}
+      .pcell .ps{color:var(--mist);font-family:var(--mono);font-size:10px;flex-basis:100%}
+      @media(max-width:680px){.primstrip{grid-template-columns:repeat(2,1fr)}}
+      </style>
+      <div class="pcontrols">
+        <div class="tline">
+          <button class="btn-play" id="btnPlay" aria-label="Play / pause">
+            <svg viewBox="0 0 16 16" id="icoPlay"><path d="M4 2.5v11l9-5.5z"/></svg>
+            <svg viewBox="0 0 16 16" id="icoPause" style="display:none"><path d="M4 2h3v12H4zM9 2h3v12H9z"/></svg>
+          </button>
+          <div class="scrub">
+            <div class="bands" id="bands"></div>
+            <input type="range" id="scrub" min="0" max="0" value="0" step="1" aria-label="Scrub timeline"/>
+          </div>
+          <span class="tstats"><span>move <b id="tv-step">0</b>/<b id="tv-n">0</b></span><span>score <b id="tv-rhae">—</b></span></span>
+          <div class="speed" id="speed">
+            <button data-sp="140">1×</button><button data-sp="70" aria-pressed="true">2×</button><button data-sp="28">5×</button><button data-sp="7">20×</button>
+          </div>
+        </div>
+        <div class="reason" id="reason"></div>
+      </div>
+      <div class="primbar">
+        <button id="primBtn" class="primtoggle" aria-pressed="false">◍ show the four primitives</button>
+        <span class="primhint">validate · plan · explore · goal-belief, recomputed on this board</span>
+      </div>
+      <div class="primstrip" id="primstrip" hidden>
+        <figure class="pcell"><canvas id="pcV" width="64" height="64"></canvas><figcaption><i style="background:#c8452f"></i><b>validate</b><span id="pcVs" class="ps"></span></figcaption></figure>
+        <figure class="pcell"><canvas id="pcP" width="64" height="64"></canvas><figcaption><i style="background:#2f6fd0"></i><b>plan</b><span id="pcPs" class="ps"></span></figcaption></figure>
+        <figure class="pcell"><canvas id="pcE" width="64" height="64"></canvas><figcaption><i style="background:#c1901a"></i><b>explore</b><span id="pcEs" class="ps"></span></figcaption></figure>
+        <figure class="pcell"><canvas id="pcG" width="64" height="64"></canvas><figcaption><i style="background:#2f9e5f"></i><b>goal-belief</b><span id="pcGs" class="ps"></span></figcaption></figure>
+      </div>
+    </div>
+
+    <!-- scoreboard -->
+    <div class="score-band" id="scoreband"></div>
+  </div>
+
+  <!-- METHOD / ARCHITECTURE -->
+  <section id="method">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">The loop</span>
+        <h2>Think for free, then spend one checked move.</h2>
+        <p class="lede">Write the twin, replay it against every frame ever seen, search it for a route: all free. Only the executor costs, and it stops at the first wrong prediction.</p>
+      </div>
+      <figure class="loopfig reveal">
+        <a href="media/fig_loop_v4.png" target="_blank" rel="noopener"><img src="media/fig_loop_v4.png" alt="The TWIN loop: observe, write the twin, validate, explore, plan, and checked execution, split into a free zone and a scored zone" loading="lazy"></a>
+        <figcaption>One lap, drawn with real boards from an ft09 run. Left of the boundary is free; the executor on the right is the only thing that ever costs. Click to open full size.</figcaption>
+        <p class="fighint">drag to pan, click to open full size</p>
+      </figure>
+<style>
+#method .loopfig{margin:0 0 30px}
+#method .loopfig a{display:block;background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden;cursor:zoom-in}
+#method .loopfig img{display:block;width:100%;height:auto}
+#method .loopfig figcaption{font-size:12.5px;line-height:1.55;color:var(--dim);margin-top:10px}
+#method .loopfig .fighint{display:none}
+@media(max-width:700px){
+  #method .loopfig a{overflow-x:auto;-webkit-overflow-scrolling:touch}
+  #method .loopfig img{width:1200px;min-width:1200px;max-width:none}
+  #method .loopfig .fighint{display:block;font-family:var(--mono);font-size:11px;color:var(--dim);margin-top:7px}
+}
+</style>
+<style>
+.stepper{margin-top:8px}
+.mnote{font-size:13.5px;line-height:1.55;color:#E9EDF4;background:#141926;border:1px solid #232C3D;border-radius:10px;padding:14px 16px;margin:0 0 22px}
+.mphase{display:flex;align-items:baseline;gap:10px;font-family:var(--sans);font-size:15px;font-weight:700;color:#E9EDF4;margin:26px 0 14px;padding-bottom:8px;border-bottom:1px solid #232C3D}
+.mpz{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;font-weight:700}
+.mpsub{font-weight:400;font-size:12px;color:#616C82;font-family:var(--sans)}
+.mstep{display:grid;grid-template-columns:44px 1fr 250px;gap:16px;align-items:center;padding:14px 0;border-bottom:1px solid #1b2230}
+.mstep:last-child{border-bottom:0}
+.mnum{width:36px;height:36px;border-radius:50%;border:1.6px solid;display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-size:15px;font-weight:700}
+.mtitle{font-family:var(--sans);font-size:15px;font-weight:650;color:#E9EDF4;margin-bottom:3px}
+.mwhat{font-size:13.5px;line-height:1.5;color:#8A94A8;margin-bottom:5px}
+.mex{font-family:var(--mono);font-size:11.5px;color:#616C82}
+.mvis{display:flex;justify-content:flex-end}
+.mvis svg{background:transparent}
+.mloop{font-family:var(--mono);font-size:12px;border:1px dashed;border-radius:8px;padding:9px 14px;margin:12px 0 12px 60px;display:inline-block;background:#141926}
+.mwhy{font-size:12px;line-height:1.5;color:#7d8697;margin-top:7px}
+.mwhy b{color:#9aa4b4;font-weight:600}
+.mtrace{margin-top:8px;display:flex;align-items:baseline;gap:9px;flex-wrap:wrap;font-family:var(--mono);font-size:11px;background:#0b0e14;border:1px solid #1b2230;border-left:2px solid #34D9C4;border-radius:6px;padding:7px 11px;color:#9fb0c4;line-height:1.55}
+.mtrace .mtl{color:#4BCB80;font-weight:700;font-size:9px;letter-spacing:.1em;text-transform:uppercase;white-space:nowrap}
+.mtrace code{color:#9fb0c4;font-family:var(--mono)}
+.mtrace .msrc{color:#5b6572;margin-left:auto;font-size:10px;white-space:nowrap}
+.mimg{width:100%;max-width:250px;image-rendering:pixelated;border:1px solid #232C3D;border-radius:9px;display:block}
+.mtag{font:700 9px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;padding:3px 7px;border-radius:4px;margin-left:9px;vertical-align:middle}
+.mdefs{display:grid;grid-template-columns:auto 1fr;gap:9px 16px;font-size:13px;line-height:1.5;background:#0F131C;border:1px solid #232C3D;border-radius:10px;padding:16px 18px;margin:0 0 22px}
+.mdefs dt{font-family:var(--mono);font-size:12px;color:#E9EDF4;font-weight:700;white-space:nowrap}
+.mdefs dd{margin:0;color:#8A94A8}
+.mdefs dd b{color:#C9D2E0;font-weight:600}
+#method .mwhat code,#method .mdefs code{font-family:var(--mono);font-size:.92em;color:#7FE0D3;background:none;padding:0}
+@media(max-width:820px){.mstep{grid-template-columns:36px 1fr}.mvis{grid-column:1 / -1;justify-content:flex-start;margin-left:52px}.mloop{margin-left:20px}.mdefs{grid-template-columns:1fr;gap:3px 0}.mdefs dt{margin-top:9px}.mbody{min-width:0}.mtrace{flex-wrap:wrap;min-width:0}.mtrace code{overflow-wrap:anywhere}}
+</style>
+<div class="stepper">
+<div class="mphase reveal"><span class="mpz" style="color:#9F7CFF">Phase 1</span> Build a perfect twin <span class="mpsub">free · 2.60B tokens of thinking · 7.1% of scored moves spent as probes</span></div>
+<div class="mstep reveal"><div class="mnum" style="border-color:#9F7CFF;color:#9F7CFF">1</div><div class="mbody"><div class="mtitle">Watch, then act</div><div class="mwhat">See a frame from the live game and press one button.</div><div class="mex">first move of the run</div><div class="mtrace"><span class="mtl">real run</span><code>PROBE ACTION2 &rarr; "changed no playfield cell; falsifies the hypothesis, the bar is a move budget"</code><span class="msrc">ls20 · actions.jsonl</span></div></div><div class="mvis"><img class="mimg" src="media/step_1.png" alt="step 1: the frame before and after the run's first button press, the probe that yields the first transition" loading="lazy"></div></div>
+<div class="mstep reveal"><div class="mnum" style="border-color:#9F7CFF;color:#9F7CFF">2</div><div class="mbody"><div class="mtitle">Record the transition</div><div class="mwhat">Append (before, action, after) to a growing log.</div><div class="mex">1,282 logged before level 7 · sk48</div><div class="mtrace"><span class="mtl">real run</span><code>{"prev":&hellip;,"action":"ACTION6:26,42","next":&hellip;} · 447 lines, oldest first, never edited</code><span class="msrc">tn36 · transitions.jsonl</span></div></div><div class="mvis"><img class="mimg" src="media/step_2.png" alt="step 2: the same before and after pair as it is appended to the transition log" loading="lazy"></div></div>
+<div class="mstep reveal"><div class="mnum" style="border-color:#9F7CFF;color:#9F7CFF">3</div><div class="mbody"><div class="mtitle">Rewrite the twin</div><div class="mwhat">Edit model.py so step(s,a) reproduces what just happened.</div><div class="mex">grows 7,009 → 7,533 lines · sk48</div><div class="mtrace"><span class="mtl">real run</span><code>"the corner pixel changes only on the first interaction" &rarr; model.py edited &rarr; validate: []</code><span class="msrc">ka59 · agent.log</span></div></div><div class="mvis"><img class="mimg" src="media/step_3.png" alt="step 3: the frame the rewritten step() must now reproduce after the edit to model.py" loading="lazy"></div></div>
+<div class="mstep reveal"><div class="mnum" style="border-color:#9F7CFF;color:#9F7CFF">4</div><div class="mbody"><div class="mtitle">Validate against all history<span class="mtag" style="color:#34D9C4;background:rgba(52,217,196,.13)">validate</span></div><div class="mwhat">au.validate replays every logged transition. One wrong cell and the edit is rejected.</div><div class="mex">caught wrong_cells: 33 at step 1,281, repaired before acting · sk48</div><div class="mtrace"><span class="mtl">real run</span><code>validate: [{'i':83,'action':'ACTION3','wrong_cells':1}] &rarr; {"ok":false,"error":"model does not validate"}</code><span class="msrc">ka59 · agent.log</span></div></div><div class="mvis"><img class="mimg" src="media/step_4.png" alt="step 4: the twin's prediction differs from the real frame, so the edit is rejected" loading="lazy"></div></div>
+<div class="mstep reveal"><div class="mnum" style="border-color:#9F7CFF;color:#9F7CFF">5</div><div class="mbody"><div class="mtitle">Find the twin's worst mistake<span class="mtag" style="color:#9F7CFF;background:rgba(159,124,255,.13)">explore</span></div><div class="mwhat">Group the mispredicted cells by button and by the colour of the object that moved. The worst pair is the next rule to fix.</div><div class="mex">“twin MISPREDICTS color 2 under ACTION1 (1/211)” · sk48</div><div class="mtrace"><span class="mtl">real run</span><code>au.gaps: "MISPREDICTS color 12 under ACTION2 (5/5), 2 differing effects &rarr; SPLIT the rule" score 2.6</code><span class="msrc">wa30 · agent.log</span></div></div><div class="mvis"><img class="mimg" src="media/step_5.png" alt="step 5: the mispredicted cells, grouped by action and object colour to rank the rule to repair next" loading="lazy"></div></div>
+<div class="mstep reveal"><div class="mnum" style="border-color:#9F7CFF;color:#9F7CFF">6</div><div class="mbody"><div class="mtitle">Probe once, or repair for free<span class="mtag" style="color:#9F7CFF;background:rgba(159,124,255,.13)">explore</span></div><div class="mwhat">Repair the worst rule, or spend a single probe on a rule seen only once.</div><div class="mex">sk48 needed 0 probes; lf52 needed 14</div><div class="mtrace"><span class="mtl">real run</span><code>validate: [{'i':138,'action':'ACTION4','wrong_cells':72}] &rarr; repaired from the log, no move spent</code><span class="msrc">ka59 · agent.log</span></div></div><div class="mvis"><img class="mimg" src="media/step_6.png" alt="step 6: the miss repaired straight from the log, no scored move spent" loading="lazy"></div></div>
+<div class="mloop" style="border-color:#9F7CFF;color:#9F7CFF">↻ repeat 1–6 until the twin replays every logged transition exactly</div>
+<div class="mphase reveal"><span class="mpz" style="color:#34D9C4">Phase 2</span> Spend moves to win <span class="mpsub">scored · 92.9% of moves execute pre-validated plans · 79.9% predicted cell-exactly</span></div>
+<div class="mstep reveal"><div class="mnum" style="border-color:#34D9C4;color:#34D9C4">7</div><div class="mbody"><div class="mtitle">Plan inside the twin<span class="mtag" style="color:#34D9C4;background:rgba(52,217,196,.13)">plan</span></div><div class="mwhat">Search the code for a route to the goal. Thousands of futures cost zero scored moves.</div><div class="mex">a 122-action route simulated before one real move</div><div class="mtrace"><span class="mtl">real run</span><code>au.plan &rarr; ['ACTION1','ACTION4','ACTION4','ACTION4','ACTION1'] · shortest route, 0 scored moves to find it</code><span class="msrc">ls20 · agent.log</span></div></div><div class="mvis"><img class="mimg" src="media/step_7.png" alt="step 7: the state a route reaches inside the twin, searched before any real move is played" loading="lazy"></div></div>
+<div class="mstep reveal"><div class="mnum" style="border-color:#34D9C4;color:#34D9C4">8</div><div class="mbody"><div class="mtitle">Execute, one checked move<span class="mtag" style="color:#34D9C4;background:rgba(52,217,196,.13)">plan</span></div><div class="mwhat">Play the route a move at a time; hash predicted vs real. A mismatch halts the plan and logs a counterexample.</div><div class="mex">steps 481–485 missed → halted → repaired → resumed at 486</div><div class="mtrace"><span class="mtl">real run</span><code>"guard caught the first mismatch at move 8, 200 changed cells &rarr; halt, log, relearn"</code><span class="msrc">sk48 · agent.log</span></div></div><div class="mvis"><img class="mimg" src="media/step_8.png" alt="step 8: the executed move checked against the twin's prediction, where a mismatch halts the plan" loading="lazy"></div></div>
+<div class="mloop" style="border-color:#4BCB80;color:#4BCB80">✓ all match → level cleared → edit the twin for the next level</div>
+<div class="mloop" style="border-color:#F06AAD;color:#F06AAD">✗ any mismatch → counterexample → back to Phase 1, step 3</div>
+</div>
+    </div>
+  </section>
+
+
+  <!-- ALGORITHM 1 -->
+  <section id="algorithm">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">The whole method</span>
+        <h2>The loop, in 37 lines.</h2>
+        <p class="lede">The entire player. Two of the 37 lines cost anything: the <span style="color:var(--twin)">Submit</span> calls.</p>
+      </div>
+<style>
+#algorithm .algowrap{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:22px;align-items:start}
+#algorithm .algo{background:#0b0e14;border:1px solid var(--line);border-radius:12px;padding:16px 8px 16px 0;font-family:var(--mono);font-size:12.5px;line-height:1.72;overflow-x:auto}
+#algorithm .cap{display:flex;gap:16px;align-items:center;padding:0 16px 12px 16px;margin-bottom:8px;border-bottom:1px solid var(--line);font-size:11px;color:var(--dim)}
+#algorithm .cap .k{display:inline-flex;align-items:center;gap:6px}
+#algorithm .cap i{width:10px;height:10px;border-radius:3px;display:inline-block}
+#algorithm .aln{display:grid;grid-template-columns:34px 1fr;align-items:baseline}
+#algorithm .aln .n{color:#3d4557;text-align:right;padding-right:12px;user-select:none;font-size:11px}
+#algorithm .aln code{white-space:pre;color:#cdd6e4;font-family:var(--mono)}
+#algorithm .aln .c{color:#5b6572;font-style:italic}
+#algorithm .aln .kw{color:#9F7CFF}
+#algorithm .aln .fn{color:#7FE0D3}
+#algorithm .aln.sc{background:rgba(52,217,196,.14);box-shadow:inset 3px 0 0 var(--twin)}
+#algorithm .aln.sc code{color:#eafffb}
+#algorithm .aln.gt{background:rgba(159,124,255,.055)}
+#algorithm .aln .tag{float:right;font-size:8.5px;letter-spacing:.1em;text-transform:uppercase;font-weight:700;padding:2px 6px;border-radius:4px;margin:2px 12px 0 0}
+#algorithm .aln .tag.s{color:var(--twin);background:rgba(52,217,196,.14)}
+#algorithm .amap{display:flex;flex-direction:column;gap:10px}
+#algorithm .amap .a{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px 15px}
+#algorithm .amap .a .ln{font-family:var(--mono);font-size:10.5px;color:var(--dim);letter-spacing:.04em}
+#algorithm .amap .a b{display:block;font-size:14px;color:var(--white);font-weight:640;margin:3px 0 4px}
+#algorithm .amap .a p{font-size:13px;line-height:1.55;color:var(--mist);margin:0}
+#algorithm .amap .a.free b{color:#B79BFF}#algorithm .amap .a.scored b{color:var(--twin)}
+#algorithm .inv{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:22px}
+#algorithm .inv .i{background:#0b0e14;border:1px solid var(--line);border-radius:10px;padding:15px 18px}
+#algorithm .inv .i .e{font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:.08em;color:var(--twin)}
+#algorithm .inv .i b{display:block;font-size:14.5px;color:var(--white);margin:4px 0 6px;font-weight:640}
+#algorithm .inv .i p{font-size:13px;line-height:1.58;color:var(--mist);margin:0}
+#algorithm .inv .i code{font-family:var(--mono);color:#7FE0D3}
+@media(max-width:900px){#algorithm .algowrap{grid-template-columns:1fr}#algorithm .inv{grid-template-columns:1fr}}
+#algorithm .algowrap>*,#algorithm .inv>*{min-width:0}
+#worldmodel .codebox,#worldmodel pre{min-width:0;max-width:100%}
+</style>
+      <div class="algowrap reveal">
+        <div class="algo">
+          <div class="cap"><span class="k"><i style="background:#9F7CFF"></i>free · unlimited</span><span class="k"><i style="background:var(--twin)"></i>scored · the only cost</span><span class="k" style="margin-left:auto">2 of 37 lines cost anything</span></div>
+          <div class="aln"><span class="n">1</span><code>M = (T̂, R̂) ← empty;  D ← ∅   <span class="c">▸ T̂ = identity, R̂ ≡ ⊥</span></code></div>
+          <div class="aln"><span class="n">2</span><code><span class="kw">while</span> game not won <span class="kw">do</span></code></div>
+          <div class="aln"><span class="n">3</span><code>  s ← <span class="fn">Perceive</span>()</code></div>
+          <div class="aln gt"><span class="n">4</span><code>  <span class="kw">while</span> <span class="fn">Validate</span>(T̂, D) returns gaps <span class="kw">do</span></code></div>
+          <div class="aln gt"><span class="n">5</span><code>    g ← <span class="fn">TopGap</span>(<span class="fn">Explore</span>(D, M))</code></div>
+          <div class="aln gt"><span class="n">6</span><code>    T̂ ← <span class="fn">Repair</span>(T̂, g)</code></div>
+          <div class="aln gt"><span class="n">7</span><code>  <span class="kw">end while</span></code></div>
+          <div class="aln"><span class="n">8</span><code>  p ← <span class="fn">Plan</span>(s, T̂, R̂)</code></div>
+          <div class="aln"><span class="n">9</span><code>  <span class="kw">if</span> p = None <span class="kw">then</span></code></div>
+          <div class="aln"><span class="n">10</span><code>    (R̂, p) ← <span class="fn">GoalScout</span>(s, T̂)   <span class="c">▸ propose a goal</span></code></div>
+          <div class="aln"><span class="n">11</span><code>  <span class="kw">end if</span></code></div>
+          <div class="aln"><span class="n">12</span><code>  <span class="kw">if</span> p = None <span class="kw">then</span></code></div>
+          <div class="aln"><span class="n">13</span><code>    a ← <span class="fn">Probe</span>(s, M, D)</code></div>
+          <div class="aln sc"><span class="tag s">scored</span><span class="n">14</span><code>    s′ ← <span class="fn">Submit</span>(a);  append (s, a, s′) to D</code></div>
+          <div class="aln"><span class="n">15</span><code>    <span class="kw">if</span> level boundary <span class="kw">then</span></code></div>
+          <div class="aln"><span class="n">16</span><code>      R̂ ← <span class="fn">UpdateGoal</span>(R̂, completion labels)</code></div>
+          <div class="aln"><span class="n">17</span><code>    <span class="kw">end if</span></code></div>
+          <div class="aln"><span class="n">18</span><code>    <span class="kw">continue</span></code></div>
+          <div class="aln"><span class="n">19</span><code>  <span class="kw">end if</span></code></div>
+          <div class="aln"><span class="n">20</span><code>  (a₁, …, a_k) ← p   <span class="c">▸ the free plan</span></code></div>
+          <div class="aln"><span class="n">21</span><code>  matched ← true;  advanced ← false</code></div>
+          <div class="aln"><span class="n">22</span><code>  <span class="kw">for</span> i = 1 <span class="kw">to</span> k <span class="kw">do</span></code></div>
+          <div class="aln sc"><span class="tag s">scored</span><span class="n">23</span><code>    s′ ← <span class="fn">Submit</span>(aᵢ);  append (s, aᵢ, s′) to D</code></div>
+          <div class="aln"><span class="n">24</span><code>    <span class="kw">if</span> level boundary <span class="kw">then</span></code></div>
+          <div class="aln"><span class="n">25</span><code>      advanced ← true</code></div>
+          <div class="aln"><span class="n">26</span><code>      R̂ ← <span class="fn">UpdateGoal</span>(R̂, completion labels)</code></div>
+          <div class="aln"><span class="n">27</span><code>      <span class="kw">break</span></code></div>
+          <div class="aln"><span class="n">28</span><code>    <span class="kw">end if</span></code></div>
+          <div class="aln"><span class="n">29</span><code>    <span class="kw">if</span> s′ ≠ T̂(s, aᵢ) <span class="kw">then</span></code></div>
+          <div class="aln"><span class="n">30</span><code>      matched ← false;  <span class="kw">break</span>   <span class="c">▸ mismatch → halt</span></code></div>
+          <div class="aln"><span class="n">31</span><code>    <span class="kw">end if</span></code></div>
+          <div class="aln"><span class="n">32</span><code>    s ← s′</code></div>
+          <div class="aln"><span class="n">33</span><code>  <span class="kw">end for</span></code></div>
+          <div class="aln"><span class="n">34</span><code>  <span class="kw">if</span> matched ∧ ¬advanced <span class="kw">then</span></code></div>
+          <div class="aln"><span class="n">35</span><code>    R̂ ← <span class="fn">RejectCandidate</span>(R̂)</code></div>
+          <div class="aln"><span class="n">36</span><code>  <span class="kw">end if</span></code></div>
+          <div class="aln"><span class="n">37</span><code><span class="kw">end while</span></code></div>
+        </div>
+        <div class="amap">
+          <div class="a free"><span class="ln">line 3</span><b>Look at the board</b><p>Read the current frame: 64×64 cells, 16 colours.</p></div>
+          <div class="a free"><span class="ln">lines 4–7 · the gate loop</span><b>Fix the physics until the past replays</b><p>Replay the twin over everything that ever happened. While one cell disagrees, <code style="font-family:var(--mono);color:#7FE0D3">Explore</code> names the worst rule and <code style="font-family:var(--mono);color:#7FE0D3">Repair</code> rewrites it. You never act on a twin that argues with history.</p></div>
+          <div class="a free"><span class="ln">line 8</span><b>Dream a route</b><p>Breadth-first search inside the validated twin for the shortest path to a <code style="font-family:var(--mono);color:#7FE0D3">goal_reached</code> board. Thousands of imagined futures, zero scored moves.</p></div>
+          <div class="a free"><span class="ln">lines 9–11</span><b>Invent a destination</b><p>Twin is right but no route exists? Then the missing piece is the goal. Scout the twin for reachable boards that look like progress and aim at the best one.</p></div>
+          <div class="a scored"><span class="ln">lines 12–18 · one scored move</span><b>Buy one fact</b><p>No plan and no candidate? Spend exactly one real move on the thing the log cannot tell you. If it levels up, that is your first taste of reward.</p></div>
+          <div class="a scored"><span class="ln">lines 20–33 · the scored loop</span><b>Play the plan, stop at the first surprise</b><p>One scored move at a time. A level boundary means the goal was real. The first frame that disagrees stops the plan cold and goes into the log as a counterexample, sending you back to line 4.</p></div>
+          <div class="a"><span class="ln">lines 34–36</span><b>Wrong guess, next</b><p>Reached the imagined goal and nothing happened? That goal was a dud. Retire it and try the next candidate.</p></div>
+        </div>
+      </div>
+      <div class="inv reveal">
+        <div class="i"><span class="e">invariant 1 · the gate</span><b>No scored action on a twin that contradicts the past.</b><p>Every <code>Submit</code> is preceded by <code>au.validate == []</code>. A mismatched move enters the log, so the next <code>Submit</code> fails validation until the twin is repaired. You cannot run a plan through a mistake.</p></div>
+        <div class="i"><span class="e">invariant 2 · the equivalence query</span><b>Every real move is a free experiment.</b><p>A plan either completes, or hands you one clean counterexample for a move you were spending anyway. Repairs scale with the number of rules, not the number of screens.</p></div>
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- INTERFACE: explore / exploit API -->
+  <section id="interface">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">The interface</span>
+        <h2>Four primitives, one gate.</h2>
+        <p class="lede">Four calls between the coding agent and the harness. Validating and planning are pure replay and cost nothing however long they search; only a pre-validated plan step (<b>92.9%</b> of scored moves) or a deliberate probe (<b>7.1%</b>) ever spends one.</p>
+      </div>
+      <figure class="iffig reveal">
+        <img src="media/primitives_dc22.gif" alt="the four primitives, validate, plan, explore and goal-belief, recomputed on a real game" loading="lazy">
+        <figcaption>The primitives recomputed every frame on a real game (dc22). <b style="color:#c8452f">validate</b>: where the model is still wrong (version spaces, Angluin / CEGIS). <b style="color:#2f6fd0">plan</b>: the shortest route inside the twin (MPC, Dyna). <b style="color:#c1901a">explore</b>: the cells a probe would test (active learning, value of information). <b style="color:#2f9e5f">goal-belief</b>: the win state it drives toward (the learned reward).</figcaption>
+      </figure>
+<style>
+#interface .iffig{margin:22px 0 10px}
+#interface .iffig img{width:100%;border:1px solid #232C3D;border-radius:12px;background:#0b0e14;display:block;image-rendering:pixelated}
+#interface .iffig figcaption{font-size:12.5px;color:#8A94A8;line-height:1.55;margin-top:12px;max-width:900px}
+#interface .iffig figcaption b{font-weight:650}
+#interface .ifflow{display:grid;grid-template-columns:1fr 62px 1fr;gap:0;align-items:stretch;margin-top:8px}
+#interface .ifpane{border:1px solid #232C3D;border-radius:14px;background:#0F131C;padding:18px 18px 8px}
+#interface .ifpane.exp{border-color:rgba(159,124,255,.35)}
+#interface .ifpane.exl{border-color:rgba(52,217,196,.35)}
+#interface .ifpz{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;font-weight:700}
+#interface .ifsub{font-size:12.5px;color:#8A94A8;margin:3px 0 14px;line-height:1.45}
+#interface .iffn{padding:11px 0;border-top:1px solid #1b2230}
+#interface .iffn:first-of-type{border-top:0}
+#interface .ifhead{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
+#interface .iffn code{font-family:var(--mono);font-size:12.5px;font-weight:600}
+#interface .ifn{font-family:var(--mono);font-size:11px;color:#616C82;white-space:nowrap}
+#interface .ifn b{color:#8A94A8;font-weight:700}
+#interface .ifdesc{font-size:12.5px;line-height:1.5;color:#8A94A8;margin:5px 0 8px}
+#interface .ifbar{height:4px;background:#161C28;border-radius:3px;overflow:hidden}
+#interface .ifbar span{display:block;height:100%;border-radius:3px;opacity:.85}
+#interface .ifnote{font-size:12px;color:#616C82;font-style:italic;line-height:1.5;margin-top:16px;padding-top:13px;border-top:1px dashed #1b2230}
+#interface .ifarrow{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;color:#4BCB80}
+#interface .ifarrow .ag{font-family:var(--mono);font-size:9px;letter-spacing:.08em;text-transform:uppercase;color:#4BCB80;writing-mode:vertical-rl;transform:rotate(180deg)}
+#interface .ifarrow svg{overflow:visible}
+#interface .ifgate{margin-top:14px;border:1px solid rgba(75,203,128,.4);border-radius:12px;background:#0F131C;padding:14px 18px}
+#interface .ifgate .glab{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;font-weight:700;color:#4BCB80}
+#interface .ifgate .gsub{font-size:12.5px;color:#8A94A8;line-height:1.5;margin:4px 0 12px}
+#interface .ifgate .ggrid{display:grid;grid-template-columns:1fr 1fr;gap:0 26px}
+#interface .ifread{margin-top:14px;display:flex;align-items:center;gap:12px;flex-wrap:wrap;font-family:var(--mono);font-size:11.5px;color:#616C82;border:1px dashed #232C3D;border-radius:12px;padding:12px 16px}
+#interface .ifread b{color:#8A94A8;letter-spacing:.1em;text-transform:uppercase;font-size:10.5px;font-weight:700}
+#interface .ifread code{color:#8A94A8;background:#141926;border:1px solid #232C3D;border-radius:6px;padding:2px 7px}
+#interface .ifstat{margin-top:22px;display:grid;grid-template-columns:auto 1fr;gap:22px;align-items:center;border-top:1px solid #232C3D;padding-top:22px}
+#interface .ifbig{font-family:var(--sans);font-weight:750;font-size:30px;letter-spacing:-.02em;color:#E9EDF4;line-height:1.05}
+#interface .ifbig span{color:#34D9C4}
+#interface .ifcap{font-size:12.5px;color:#8A94A8;line-height:1.55}
+#interface .ifcap b{color:#E9EDF4;font-weight:650}
+#interface .ifprin{font-family:var(--mono);font-size:9px;letter-spacing:.09em;text-transform:uppercase;color:#616C82;font-weight:700;margin-left:8px}
+#interface .ifsplit{display:grid;grid-template-columns:1fr 1fr;gap:0 18px;margin-top:12px}
+#interface .ifstrat{border-top:1px solid #1b2230;padding-top:9px}
+#interface .ifstrat p{font-size:11.5px;line-height:1.5;color:#8A94A8;margin:5px 0 0}
+#interface .istag{font-family:var(--mono);font-size:11px;font-weight:700;margin-right:7px}
+@media(max-width:820px){#interface .ifflow{grid-template-columns:1fr}#interface .ifarrow{flex-direction:row;padding:12px 0}#interface .ifarrow .ag{writing-mode:horizontal-tb;transform:none}#interface .ifgate .ggrid{grid-template-columns:1fr}#interface .ifstat{grid-template-columns:1fr;gap:12px}#interface .ifsplit{grid-template-columns:1fr}}
+</style>
+      <style>
+      #interface .ifx{margin-top:20px}
+      #interface .ifxflow{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+      #interface .ifxnode{font-family:var(--mono);font-size:12.5px;font-weight:600;color:#8A94A8;background:#0F131C;border:1px solid #232C3D;border-radius:9px;padding:8px 13px;cursor:pointer;display:flex;align-items:center;gap:7px;transition:border-color .12s,color .12s,background .12s}
+      #interface .ifxnode i{width:9px;height:9px;border-radius:50%;display:inline-block}
+      #interface .ifxnode:hover{border-color:#3a4658;color:#C9D2E0}
+      #interface .ifxnode[aria-selected="true"]{color:#E9EDF4;border-color:#4a90a8;background:#12202a}
+      #interface .ifxarw{color:#3a4658;font-size:15px}
+      #interface .ifxloop{font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:#4BCB80;border:1px dashed rgba(75,203,128,.4);border-radius:6px;padding:5px 9px}
+      #interface .ifxwin{font-family:var(--mono);font-size:11px;color:#34D9C4;font-weight:700}
+      #interface .ifxbody{display:grid;grid-template-columns:auto 1fr;gap:28px;align-items:start}
+      #interface .ifxview{margin:0}
+      #interface .ifxcrop{position:relative;overflow:hidden;border:1px solid #232C3D;border-radius:10px;background:#0b0e14;width:218px;height:218px}
+      #interface .ifxcrop img{position:absolute;top:-37px;image-rendering:pixelated}
+      #interface .ifxview figcaption{font-family:var(--mono);font-size:10.5px;color:#616C82;margin-top:9px;text-align:center}
+      #interface .ifxname{font-family:var(--sans);font-size:21px;font-weight:730;color:#E9EDF4;letter-spacing:-.01em}
+      #interface .ifxpr{font-family:var(--mono);font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:#616C82;font-weight:700;margin-left:9px}
+      #interface .ifxapi{font-family:var(--mono);font-size:13px;font-weight:600;color:#7FE0D3;display:inline-block;margin:13px 12px 0 0}
+      #interface .ifxst{font-family:var(--mono);font-size:11px;color:#616C82}
+      #interface .ifxd{font-size:13.5px;line-height:1.6;color:#8A94A8;margin:13px 0 0;max-width:560px}
+      #interface .ifxd b{color:#C9D2E0;font-weight:650}
+      #interface .ifxr{font-family:var(--mono);font-size:11px;line-height:1.5;color:#616C82;margin:10px 0 0;max-width:560px}
+      #interface .ifxd code{font-family:var(--mono);color:#7FE0D3;font-size:.9em}
+      @media(max-width:680px){#interface .ifxbody{grid-template-columns:1fr}}
+      </style>
+      <div class="ifx">
+        <div class="ifxflow" id="ifxFlow">
+          <button class="ifxnode" data-p="perceive"><i style="background:#8A94A8"></i>perceive</button>
+          <span class="ifxarw">&rarr;</span>
+          <button class="ifxnode" data-p="explore"><i style="background:#9F7CFF"></i>explore</button>
+          <span class="ifxloop" title="repair until validate() == []">&#8635; gate</span>
+          <button class="ifxnode" data-p="validate"><i style="background:#4BCB80"></i>validate</button>
+          <span class="ifxarw">&rarr;</span>
+          <button class="ifxnode" data-p="plan"><i style="background:#34D9C4"></i>plan</button>
+          <span class="ifxarw">&rarr;</span>
+          <span class="ifxwin">win</span>
+        </div>
+        <div class="ifxbody">
+          <figure class="ifxview"><div class="ifxcrop"><img src="media/primitives_dc22.gif" id="ifxGif" alt="the selected primitive on a real game"></div><figcaption id="ifxCap"></figcaption></figure>
+          <div class="ifxinfo" id="ifxInfo"></div>
+        </div>
+      </div>
+      <script>(function(){
+        var D={
+          perceive:{t:'perceive',pr:'perception · object-centric state abstraction',api:'au.load_latest · au.diff · au.find',st:'every step · free',panel:0,
+            d:'Read the raw board as objects, not pixels. With no labels given, colour is the cheapest signal for "kind of object". Every other call operates on this abstraction.'},
+          explore:{t:'explore',pr:'active learning · value of information',api:'au.explore(grid, step, goal_reached)',st:'817 probes · 7.1% of scored actions',panel:3,
+            d:'One free query, aimed where the twin is most uncertain. It routes on the bottleneck: <b>dynamics-gap</b> ranks the action x colour rules the twin models worst and probes the one that resolves the most uncertainty; <b>goal-candidate</b> fires when validated but no plan reaches a reward, searching for novel reachable states as rival goals (sparse-reward exploration, novelty / HER).'},
+          validate:{t:'validate',pr:'consistency · version-space membership',api:'au.validate(step)',st:'0 unvalidated scored actions across the campaign',panel:1,
+            d:'The gate both sides stand on. Replay the twin over EVERY logged transition; one wrong cell rejects the edit. <code>== []</code> means it reproduces all data, the single precondition for spending a move. Exact learning (Angluin / CEGIS): each counterexample shrinks the space of allowed models.',
+            r:'wa30: first miss at model_receipts.jsonl:30 (65 cells), then 129 consecutive actions predicted cell-exactly to :1310'},
+          plan:{t:'plan',pr:'control · model-predictive control (Dyna)',api:'au.plan(grid, step, goal_reached)',st:'92.9% of scored actions were pre-validated plan steps',panel:2,
+            d:'Once validate passes, BFS the trusted twin for the shortest route to a goal state. Thousands of futures are searched offline for free; only the winning route is played. Planning inside a learned model is Dyna; replaying the argmin route move by move is MPC.'}
+        };
+        var lab=['the raw board, perceived','mispredicted cells, red','the route, blue','the probe frontier, amber','the win state, green'];
+        var gif=document.getElementById('ifxGif'),cap=document.getElementById('ifxCap'),info=document.getElementById('ifxInfo'),flow=document.getElementById('ifxFlow');
+        var PW=128,PAD=6,GAP=10,SCALE=1.7;
+        function show(p){
+          var o=D[p];
+          gif.style.width=(692*SCALE)+'px';
+          gif.style.left=(-(PAD+o.panel*(PW+GAP))*SCALE)+'px';
+          cap.textContent=lab[o.panel];
+          gif.alt=o.t+', recomputed on a real game';
+          info.innerHTML='<div class="ifxname">'+o.t+'<span class="ifxpr">'+o.pr+'</span></div>'+
+            '<code class="ifxapi">'+o.api+'</code><span class="ifxst">'+o.st+'</span>'+
+            '<p class="ifxd">'+o.d+'</p>'+
+            (o.r?'<p class="ifxr">'+o.r+'</p>':'');
+          var ns=flow.querySelectorAll('.ifxnode');
+          for(var i=0;i<ns.length;i++) ns[i].setAttribute('aria-selected',String(ns[i].getAttribute('data-p')===p));
+        }
+        var ns=flow.querySelectorAll('.ifxnode');
+        for(var i=0;i<ns.length;i++){ (function(b){ b.addEventListener('click',function(){show(b.getAttribute('data-p'));}); })(ns[i]); }
+        show('validate');
+      })();</script>
+<!-- REPLAYS:START -->
+      <style>
+      #interface .rpwrap{margin-top:var(--s5);border-top:1px solid var(--line);padding-top:var(--s4)}
+      #interface .rph3{font-size:17px;font-weight:700;letter-spacing:-.01em;margin:0 0 7px;color:var(--white)}
+      #interface .rphalves{font-size:13.5px;line-height:1.62;color:#8A94A8;margin:0 0 16px;max-width:78ch}
+      #interface .rphalves b{color:#E9EDF4;font-weight:650}
+      #interface .rphalves code{font-family:var(--mono);font-size:.88em;color:#7FE0D3}
+      #interface .rpgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px}
+      #interface .rpcard{display:flex;flex-direction:column;gap:9px;border:1px solid rgba(52,217,196,.32);border-radius:12px;background:#0F131C;padding:15px 16px;text-decoration:none;transition:border-color .16s,transform .16s,background .16s}
+      #interface .rpcard:hover{border-color:#34D9C4;transform:translateY(-2px);background:#121826;text-decoration:none}
+      #interface .rphead{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+      #interface .rpenv{font-family:var(--mono);font-size:15px;font-weight:700;color:#E9EDF4;letter-spacing:.02em}
+      #interface .rprh{font-family:var(--mono);font-size:13px;font-weight:700;color:#34D9C4;font-variant-numeric:tabular-nums}
+      #interface .rprh small{font-size:9.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#616C82;margin-left:3px}
+      #interface .rpdots{display:flex;gap:5px}
+      #interface .rpdots i{width:12px;height:12px;border-radius:3px;display:block}
+      #interface .rpmeta{font-family:var(--mono);font-size:11px;color:#616C82}
+      #interface .rpgo{font-size:11.5px;color:#8A94A8;margin-top:2px}
+      #interface .rpcard:hover .rpgo{color:#34D9C4}
+      </style>
+      <div class="rpwrap reveal">
+        <h3 class="rph3">Step through all four on a real game.</h3>
+        <p class="rphalves"><b>wa30, two halves.</b> Move 14: the twin mispredicts the slide by 65 cells and repairs from the log, no move spent (<code>model_receipts.jsonl:30</code>). Late in the run it predicts 129 consecutive actions cell-exactly, and level 8 clears in 130 actions against the human's 442.</p>
+        <div class="rpgrid">
+          <a class="rpcard" href="replays/wa30.html"><div class="rphead"><span class="rpenv">wa30</span><span class="rprh">100.0 <small>score</small></span></div><div class="rpdots" title="validate · plan · explore · goal-belief"><i style="background:#c8452f"></i><i style="background:#2f6fd0"></i><i style="background:#c1901a"></i><i style="background:#2f9e5f"></i></div><div class="rpmeta">9/9 levels · 724 moves · 0.39x human</div><div class="rpgo">step the four primitives &rarr;</div></a>
+        </div>
+      </div>
+<!-- REPLAYS:END -->
+    </div>
+  </section>
+
+
+
+
+  <!-- WORLD MODEL -->
+  <section id="worldmodel">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">The artifact</span>
+        <h2>The agent's real output is a <span style="color:var(--twin)">game engine</span>.</h2>
+        <p class="lede"><span class="mono">model.py</span>: a game engine for a game nobody gave it the rules to.</p>
+      </div>
+      <div class="wm-grid reveal">
+        <div class="codebox">
+          <div class="ctabs" id="ctabs"></div>
+          <div class="chead">
+            <span class="fname" id="c-fname">model.py</span>
+            <span id="c-doc" style="font-size:11px"></span>
+            <span class="cstats"><span id="c-lines">—</span><span class="exact" id="c-exact">—</span></span>
+          </div>
+          <pre><code id="c-code"></code></pre>
+          <div class="cfoot">seeded as an identity stub, grown from counterexamples during play. Full files ship with the run artifacts: <span class="mono">golden/runs/codex/&lt;env&gt;/.../model.py</span></div>
+        </div>
+        <div class="wm-side">
+          <div class="panelbox">
+            <h3>Executable-copy scorecard</h3>
+            <p class="sub">21 of 25 twins reproduce every logged transition of their own run exactly; 23 of 25 games were cleared.</p>
+            <div style="display:flex; flex-wrap:wrap; gap:22px 26px; margin-bottom:14px">
+              <div><div class="bignum" style="color:var(--twin)" id="sc-perfect">—</div><small class="mono" style="color:var(--mist)">games pixel-perfect</small></div>
+              <div><div class="bignum" id="sc-trans">—</div><small class="mono" style="color:var(--mist)">transitions replayed exactly</small></div>
+              <div style="flex:1 1 220px"><div class="bignum" style="color:var(--twin)">11,562</div><small class="mono" style="color:var(--mist);display:block;line-height:1.45">of 11,614 scored actions carried a sha256 of the predicted frame, committed before the game answered. The 52 without are RESETs.</small><small class="mono" style="color:var(--dim);display:block;margin-top:6px;font-size:11px">state/model_receipts.jsonl · one submitted/observed pair per action · verified on wa30, 723 of 723</small></div>
+            </div>
+            <div class="sc-strip" id="sc-strip"></div>
+          </div>
+          <div class="panelbox">
+            <h3>The twin grows as counterexamples arrive</h3>
+            <p class="sub" id="evo-sub">model.py size over one run (ft09)</p>
+            <svg class="evo-svg" id="evo" viewBox="0 0 420 150"></svg>
+          </div>
+        </div>
+      </div>
+      <div class="panelbox" id="tlbox" hidden style="margin-top:var(--s4)">
+        <h3 id="tl-title">Run timeline</h3>
+        <p class="sub">rolling twin accuracy over the run · <span style="color:var(--partial)">▲ probes</span> · <span style="color:var(--win)">| level cleared</span></p>
+        <svg id="tl" style="width:100%;height:auto;display:block" viewBox="0 0 1040 220"></svg>
+      </div>
+      <div id="repairs" hidden style="margin-top:var(--s5)">
+        <span class="eyebrow">Caught being wrong · counterexample → repair</span>
+        <h2 style="font-size:clamp(20px,2.6vw,28px); margin-top:10px">Wrong once, then never again.</h2>
+        <p class="lede">Each frame flips between what the twin <b style="color:var(--loss)">imagined</b> and what the game <b style="color:var(--win)">did</b>. Every miss repaired the model for good.</p>
+        <div class="rep-strip" id="repstrip"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ACCURACY: does the twin actually learn the game? -->
+  <section id="accuracy">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="eyebrow">Generalization</span>
+        <h2>Where the copy and the engine disagree.</h2>
+        <p class="lede">Each final twin was replayed against the real engine on <b>actions the agent never took</b>. Hover a panel.</p>
+      </div>
+      <div class="statrow reveal">
+        <div class="score hi"><span class="k">First-seen pairs</span><span class="v" data-count="79" data-suffix="%">79%</span><span class="s">predicted exactly, never seen before</span></div>
+        <div class="score"><span class="k">Untaken actions</span><span class="v" data-count="68.6" data-dp="1" data-suffix="%">68.6%</span><span class="s">exact-frame agreement · 19,583 branches</span></div>
+        <div class="score hi"><span class="k">First goal guess</span><span class="v" data-count="87.2" data-dp="1" data-suffix="%">87.2%</span><span class="s">correct before any reward · 156 of 179</span></div>
+        <div class="score"><span class="k">Error is local</span><span class="v" data-count="517">517</span><span class="s">of 4,096 cells hold 90% of the median game's error</span></div>
+      </div>
+      <figure class="pfig reveal">
+        <div class="plate hmwrap" id="hmwrap">
+          <img id="hmimg" src="media/fig_wm_heatmap.png" alt="25 panels, one per game, showing on a real frame which cells the learned world model gets wrong on actions never taken" loading="lazy">
+        </div>
+        <div class="hmread" id="hmread"><span class="hint">hover or tap a panel for its numbers</span></div>
+        <figcaption>One replay-verified frame per game, in grey. Red is how often the twin's predicted next frame disagrees with the engine at that cell, over branches it never played; panel titles give exact-frame agreement, best first. <b>The error is concentrated:</b> cd82 misses 43.3% of untaken frames, yet 11 of 4,096 cells hold 90% of its disagreement, all inside the one-cell progress bar. wa30 is the diffuse exception. * marks sp80, whose chronological counters invalidate the measurement.</figcaption>
+      </figure>
+      <figure class="pfig reveal">
+        <div class="plate"><img src="media/fig_wm_accuracy.png" alt="per-game world-model accuracy at acting time versus the final twin on actions never taken" loading="lazy"></div>
+        <figcaption>Open circles: the agent's precommitted predictions on actions it did take. Filled: the final twin on actions absent from the log, 9.9% (wa30) to 98.8% (tu93). Replaying a run exactly does not guarantee generalizing off it.</figcaption>
+      </figure>
+      <details class="more reveal">
+        <summary>online learning curves, all 25 games</summary>
+        <figure class="pfig" style="margin-bottom:0">
+          <div class="plate"><img src="media/fig_learning2.png" alt="online next-state prediction accuracy over the run for all 25 games" loading="lazy"></div>
+          <figcaption>Rolling exact-match rate of the hash committed before each scored move, window 25. Dotted line: the 79.9% campaign mean, 8,812 of 11,027 predictions exact. Vertical ticks are level boundaries.</figcaption>
+        </figure>
+      </details>
+
+      <div id="levels" style="margin-top:var(--s5);border-top:1px solid var(--line);padding-top:var(--s5)">
+        <div class="sec-head reveal" style="margin-bottom:var(--s4)">
+          <span class="eyebrow">Per level</span>
+          <h2 style="font-size:clamp(20px,2.6vw,28px)">Every level, rendered by <span class="mono" style="color:var(--twin)">model.py</span>.</h2>
+          <p class="lede"><span class="mono">step()</span> chained on its own output, never touching the server. 11,230 of 11,314 logged transitions replay cell-exactly; 21 of 25 twins replay every one.</p>
+        </div>
+        <div class="wkey reveal">
+          <div class="wkey-t">How to read a level card</div>
+          <div class="wkey-g">
+            <p><b>26/71h</b> actions TWIN spent versus the published human baseline. Green is at or under human pace.</p>
+            <p><b>eff 1.00</b> the level's efficiency term, capped at 1.00; the game score averages these.</p>
+            <p><b>the bar</b> fidelity: share of that level's logged transitions the twin replays cell-exactly.</p>
+          </div>
+        </div>
+        <div id="wall"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ACTIONS: what the scored budget buys -->
+  <section id="actions">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="eyebrow">The scored budget</span>
+        <h2>What the agent spends its actions on.</h2>
+        <p class="lede">All 11,614 scored actions, one row per game, time left to right.</p>
+      </div>
+      <figure class="pfig reveal">
+        <div class="plate"><img src="media/fig_actions.png" alt="every scored action of all 25 runs, one row per game: blue validated plan steps, amber probes, red counterexamples" loading="lazy"></div>
+        <figcaption><b style="color:#9CC0F0">Blue</b> a validated plan step that predicted correctly, <b style="color:#E7B44C">amber</b> a deliberate probe, <b style="color:#EB6049">red</b> a plan step whose prediction failed and became a counterexample. Probes are 7.1% of the budget; the other 92.9% execute plans already tested in the twin. The arrow marks where ar25 learned its mirror rule: after it, the row is almost solid blue.</figcaption>
+      </figure>
+      <figure class="pfig reveal">
+        <div class="plate"><img src="media/fig_plan_choice.png" alt="quality of final-twin endgame plans executed in the real engine" loading="lazy"></div>
+        <figcaption>The 100 endgame plans a final twin selects, replayed in the real engine: 82 complete their level and 78 of those use exactly the certified shortest path. Where rivals exist, the twin's pick ties or wins on 29 of 44 levels.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- HEADLINE RESULT -->
+  <section id="results">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">Results · same games, four players</span>
+        <h2>The world model, not the base model, plays the game.</h2>
+        <p class="lede">The benchmark’s action-efficiency score. Human pace = 100.</p>
+      </div>
+      <div class="meters" id="meters"></div>
+      <p class="note" id="headnote"></p>
+
+      <div class="arch" id="paperfigs" style="margin-top:var(--s5)"></div>
+      <div id="h2hwrap" hidden style="margin-top:var(--s5)">
+        <span class="eyebrow">Head-to-head vs OPINE-World · shared full clears</span>
+        <h2 style="font-size:clamp(20px,2.6vw,28px); margin-top:10px" id="h2h-title">Fewer actions on every shared clear.</h2>
+        <div class="h2h" id="h2h"></div>
+        <div class="h2hkey"><span><i style="background:var(--twin)"></i>TWIN</span><span><i style="background:#B07CF0"></i>OPINE</span><span><i style="background:#F06CA8"></i>EWM</span><span><i style="background:#5A6A8C"></i>Human</span></div>
+        <p class="note" id="h2h-note"></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- RESULTS MATRIX -->
+  <section id="matrixsec">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">Results matrix · per game</span>
+        <h2>TWIN vs. plain Codex vs. OPINE-World vs. human.</h2>
+        <p class="lede">Per game, all on the benchmark’s score. OPINE-World as published (arXiv:2607.01531).</p>
+      </div>
+      <div class="explainer" style="max-width:none;margin:0 0 var(--s3)">
+        <b>Where the missing 6.7 points live.</b>
+        <p>Eighteen of 25 games sit at the 100.0 ceiling and the median game score is 100. The shortfall is concentrated: two games are unfinished, sc25 at 3 of 6 levels (32.7) and sp80 at 5 of 6 (82.1), and both are cleared by OPINE-World. Of the rest, 23 non-optimal levels account for 1,291 extra actions and five levels hold 71 percent of the excess. Read the other way, only TWIN clears bp35, lf52, and sk48.</p>
+      </div>
+      <div class="controls">
+        <div class="seg" role="group" aria-label="Sort">
+          <button data-sort="env" aria-pressed="true">env</button>
+          <button data-sort="rhae">score</button>
+          <button data-sort="delta">vs plain</button>
+        </div>
+        <div class="legend">
+          <span><i style="background:var(--win)"></i>full clear</span>
+          <span><i style="background:var(--partial)"></i>partial</span>
+          <span><i style="background:var(--loss)"></i>zero</span>
+          <span>▲ more levels than OPINE · = matches</span>
+        </div>
+      </div>
+      <div class="tablewrap">
+        <table id="matrix"><thead></thead><tbody></tbody></table>
+      </div>
+      <p class="note">score = min(1.15, (human ÷ agent moves)²) per level, weighted by level index and scaled to 0–100: the benchmark's official action-efficiency metric, computed for every system from per-level actions against the same published human baselines (OPINE-World's as published; Claude Opus 4.8). EWM (arXiv:2605.05138) appears on the leaderboard below.</p>
+    </div>
+  </section>
+
+  <!-- EFFICIENCY -->
+  <section id="efficiency">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">Efficiency</span>
+        <h2>Same games. A fraction of the tokens.</h2>
+        <p class="lede">Per game: <span style="color:var(--twin)">● TWIN</span> vs <span style="color:#94A3B8">● EWM</span> total tokens, log scale.</p>
+      </div>
+      <div class="arch" style="margin-bottom:0"><svg id="scatter" style="width:100%;height:auto;display:block" viewBox="0 0 1180 760"></svg></div>
+      <details style="margin-top:14px">
+        <summary class="mono" style="cursor:pointer;color:var(--mist);font-size:12.5px">full per-game table</summary>
+        <div class="tablewrap" style="margin-top:10px">
+          <table id="efftable"><thead></thead><tbody></tbody></table>
+        </div>
+      </details>
+    </div>
+  </section>
+
+  <!-- LEADERBOARD -->
+  <section id="leaderboard">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">Leaderboard</span>
+        <h2>Where the field stands.</h2>
+        <p class="lede">Agent systems on the ARC-AGI-3 public set. Click an entry for its source.</p>
+      </div>
+      <div class="lb" id="lb"></div>
+
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="wrap foot-row">
+      <span>ARC-AGI-3 · self-reported, integrity-audited · <a href="post/">the write-up</a></span>
+      <span class="updated">results generated <span id="gen1">—</span></span>
+    </div>
+  </footer>
+  <div id="dmodal" hidden>
+    <div class="dbox">
+      <div class="dhead"><span id="dtitle" class="mono"></span><button id="dclose" aria-label="Close">✕</button></div>
+      <div id="dstory"></div>
+      <pre id="dpre"></pre>
+    </div>
+  </div>
+</main>
+
+<script>
+/* =================================================================
+   data loaders
+================================================================= */
+const FALLBACK = {aggregate:{n:23,twin_mean:0.85,plain_mean:0.61,ewm_mean:0.61,full_clears:20,quality:18,quality_mean:.96,total_runs:59,total_wins:35,envs_covered:25},live:[],meta:{}};
+async function loadJSON(path){
+  try{ const r = await fetch(path,{cache:'no-store'}); if(r.ok) return await r.json(); }catch(e){}
+  return null;
+}
+const fmtTok=t=>t==null?'—':(t>=1e9?(t/1e9).toFixed(2)+'B':t>=1e6?(t/1e6).toFixed(1)+'M':t>=1e3?(t/1e3).toFixed(0)+'k':t);
+const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+function clsFor(r){ if(!r) return 'dash'; if(r.won) return 'won'; if((r.levels||0)===0) return 'zero'; return 'part'; }
+
+/* =================================================================
+   REPLAY PLAYER — real frames + the twin re-rendering the game
+================================================================= */
+let SH=null, PAL_RGBA=null, PL={g:null, frames:null, t:0, playing:true, ms:70, timer:null};
+let GAMES={}, SEL=0;
+async function ensureGame(env){
+  if(GAMES[env]) return GAMES[env];
+  const meta=SH.games.find(x=>x.env===env);
+  if(!meta) return null;
+  const g=await loadJSON('./'+meta.file);
+  if(g) GAMES[env]=g;
+  return g;
+}
+
+function buildPalette(hexes){
+  PAL_RGBA = hexes.map(h=>{
+    const v=parseInt(h.slice(1),16); return [v>>16&255, v>>8&255, v&255];
+  });
+}
+function decodeFrames(g){
+  const n=g.w*g.h, frames=[];
+  let cur=new Uint8Array(n);
+  for(let i=0;i<n;i++) cur[i]=parseInt(g.f0[i],16);
+  frames.push(cur);
+  for(const d of g.deltas){
+    cur=cur.slice();
+    for(let k=0;k<d.length;k+=4){
+      cur[parseInt(d.substr(k,3),16)]=parseInt(d[k+3],16);
+    }
+    frames.push(cur);
+  }
+  return frames;
+}
+function drawFrame(ctx,f,w,h){
+  const img=ctx.createImageData(w,h), d=img.data;
+  for(let i=0;i<f.length;i++){
+    const c=PAL_RGBA[f[i]]||PAL_RGBA[0], o=i*4;
+    d[o]=c[0]; d[o+1]=c[1]; d[o+2]=c[2]; d[o+3]=255;
+  }
+  ctx.putImageData(img,0,0);
+}
+function levelAt(g,t){ // t = frame index (0..n); step index = t-1
+  const s=Math.max(0,t-1);
+  for(const m of g.level_marks){ if(s>=m.i && s<m.j) return m; }
+  return g.level_marks[g.level_marks.length-1];
+}
+function actionLabel(a){
+  if(!a) return '';
+  const m=a.match(/^ACTION6:(\d+),(\d+)$/);
+  if(m) return `CLICK (${m[1]},${m[2]})`;
+  const n=a.match(/^ACTION(\d)$/);
+  return n?`ACTION ${n[1]}`:a;
+}
+function diffCells(a,b){ const out=[], n=Math.min(a.length,b.length); for(let i=0;i<n;i++) if(a[i]!==b[i]) out.push(i); return out; }
+function levelEnd(g,t){ const s=Math.max(0,t-1); for(const m of g.level_marks){ if(s>=m.i&&s<m.j) return m.j; } return g.n; }
+function driftCells(g,t){ if(!g.dream||t<=0) return []; const dd=g.dream[t-1]; if(!dd||dd==='!') return []; const out=[]; for(let k=0;k<dd.length;k+=4) out.push(parseInt(dd.substr(k,3),16)); return out; }
+// explore: the free probe that tested the twin. Show the NEAREST probe in THIS
+// level (persisted across the level's frames, not just the ±3 around t), so the
+// panel keeps showing where information was bought instead of going blank.
+function probeCells(g,t){
+  if(!g.reasons) return {cells:[],dist:99};
+  const lv=levelAt(g,t), cur=t-1; let best=-1, bd=1e9;
+  for(let s=0;s<g.reasons.length;s++){
+    if(!/^PROBE/i.test(g.reasons[s]||'')) continue;
+    if(!PL.frames[s]||!PL.frames[s+1]||levelAt(g,s+1)!==lv) continue;   // this level only
+    const dd=Math.abs(s-cur); if(dd<bd){ bd=dd; best=s; }
+  }
+  if(best<0) return {cells:[],dist:99};
+  return {cells:diffCells(PL.frames[best],PL.frames[best+1]), dist:bd};
+}
+// flood-guard (mirrors the Python replay overlays): a localized region is painted
+// cell-for-cell; a broad / whole-board change is shown by its bounding-box outline
+// plus a sparse sample, never a solid recolor of the whole env.
+function primCap(w,h){ return Math.max(24, Math.min(120, (w*h/8)|0)); }
+function bboxOutline(cells,w,h){
+  let x0=w,y0=h,x1=0,y1=0;
+  for(const idx of cells){ const x=idx%w, y=(idx/w)|0; if(x<x0)x0=x; if(x>x1)x1=x; if(y<y0)y0=y; if(y>y1)y1=y; }
+  const o=[];
+  for(let x=x0;x<=x1;x++){ o.push(y0*w+x); o.push(y1*w+x); }
+  for(let y=y0;y<=y1;y++){ o.push(y*w+x0); o.push(y*w+x1); }
+  return o;
+}
+// returns {solid:[cells painted opaque], faint:[cells painted at reduced weight]}
+function boundCells(cells,w,h){
+  if(!cells||!cells.length) return {solid:cells||[],faint:[]};
+  const cap=primCap(w,h);
+  if(cells.length<=cap) return {solid:cells,faint:[]};
+  const per=bboxOutline(cells,w,h), step=Math.max(1,(cells.length/cap)|0), samp=[];
+  for(let i=0;i<cells.length;i+=step) samp.push(cells[i]);
+  return {solid:per, faint:samp};   // outline reads as "a large region", dots hint the fill
+}
+function drawPrimCanvas(id,frame,cellList,rgb,cells2,rgb2,bright){
+  const cv=document.getElementById(id); if(!cv) return;
+  const w=PL.g.w,h=PL.g.h;
+  const ctx=cv.getContext('2d'), img=ctx.createImageData(w,h), d=img.data;
+  // empty panel -> show the clean board at full brightness (no dark shading); when
+  // there are overlay cells, dim the board just enough that they read on top.
+  const dim=bright?1:(((cellList&&cellList.length)||(cells2&&cells2.length))?0.6:1);
+  for(let i=0;i<frame.length;i++){ const c=PAL_RGBA[frame[i]]||PAL_RGBA[0], o=i*4; d[o]=c[0]*dim;d[o+1]=c[1]*dim;d[o+2]=c[2]*dim;d[o+3]=255; }
+  const blend=(o,col,a)=>{ d[o]=col[0]*a+d[o]*(1-a); d[o+1]=col[1]*a+d[o+1]*(1-a); d[o+2]=col[2]*a+d[o+2]*(1-a); d[o+3]=255; };
+  const paint=(cells,col)=>{
+    if(!cells||!cells.length) return;
+    const b=boundCells(cells,w,h);
+    for(const idx of b.solid){ const o=idx*4; if(o+3<d.length){ d[o]=col[0];d[o+1]=col[1];d[o+2]=col[2];d[o+3]=255; } }
+    for(const idx of b.faint){ const o=idx*4; if(o+3<d.length) blend(o,col,0.5); }
+  };
+  paint(cellList,rgb);
+  paint(cells2,rgb2);   // MPC waypoints / gap sample, drawn on top
+  ctx.putImageData(img,0,0);
+}
+// the plan the twin executes (MPC): walk the next moves, record each as a numbered
+// waypoint at the centroid of the cells it changes; the executor HALTS when a move is
+// a PROBE (the twin was uncertain), so the trail stops there and that step is flagged.
+function buildPlan(g,t,le){
+  const cap=primCap(g.w,g.h), K=Math.min(8, le-t, PL.frames.length-1-t), steps=[]; let halted=false, haltK=0;
+  for(let k=1;k<=K;k++){
+    const s=t+k-1, isProbe=/^PROBE/i.test((g.reasons&&g.reasons[s])||'');
+    const ch=diffCells(PL.frames[t+k-1],PL.frames[t+k]);
+    const cells=(ch.length&&ch.length<=cap)?ch:[];
+    let cx,cy;
+    if(cells.length){ let sx=0,sy=0; cells.forEach(i=>{sx+=i%g.w; sy+=(i/g.w)|0;}); cx=sx/cells.length; cy=sy/cells.length; }
+    else if(ch.length){ let a=g.w,b=g.h,c=0,d=0; ch.forEach(i=>{const x=i%g.w,y=(i/g.w)|0; if(x<a)a=x;if(x>c)c=x;if(y<b)b=y;if(y>d)d=y;}); cx=(a+c)/2; cy=(b+d)/2; }
+    else continue;
+    steps.push({cells,cx,cy,k,isProbe});
+    if(isProbe){ halted=true; haltK=k; break; }        // MPC halts on mismatch -> probe
+  }
+  const ua=[]; for(let s=t;s<Math.min(t+14,le,g.acts?g.acts.length:0);s++) ua.push(g.acts[s]);
+  const wp=ua.filter(a=>/^ACTION6:/.test(a)).map(a=>{const m=a.match(/^ACTION6:(\d+),(\d+)$/);return {x:+m[1],y:+m[2]};});
+  const glyphs=ua.slice(0,12).map(a=>{const n=a&&a.match(/^ACTION(\d)/);return n?(ACT_G[n[1]]||'•'):'•';}).join('');
+  return {steps,wp,halted,haltK,ua,glyphs};
+}
+// plan canvas: higher internal resolution so the step numbers stay crisp. Draws the
+// dimmed board, the faded per-step arrival cells, a connecting route line, small
+// numbered waypoint discs (1..k), and an amber HALT disc where the plan stops to probe.
+function drawPlanCanvas(id, baseFrame, pd){
+  const cv=document.getElementById(id); if(!cv) return;
+  const w=PL.g.w, h=PL.g.h, S=Math.max(4, Math.round(392/Math.max(w,h)));
+  cv.width=w*S; cv.height=h*S; cv.style.imageRendering='auto';
+  const ctx=cv.getContext('2d');
+  const has=pd.steps.length||pd.wp.length, dim=has?0.58:1;
+  for(let i=0;i<baseFrame.length;i++){ const c=PAL_RGBA[baseFrame[i]]||PAL_RGBA[0];
+    ctx.fillStyle='rgb('+((c[0]*dim)|0)+','+((c[1]*dim)|0)+','+((c[2]*dim)|0)+')';
+    ctx.fillRect((i%w)*S,((i/w)|0)*S,S,S); }
+  const NS=Math.max(1,pd.steps.length);
+  pd.steps.forEach(st=>{ const a=0.40-0.24*((st.k-1)/Math.max(1,NS-1)), col=st.isProbe?'240,150,40':'96,172,255';
+    ctx.fillStyle='rgba('+col+','+a.toFixed(3)+')';
+    st.cells.forEach(idx=>ctx.fillRect((idx%w)*S,((idx/w)|0)*S,S,S)); });
+  pd.wp.forEach(p=>{ ctx.beginPath(); ctx.arc((p.x+0.5)*S,(p.y+0.5)*S,S*0.75,0,7); ctx.fillStyle='rgba(200,238,255,0.85)'; ctx.fill(); });
+  if(pd.steps.length>1){ ctx.strokeStyle='rgba(130,185,255,0.8)'; ctx.lineWidth=cv.width*0.008; ctx.lineJoin='round'; ctx.beginPath();
+    pd.steps.forEach((st,i)=>{ const X=(st.cx+0.5)*S, Y=(st.cy+0.5)*S; i?ctx.lineTo(X,Y):ctx.moveTo(X,Y); }); ctx.stroke(); }
+  const R=cv.width*0.041, F=cv.width*0.056;
+  ctx.font='bold '+F+'px ui-monospace,Menlo,monospace'; ctx.textAlign='center'; ctx.textBaseline='middle';
+  let lx=-1e9, ly=-1e9;
+  pd.steps.forEach((st,i)=>{ const X=(st.cx+0.5)*S, Y=(st.cy+0.5)*S;
+    const keyStep=(i===0||i===pd.steps.length-1||st.isProbe);
+    if(!keyStep && Math.hypot(X-lx,Y-ly)<R*2.1) return;   // thin out crowded intermediate numbers
+    lx=X; ly=Y;
+    if(st.isProbe){ ctx.beginPath(); ctx.arc(X,Y,R*1.35,0,7); ctx.fillStyle='rgba(240,150,40,0.28)'; ctx.fill(); }
+    ctx.beginPath(); ctx.arc(X,Y,R,0,7);
+    ctx.fillStyle=st.isProbe?'rgba(214,110,40,0.97)':'rgba(30,90,210,0.95)'; ctx.fill();
+    ctx.lineWidth=R*0.16; ctx.strokeStyle='rgba(255,255,255,0.95)'; ctx.stroke();
+    ctx.fillStyle='#fff'; ctx.fillText(st.isProbe?'‖':String(st.k),X,Y); });
+}
+function borderCells(w,h){ const o=[]; for(let x=0;x<w;x++){o.push(x);o.push((h-1)*w+x);} for(let y=0;y<h;y++){o.push(y*w);o.push(y*w+w-1);} return o; }
+const ACT_G={'1':'↑','2':'↓','3':'←','4':'→','5':'⏹','6':'⊙'};
+// the four primitives, recomputed client-side from the same run data as the main player
+function renderPrims(t){
+  const g=PL.g; if(!PL.prim||!g||!PL.frames) return;
+  const base=PL.frames[Math.min(t,PL.frames.length-1)];
+  const le=levelEnd(g,t);
+  // validate: where the model diverges from reality
+  const vc=driftCells(g,t);
+  // plan (MPC): numbered waypoints along the executed route, halting where it probes
+  const pd=buildPlan(g,t,le);
+  // explore: the probe that tested the model, persisted across this level
+  const ex=probeCells(g,t);
+  // goal-belief: the actual end/win state this level is driving toward
+  const gi=Math.min(le,PL.frames.length-1);
+  const goalFrame=PL.frames[gi]||base;
+  const gc=gi>t?diffCells(base,goalFrame):[];
+  drawPrimCanvas('pcV',base,vc,[255,74,74]);
+  drawPlanCanvas('pcP',base,pd);
+  drawPrimCanvas('pcE',base,ex.cells,[255,214,52]);
+  drawPrimCanvas('pcG',goalFrame,null,null,borderCells(g.w,g.h),[80,226,138],true);
+  const ok=(g.match&&t>0)?g.match[t-1]==='1':true;
+  document.getElementById('pcVs').textContent=vc.length?`${vc.length} cells the model gets wrong`:(ok?'reproduces reality, exact':'—');
+  document.getElementById('pcPs').textContent=pd.ua.length?`MPC route  ${pd.glyphs}${pd.ua.length>12?'…':''}${pd.halted?`  ·  halts → probe at step ${pd.haltK}`:''}`:'level complete';
+  document.getElementById('pcEs').textContent=ex.dist<99?`probe ${ex.dist===0?'this step':(ex.dist<=3?'nearby':'in this level')}: ${ex.cells.length} cells tested`:'twin already validated here · no probe';
+  document.getElementById('pcGs').textContent=gc.length?`the level's win state · ${gc.length} cells still differ`:'goal state reached ✓';
+}
+function renderPlayerStep(){
+  const g=PL.g, frames=PL.frames, t=PL.t;
+  const rc=document.getElementById('cReal').getContext('2d');
+  const tc=document.getElementById('cTwin').getContext('2d');
+  drawFrame(rc,frames[t],g.w,g.h);
+  let drift=0, crashed=false;
+  if(PL.dream&&t>0&&g.dream){
+    const dd=g.dream[t-1]||'';
+    if(dd==='!'){ crashed=true; drawFrame(tc,frames[t],g.w,g.h); }
+    else{
+      const f=frames[t].slice();
+      for(let k=0;k<dd.length;k+=4) f[parseInt(dd.substr(k,3),16)]=parseInt(dd[k+3],16);
+      drift=dd.length/4;
+      drawFrame(tc,f,g.w,g.h);
+    }
+  } else drawFrame(tc,frames[t],g.w,g.h);
+  const tstage=document.getElementById('cTwin').parentElement;
+  tstage.style.boxShadow = (PL.dream&&drift>0)?'0 0 0 2px var(--loss) inset':'none';
+  // click crosshair
+  const xh=document.getElementById('xh');
+  const a=t>0?g.acts[t-1]:null;
+  const m=a&&a.match(/^ACTION6:(\d+),(\d+)$/);
+  if(m){ xh.style.left=((+m[1]+0.5)/g.w*100)+'%'; xh.style.top=((+m[2]+0.5)/g.h*100)+'%'; xh.style.opacity=1; }
+  else xh.style.opacity=0;
+  // labels
+  const lv=levelAt(g,t);
+  document.getElementById('pv-lv').textContent=`level ${lv.lvl+1} / ${g.total}`;
+  document.getElementById('pv-act').textContent=t>0?actionLabel(a):'initial frame';
+  const okCount = t>0 ? (g.match.slice(0,t).split('1').length-1) : 0;
+  const isOk = t===0 || g.match[t-1]==='1';
+  const pm=document.getElementById('pv-match');
+  if(PL.dream){
+    {const anyDrift=g.dream&&g.dream.some(x=>x&&x!=='!');
+    pm.textContent = t===0?'dream armed · press play':(crashed?'✗ twin crashed in the dream':(drift>0?('▲ '+drift+' cells diverged from reality'):(anyDrift?'✓ dream = reality at this step':'✓ dream = reality, pixel for pixel, this twin never drifts (try cn04)')));}
+    pm.className = (drift>0||crashed)?'bad':'ok';
+  } else {
+    pm.textContent = t===0?'awaiting first move':(isOk?'✓ prediction exact':'✗ mispredict → repair');
+    pm.className = isOk?'ok':'bad';
+  }
+  document.getElementById('pv-exact').textContent = `${okCount}/${t} frames exact`;
+  document.getElementById('tv-step').textContent=t;
+  document.getElementById('scrub').value=t;
+  // reason ticker
+  const rEl=document.getElementById('reason');
+  const reason=t>0?(g.reasons[t-1]||''):'';
+  if(reason){
+    const probe=/^PROBE/i.test(reason), model=/^MODEL/i.test(reason);
+    const tag=probe?'<span class="rtag probe">PROBE</span>':model?'<span class="rtag model">MODEL</span>':'<span class="rtag model">AGENT</span>';
+    rEl.innerHTML=`${tag}<span class="rtxt"><span class="act">[${actionLabel(a)}]</span> ${esc(reason.replace(/^(PROBE|MODEL):\s*/i,''))}</span>`;
+  } else {
+    rEl.innerHTML='<span class="rtag model">TWIN</span><span class="rtxt" style="color:var(--mist)">'+(t===0?'a fresh game the agent has never seen. No rules, no docs, only pixels.':'…')+'</span>';
+  }
+  renderPrims(t);
+}
+let AUTO=true;
+function playerTick(){
+  if(!PL.playing||!PL.g) return;
+  if(PL.t>=PL.frames.length-1){
+    if(AUTO){ const i=SH.games.findIndex(g=>g.env===PL.g.env); selectGame(SH.games[(i+1)%SH.games.length].env); return; }
+    PL.t=0;
+  } else PL.t+=1;
+  renderPlayerStep();
+}
+function setPlaying(on){
+  PL.playing=on;
+  document.getElementById('icoPlay').style.display=on?'none':'block';
+  document.getElementById('icoPause').style.display=on?'block':'none';
+}
+async function selectGame(env){
+  const tok=++SEL;
+  document.querySelectorAll('#ptabs .ptab').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.env===env)));
+  document.getElementById('pv-env').textContent='loading '+env+'…';
+  const g=await ensureGame(env);
+  if(!g||tok!==SEL) return;
+  PL.g=g; PL.frames=decodeFrames(g); PL.t=0;
+  document.getElementById('pv-env').textContent=`${g.env} · ${g.levels}/${g.total} levels · ${g.n} moves`;
+  document.getElementById('tv-n').textContent=g.n;
+  const _sc=(DATA&&DATA.results&&DATA.results.codex[g.env]&&DATA.results.codex[g.env].score!=null)?DATA.results.codex[g.env].score:(g.rhae*100);
+  document.getElementById('tv-rhae').textContent=_sc.toFixed(1);
+  const sc=document.getElementById('scrub'); sc.max=g.n; sc.value=0;
+  // level bands under the scrub
+  document.getElementById('bands').innerHTML=g.level_marks.map((m,i)=>
+    `<i style="width:${((m.j-m.i)/g.n*100)}%;background:${m.attempt?'rgba(231,180,76,.18)':(i%2?'rgba(52,217,196,.16)':'rgba(52,217,196,.07)')}"></i>`).join('');
+  renderPlayerStep();
+}
+async function initPlayer(){
+  const wrap=document.getElementById('player');
+  buildPalette(SH.palette);
+  document.getElementById('ptabs').innerHTML=SH.games.map(g=>
+    `<button class="ptab" role="tab" data-env="${g.env}">${g.env}<span class="${g.won?'won':((g.levels||0)===0?'zero':'part')}">${g.levels}/${g.total}${g.won?' ✓':''}</span></button>`).join('');
+  document.getElementById('ptabs').addEventListener('click',e=>{
+    const b=e.target.closest('.ptab'); if(b){ AUTO=false; selectGame(b.dataset.env); }
+  });
+  document.getElementById('btnPlay').addEventListener('click',()=>setPlaying(!PL.playing));
+  PL.dream=false;
+  PL.prim=false;
+  document.getElementById('primBtn').addEventListener('click',e=>{
+    PL.prim=!PL.prim;
+    e.currentTarget.setAttribute('aria-pressed',String(PL.prim));
+    e.currentTarget.textContent=PL.prim?'◉ hide the four primitives':'◍ show the four primitives';
+    document.getElementById('primstrip').hidden=!PL.prim;
+    if(PL.g) renderPrims(PL.t);
+  });
+  document.getElementById('scrub').addEventListener('input',e=>{
+    AUTO=false; setPlaying(false); PL.t=+e.target.value; renderPlayerStep();
+  });
+  document.getElementById('speed').addEventListener('click',e=>{
+    const b=e.target.closest('button'); if(!b) return;
+    PL.ms=+b.dataset.sp;
+    document.querySelectorAll('#speed button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));
+    clearInterval(PL.timer); PL.timer=setInterval(playerTick,PL.ms);
+  });
+  const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+  setPlaying(!reduce);
+  wrap.hidden=false;
+  await selectGame((SH.games.find(g=>g.env==='ls20')||SH.games[0]).env);
+  const af=document.getElementById('archframe');
+  if(af&&PL.frames){ const oc=document.createElement('canvas'); oc.width=PL.g.w; oc.height=PL.g.h;
+    drawFrame(oc.getContext('2d'),PL.frames[0],PL.g.w,PL.g.h); af.setAttribute('href',oc.toDataURL()); }
+  PL.timer=setInterval(playerTick,PL.ms);
+}
+
+/* =================================================================
+   THE WALL — every level of every game, twin-rendered, lazy
+================================================================= */
+let WALL={groups:{}};
+function wallCards(g){
+  return g.level_marks.map(m=>{
+    const ratio = m.human!=null ? (m.a<=m.human?`<b style="color:var(--win)">${m.a}</b>/${m.human}h`:`<b>${m.a}</b>/${m.human}h`) : `<b>${m.a}</b>mv`;
+    return `<div class="lv-card">
+      <div class="cv"><canvas width="${g.w}" height="${g.h}" data-i="${m.i}" data-j="${m.j}" role="img" aria-label="${g.env} level ${m.lvl+1}, simulated by model.py"></canvas>
+        <span class="lbl">${m.attempt?'L'+(m.lvl+1)+'·DNF':'L'+(m.lvl+1)}</span></div>
+      <div class="meta">
+        <div class="r1"><span>${ratio}</span><span>eff <b>${m.attempt?'—':m.rhae.toFixed(2)}</b></span></div>
+        <div class="fid"><span class="bar"><i style="width:${(m.fid*100).toFixed(1)}%"></i></span><span class="pv">${(m.fid*100).toFixed(0)}%</span></div>
+      </div>
+    </div>`;
+  }).join('');
+}
+let wallIO=null;
+function wallObserve(root){
+  document.querySelectorAll(root+' .wgroup').forEach(el=>wallIO.observe(el));
+}
+function groupHtml(g){
+  const r=DATA&&DATA.results&&DATA.results.codex&&DATA.results.codex[g.env];
+  const sc=(r&&r.score!=null)?r.score.toFixed(1):'—';
+  return `<div class="wgroup" data-env="${g.env}">
+      <div class="whead"><span class="env">${g.env}</span><span class="tag ${g.won?'won':'part'}">${g.levels}/${g.total}${g.won?' ✓':''}</span><span class="rh">score ${sc} · ${g.n} moves · ${g.exact}/${g.n} exact</span></div>
+      <div class="lv-grid"></div>
+    </div>`;
+}
+const NUMWORD=['no','one','two','three','four','five','six','seven','eight','nine','ten'];
+const numw=n=>NUMWORD[n]||String(n);
+function wallDivider(title,body){
+  return `<div class="wdiv"><b>${title}</b><span>${body}</span></div>`;
+}
+function initWall(){
+  const wall=document.getElementById('wall');
+  if(!wall) return;
+  const byEnv=e=>SH.games.find(g=>g.env===e);
+  const exemplars=['ft09','m0r0','dc22'].map(byEnv).filter(g=>g&&g.won&&g.exact===g.n);
+  const shown=new Set(exemplars.map(g=>g.env));
+  const drifted=SH.games.filter(g=>g.exact<g.n&&!shown.has(g.env));
+  drifted.forEach(g=>shown.add(g.env));
+  const unfinished=SH.games.filter(g=>!g.won&&!shown.has(g.env));
+  unfinished.forEach(g=>shown.add(g.env));
+  const perfect=SH.games.filter(g=>!shown.has(g.env));
+  wall.innerHTML=
+    exemplars.map(groupHtml).join('')+
+    (drifted.length?wallDivider(`The ${numw(drifted.length)} twins that ever drifted.`,
+      `On every other game the twin's simulation never diverged from the real board.`)
+      +drifted.map(groupHtml).join(''):'')+
+    (unfinished.length?wallDivider(`The ${numw(unfinished.length)} games TWIN did not finish.`,
+      `Their twins still replay every logged transition of their own run exactly. The wall was goal discovery, not dynamics.`)
+      +unfinished.map(groupHtml).join(''):'')+
+    `<div style="margin-top:var(--s4)"><button id="wallmore" class="mono" style="font-size:12.5px;padding:12px 18px;border-radius:9px;border:1px solid var(--line2);background:var(--panel);color:var(--chalk);cursor:pointer">▦ show the other ${perfect.length} games, pixel-perfect twins, every level</button></div><div id="wallrest"></div>`;
+  document.getElementById('wallmore').addEventListener('click',e=>{
+    document.getElementById('wallrest').innerHTML=perfect.map(groupHtml).join('');
+    wallObserve('#wallrest'); e.currentTarget.parentElement.remove();
+  });
+  __initWallIO();
+  wallObserve('#wall');
+}
+function __initWallIO(){
+  if(wallIO) return;
+  wall_io_setup();
+}
+function wall_io_setup(){
+  wallIO=new IntersectionObserver(entries=>{
+    for(const en of entries){
+      const env=en.target.dataset.env, st=WALL.groups[env]||(WALL.groups[env]={});
+      if(en.isIntersecting){
+        if(!st.loaded){
+          st.loaded=true;
+          ensureGame(env).then(g=>{
+            if(!g) return;
+            st.frames=decodeFrames(g); st.g=g;
+            en.target.querySelector('.lv-grid').innerHTML=wallCards(g);
+            st.cards=[...en.target.querySelectorAll('canvas')].map(cv=>({ctx:cv.getContext('2d'), i:+cv.dataset.i, j:+cv.dataset.j, t:+cv.dataset.i}));
+            st.cards.forEach(c=>drawFrame(c.ctx,st.frames[Math.min(c.t+1,st.frames.length-1)],g.w,g.h));
+            startWallAnim(env);
+          });
+        } else if(st.cards&&!st.timer){
+          if(!st.frames) st.frames=decodeFrames(st.g);
+          startWallAnim(env);
+        }
+      } else if(st.timer){
+        clearInterval(st.timer); st.timer=null; st.frames=null; // free memory offscreen
+      }
+    }
+  },{rootMargin:'300px 0px'});
+}
+function startWallAnim(env){
+  const st=WALL.groups[env];
+  if(matchMedia('(prefers-reduced-motion:reduce)').matches) return;
+  st.timer=setInterval(()=>{
+    if(!st.frames) return;
+    for(const c of st.cards){
+      c.t = c.t>=c.j-1 ? c.i : c.t+1;
+      drawFrame(c.ctx,st.frames[Math.min(c.t+1,st.frames.length-1)],st.g.w,st.g.h);
+    }
+  },170);
+}
+
+/* =================================================================
+   WORLD-MODEL CODE VIEWER
+================================================================= */
+function hlPython(src){
+  // single-pass tokenizer on escaped text — one combined regex so inserted
+  // spans are never re-scanned (no nested-markup corruption)
+  const KW=new Set('def class return if elif else for while in not and or None True False import from lambda try except raise continue break pass is with as global yield'.split(' '));
+  const rx=/("""|''')[\s\S]*?\1|#[^\n]*|"(?:[^"\\\n]|\\.)*"|'(?:[^'\\\n]|\\.)*'|\b[A-Za-z_]\w*\b|\b\d+(?:\.\d+)?\b/g;
+  let s=esc(src).replace(rx, m=>{
+    if(m[0]==='#') return `<span class="tok-c">${m}</span>`;
+    if(m[0]==='"'||m[0]==="'") return `<span class="tok-s">${m}</span>`;
+    if(/^\d/.test(m)) return `<span class="tok-n">${m}</span>`;
+    if(KW.has(m)) return `<span class="tok-k">${m}</span>`;
+    return m;
+  });
+  return s.replace(/(<span class="tok-k">(?:def|class)<\/span>)( +)(\w+)/g,'$1$2<span class="tok-d">$3</span>');
+}
+function renderTimeline(g){
+  const box=document.getElementById('tlbox');
+  if(!g.live||!g.live.includes('1')){ box.hidden=true; return; }
+  box.hidden=false;
+  document.getElementById('tl-title').textContent=`Run timeline · ${g.env} · ${g.n} moves · ${g.levels}/${g.total} levels`;
+  {
+    const misses=[...g.live].map((c,i)=>c==='0'?i:-1).filter(i=>i>=0);
+    const sub=document.querySelector('#tlbox .sub');
+    if(!misses.length) sub.innerHTML=`the twin never mispredicted live, every mechanic generalized on sight · <span style="color:var(--partial)">▲ probes</span> · <span style="color:var(--win)">| level cleared</span>`;
+    else{
+      const last=misses[misses.length-1];
+      const tail=g.n-1-last;
+      const rate=Math.round(100*(1-misses.length/g.n));
+      const tailTxt=tail>=10?` · flawless over the last ${tail} moves`:'';
+      sub.innerHTML=`${rate}% of moves predicted exactly · <span style="color:var(--loss)">● ${misses.length} live mispredicts</span>, each one repaired the twin; dips = new mechanics being learned${tailTxt} · <span style="color:var(--partial)">▲ probes</span> · <span style="color:var(--win)">| level cleared</span>`;
+    }
+  }
+  const W=1040,H=220,L=46,R=14,T=16,B=40,n=g.n;
+  const X=i=>L+(W-L-R)*(i/Math.max(n-1,1)), Y=v=>T+(H-T-B)*(1-v);
+  // rolling accuracy, window 15
+  const win=15, acc=[];
+  let q=[];
+  for(let i=0;i<n;i++){
+    const c=g.live[i];
+    if(c==='1'||c==='0'){ q.push(+c); if(q.length>win) q.shift(); }
+    acc.push(q.length? q.reduce((a,b)=>a+b,0)/q.length : null);
+  }
+  let svg='';
+  for(const v of [0,.5,1]) svg+=`<line x1="${L}" y1="${Y(v)}" x2="${W-R}" y2="${Y(v)}" stroke="#1A2130"/>
+    <text x="${L-7}" y="${Y(v)+4}" fill="#616C82" font-size="10" text-anchor="end" font-family="Menlo,monospace">${Math.round(v*100)}%</text>`;
+  // level-clear markers
+  for(const m of g.level_marks){
+    if(m.attempt) continue;
+    svg+=`<line x1="${X(m.j-1)}" y1="${T}" x2="${X(m.j-1)}" y2="${H-B}" stroke="#4BCB80" stroke-width="1.2" opacity=".65"/>
+      <text x="${X(m.j-1)}" y="${T-3}" fill="#4BCB80" font-size="9.5" text-anchor="middle" font-family="Menlo,monospace">L${m.lvl+1}</text>`;
+  }
+  // accuracy path
+  let path='', started=false;
+  for(let i=0;i<n;i++){
+    if(acc[i]==null) continue;
+    path+=(started?'L':'M')+X(i).toFixed(1)+' '+Y(acc[i]).toFixed(1)+' ';
+    started=true;
+  }
+  svg+=`<path d="${path}" fill="none" stroke="#34D9C4" stroke-width="2.4"/>`;
+  // probe ticks + mispredict dots
+  for(let i=0;i<n;i++){
+    if(g.modes[i]==='P') svg+=`<path d="M ${X(i).toFixed(1)} ${H-B+14} l 3.5 6 h -7 z" fill="#E7B44C" opacity=".9"/>`;
+    if(g.live[i]==='0') svg+=`<circle cx="${X(i).toFixed(1)}" cy="${Y(acc[i]??0).toFixed(1)}" r="3.6" fill="#EB6049" stroke="#0B0F16" stroke-width="1.4"/>`;
+  }
+  svg+=`<text x="${W-R}" y="${H-6}" fill="#8A94A8" font-size="10.5" text-anchor="end" font-family="Menlo,monospace">scored move →</text>
+    <text x="${L}" y="${H-6}" fill="#8A94A8" font-size="10.5" font-family="Menlo,monospace">▲ = PROBE · red dot = live mispredict</text>`;
+  document.getElementById('tl').innerHTML=svg;
+}
+let CODE_FULL=false;
+async function selectCode(env){
+  document.querySelectorAll('#ctabs button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.env===env)));
+  const g=await ensureGame(env); if(!g) return;
+  document.getElementById('c-fname').textContent=`${env}/model.py`;
+  renderTimeline(g);
+  document.getElementById('c-lines').textContent=`${g.model.lines} lines`;
+  document.getElementById('c-exact').textContent=`✓ ${g.exact}/${g.n} transitions exact`;
+  const doc=(g.model.src.match(/^"""([\s\S]*?)"""/)||[])[1];
+  document.getElementById('c-doc').textContent = doc? '· '+doc.trim().split('\n')[0].slice(0,72) : '';
+  const lines=g.model.src.split('\n');
+  const shown=CODE_FULL?lines:lines.slice(0,110);
+  const html=hlPython(shown.join('\n')).split('\n')
+    .map((l,i)=>`<span class="ln">${i+1}</span>${l}`).join('\n');
+  document.getElementById('c-code').innerHTML=html+
+    (CODE_FULL?'':`\n<span class="ln"></span><a href="#" id="c-more" style="font-size:11px">… show all ${g.model.lines} lines</a>`);
+  const more=document.getElementById('c-more');
+  if(more) more.addEventListener('click',e=>{e.preventDefault(); CODE_FULL=true; selectCode(env);});
+}
+function initCode(){
+  document.getElementById('ctabs').innerHTML=SH.games.map(g=>
+    `<button data-env="${g.env}">${g.env} · ${g.model_lines}L</button>`).join('');
+  document.getElementById('ctabs').addEventListener('click',e=>{
+    const b=e.target.closest('button'); if(b){ CODE_FULL=false; selectCode(b.dataset.env); }
+  });
+  // default to a compact, readable synthesized engine
+  selectCode(SH.games.find(g=>g.env==='vc33')?'vc33':SH.games[0].env);
+}
+/* repairs strip — real caught-being-wrong moments, blink pred vs real */
+function hexToArr(h){ const a=new Uint8Array(h.length); for(let i=0;i<h.length;i++) a[i]=parseInt(h[i],16); return a; }
+let REP={cards:[], phase:0, timer:null};
+function initRepair(){
+  const list=(SH.repairs&&SH.repairs.length?SH.repairs:(SH.repair?[SH.repair]:[]));
+  if(!list.length) return;
+  document.getElementById('repairs').hidden=false;
+  const strip=document.getElementById('repstrip');
+  strip.innerHTML=list.map((r,i)=>{
+    const m=r.action&&r.action.match(/^ACTION6:(\d+),(\d+)$/);
+    const xh=m?`<span class="xh2" style="left:${((+m[1]+0.5)/64*100)}%;top:${((+m[2]+0.5)/64*100)}%"></span>`:'';
+    return `<div class="rep-card">
+      <div class="cv"><canvas width="64" height="64" data-i="${i}" role="img" aria-label="${r.env} move ${r.i+1}: the twin's prediction, ${r.wrong} cells wrong"></canvas>${xh}<span class="ph pred" data-ph="${i}">twin imagined</span></div>
+      <div class="meta">
+        <div class="r1"><b>${r.env}</b><span>move ${r.i+1} · ${actionLabel(r.action)}</span></div>
+        <div class="chips"><span class="bad">${r.wrong} cells wrong</span><span class="fix">repaired ${r.lines_from}→${r.lines_to} lines</span></div>
+      ${r.diff?`<button class="dvbtn" data-di="${i}">⤢ view the fix · diff v${r.v_from} → ${r.fix_v!=null?'v'+r.fix_v:'final'}</button>`:''}
+      </div>
+    </div>`;
+  }).join('');
+  REP.cards=list.map((r,i)=>{
+    const pred=hexToArr(r.pred), real=hexToArr(r.real);
+    return {ctx:strip.querySelector(`canvas[data-i="${i}"]`).getContext('2d'),
+            ph:strip.querySelector(`[data-ph="${i}"]`), pred, real};
+  });
+  strip.addEventListener('click',e=>{
+    const b=e.target.closest('.dvbtn'); if(!b) return;
+    const r=list[+b.dataset.di];
+    document.getElementById('dtitle').textContent=`${r.env} · move ${r.i+1} · ${actionLabel(r.action)} · ${r.wrong} cells wrong · repaired v${r.v_from} → ${r.fix_v!=null?'v'+r.fix_v:'final'} (${r.lines_from}→${r.lines_to} lines)`;
+    const story=r.story_wrong?`<div style="padding:14px 20px;border-bottom:1px solid var(--line);display:flex;flex-direction:column;gap:8px;font-size:13px;line-height:1.55"><div><span class="mono" style="color:var(--loss);font-size:10.5px;letter-spacing:.08em">WHAT THE TWIN BELIEVED&nbsp;&nbsp;</span>${esc(r.story_wrong)}</div><div><span class="mono" style="color:var(--twin);font-size:10.5px;letter-spacing:.08em">THE REALIZATION&nbsp;&nbsp;</span>${esc(r.story_fix)}</div></div>`:'';
+    document.getElementById('dstory').innerHTML=story;
+    document.getElementById('dpre').innerHTML=r.diff.split('\n').map(l=>{const t=esc(l);return l[0]==='+'?'<i class="da">'+t+'</i>':l[0]==='-'?'<i class="dd">'+t+'</i>':l.startsWith('@@')?'<i class="dh">'+t+'</i>':'<i>'+t+'</i>';}).join('');
+    document.getElementById('dmodal').hidden=false;
+  });
+  const dm=document.getElementById('dmodal');
+  document.getElementById('dclose').addEventListener('click',()=>dm.hidden=true);
+  dm.addEventListener('click',e=>{ if(e.target===dm) dm.hidden=true; });
+  addEventListener('keydown',e=>{ if(e.key==='Escape') dm.hidden=true; });
+  const draw=()=>{
+    for(const c of REP.cards){
+      if(REP.phase===0){ // twin's imagination, wrong cells red
+        const img=c.ctx.createImageData(64,64), d=img.data;
+        for(let i=0;i<4096;i++){
+          const wrong=c.pred[i]!==c.real[i];
+          const col=wrong?[235,96,73]:(PAL_RGBA[c.pred[i]]||PAL_RGBA[0]);
+          d[i*4]=col[0]; d[i*4+1]=col[1]; d[i*4+2]=col[2]; d[i*4+3]=255;
+        }
+        c.ctx.putImageData(img,0,0);
+        c.ph.textContent='twin imagined'; c.ph.className='ph pred';
+      } else {
+        drawFrame(c.ctx,c.real,64,64);
+        c.ph.textContent='the game did'; c.ph.className='ph real';
+      }
+    }
+  };
+  draw();
+  const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+  if(!reduce){ clearInterval(REP.timer); REP.timer=setInterval(()=>{ REP.phase^=1; draw(); },900); }
+}
+/* head-to-head vs OPINE on shared full clears */
+function renderH2H(d){
+  if(!d.opine) return;
+  const rows=d.envs.map(e=>{
+    const t=d.results.codex[e], o=d.opine[e], w=d.ewm[e];
+    return {e,
+      t:(t&&t.actions)||null, tw:!!(t&&t.won),
+      o:(o&&o.actions)||null, ow:!!(o&&o.won),
+      w:(w&&w.actions)||null, ww:!!(w&&w.won),
+      h:d.human[e]||null};
+  }).sort((a,b)=>{
+    const ra=a.t&&a.o?a.t/a.o:9e9, rb=b.t&&b.o?b.t/b.o:9e9;
+    return ra-rb || (a.h||9e9)-(b.h||9e9);
+  });
+  if(!rows.length) return;
+  const max=Math.max(...rows.map(r=>Math.max(r.t||0,r.o||0,r.h||0,r.w||0)));
+  const bar=(v,cls,won)=>v?`<div class="b ${cls}${won?'':' dnf'}" style="width:${(v/max*100).toFixed(1)}%"><i>${v}${won?'':' ✗'}</i></div>`:`<div class="b none"></div>`;
+  document.getElementById('h2h').innerHTML=rows.map(r=>`
+    <div class="row"><span class="env">${r.e}</span>
+      <div class="pair">${bar(r.t,'tw',r.tw)}${bar(r.o,'op',r.ow)}${bar(r.w,'ew',r.ww)}${bar(r.h,'hu',true)}</div>
+    </div>`).join('');
+  const sh=rows.filter(r=>r.t&&r.o&&r.tw&&r.ow);
+  const tSum=sh.reduce((s,r)=>s+r.t,0), oSum=sh.reduce((s,r)=>s+r.o,0);
+  document.getElementById('h2h-title').textContent=
+    `Fewer actions than OPINE on ${sh.filter(r=>r.t<r.o).length} of ${sh.length} shared clears.`;
+  document.getElementById('h2h-note').textContent=
+    `Across the ${sh.length} games both systems fully clear, TWIN spends ${tSum.toLocaleString()} actions to OPINE-World's ${oSum.toLocaleString()}. Campaign-wide TWIN uses 0.61x the human actions, matching or beating human pace on 21 of its 23 wins.`;
+  document.getElementById('h2hwrap').hidden=false;
+}
+
+/* scorecard + evolution */
+function initScorecard(){
+  const sc=SH.summary;
+  document.getElementById('sc-perfect').textContent=`${sc.perfect}/${sc.games}`;
+  document.getElementById('sc-trans').innerHTML=`${sc.exact.toLocaleString()}<small style="font-size:14px;color:var(--mist)">/${sc.transitions.toLocaleString()}</small>`;
+  document.getElementById('sc-strip').innerHTML=sc.rows.map(r=>{
+    const perfect=r.exact===r.n;
+    return `<span class="sc-cell ${perfect?'perfect':''}" title="${r.exact}/${r.n} transitions exact · ${r.lines} lines"><b>${r.env}</b> ${perfect?'100%':((r.exact/r.n*100).toFixed(0)+'%')}</span>`;
+  }).join('');
+}
+function initEvo(){
+  const e=SH.evo; if(!e||!e.versions.length) return;
+  const vs=e.versions, W=420, H=150, px=40, py=20;
+  const maxL=Math.max(...vs.map(v=>v.lines)), maxN=vs[vs.length-1].n||1;
+  const X=n=>px+(W-px-12)*(n/maxN), Y=l=>H-py-(H-py-14)*(l/maxL);
+  const pts=vs.map(v=>`${X(v.n).toFixed(1)},${Y(v.lines).toFixed(1)}`).join(' ');
+  document.getElementById('evo').innerHTML=`
+    <line x1="${px}" y1="${H-py}" x2="${W-8}" y2="${H-py}" stroke="#232C3D"/>
+    <line x1="${px}" y1="10" x2="${px}" y2="${H-py}" stroke="#232C3D"/>
+    <polyline points="${pts}" fill="none" stroke="#34D9C4" stroke-width="2"/>
+    ${vs.map(v=>`<circle cx="${X(v.n).toFixed(1)}" cy="${Y(v.lines).toFixed(1)}" r="2.6" fill="#34D9C4"/>`).join('')}
+    <text x="${px-6}" y="${Y(vs[0].lines)+4}" fill="#8A94A8" font-size="10" text-anchor="end" font-family="Menlo,monospace">${vs[0].lines}</text>
+    <text x="${px-6}" y="${Y(maxL)+8}" fill="#8A94A8" font-size="10" text-anchor="end" font-family="Menlo,monospace">${maxL}</text>
+    <text x="${W-8}" y="${H-4}" fill="#616C82" font-size="9.5" text-anchor="end" font-family="Menlo,monospace">scored move →</text>
+    <text x="${px+4}" y="${H-4}" fill="#616C82" font-size="9.5" font-family="Menlo,monospace">lines of model.py</text>`;
+  document.getElementById('evo-sub').textContent=`model.py over one ${e.env} run ${e.agent} · ${vs.length} snapshots · ${vs[0].lines}→${vs[vs.length-1].lines} lines`;
+}
+
+/* =================================================================
+   RESULTS / MATRIX / EFFICIENCY / LIVE / LEADERBOARD  (data.json)
+================================================================= */
+function renderBadges(d){
+  const a=d.aggregate, sc=SH&&SH.summary, b=[
+    ['ARC score','<b>'+(a.twin_mean_score||93.3).toFixed(1)+' / 100</b>'],
+    ['levels cleared','<b>'+(a.twin_levels)+' / '+(a.total_levels)+'</b>'],
+    ['full clears','<b>'+a.full_clears+' / '+a.n+'</b>'],
+    ['beats prior best','<b>'+(a.twin_mean_score).toFixed(1)+' vs '+(a.opine_mean_score).toFixed(1)+'</b>'],
+    sc?['pixel-perfect world models','<b>'+sc.perfect+' / '+sc.games+'</b>']:['protocol','<b>1 run / game</b>'],
+  ];
+  document.getElementById('badges').innerHTML=b.map(x=>`<span class="badge">${x[0]} ${x[1]}</span>`).join('');
+}
+function renderScore(d){
+  const a=d.aggregate, sc=SH&&SH.summary;
+  const cards=[
+    {k:'ARC score',v:(a.twin_mean_score).toFixed(1),s:'human = 100 · prior best '+(a.opine_mean_score).toFixed(1),hi:true},
+    {k:'Full clears',v:a.full_clears+'/'+a.n,s:(a.twin_levels)+' of '+(a.total_levels)+' levels'},
+    sc?{k:'Exact world models',v:sc.perfect+'/'+sc.games,s:sc.exact.toLocaleString()+' transitions replayed exactly',hi:true}
+      :{k:'vs prior best',v:'+'+((a.twin_mean_score-a.opine_mean_score).toFixed(1))+'pt',s:'OPINE-World '+(a.opine_mean_score).toFixed(1)},
+    {k:'Protocol',v:'1 run / game',s:'no reruns · no model fallback · integrity-audited'},
+  ];
+  document.getElementById('scoreband').innerHTML=cards.map(c=>
+    `<div class="score ${c.hi?'hi':''}"><span class="k">${c.k}</span><span class="v">${c.v}</span><span class="s">${c.s}</span></div>`).join('');
+}
+function renderMeters(d){
+  const a=d.aggregate;
+  const rows=[
+    {c:'human',lab:'Human',tag:'ceiling',v:100.0},
+    {c:'twin',lab:'TWIN',tag:'world-model',v:a.twin_mean_score},
+    {c:'opine',lab:'OPINE-World',tag:'concurrent, Opus 4.8',v:a.opine_mean_score},
+    {c:'ewm',lab:'EWM',tag:'prior world-model agent',v:a.ewm_mean_score},
+    {c:'plain',lab:'Codex',tag:'same model, no twin',v:a.plain_mean_score},
+    {c:'base',lab:'Base model',tag:'played directly',v:7},
+  ];
+  document.getElementById('meters').innerHTML=rows.map(r=>
+    `<div class="meter ${r.c}"><span class="lab">${r.lab} <span class="tag">${r.tag}</span></span>
+       <span class="track"><span class="fill" data-w="${r.v/100}"></span></span>
+       <span class="num">${r.v.toFixed(1)}</span></div>`).join('');
+  requestAnimationFrame(()=>document.querySelectorAll('#meters .fill').forEach(f=>f.style.transform=`scaleX(${f.dataset.w})`));
+  const gain=(a.twin_mean_score-a.plain_mean_score).toFixed(1);
+  document.getElementById('headnote').textContent=
+    `Same agent, harness off vs on: ${a.plain_mean_score.toFixed(1)} → ${a.twin_mean_score.toFixed(1)}. OPINE-World ${a.opine_mean_score.toFixed(1)}, EWM ${a.ewm_mean_score.toFixed(1)}, base model played directly 7.`;
+}
+function renderPaper(d){
+  const box=document.getElementById('paperfigs'); if(!box) return;
+  const envs=[...d.envs];
+  const tot=e=>(d.opine[e]&&d.opine[e].total)||(d.results.codex[e]&&d.results.codex[e].total)||0;
+  const TOT=envs.reduce((s,e)=>s+tot(e),0);
+  const sum=o=>envs.reduce((s,e)=>s+((o[e]&&o[e].levels)||0),0);
+  const wins=o=>envs.filter(e=>o[e]&&o[e].won).length;
+  const sc=(o,e)=>o[e]? (o[e].score!=null? o[e].score : (o[e].rhae!=null? o[e].rhae*100 : null)) : null;
+  const mean=(o)=>{const v=envs.map(e=>sc(o,e)).filter(x=>x!=null);return v.length? v.reduce((a,b)=>a+b,0)/v.length : 0;};
+  const SYS=[
+    {name:'Human reference',   c:'#E9EDF4', score:100,               won:25,            lv:TOT,               note:'action-count baseline'},
+    {name:'TWIN (ours)',       c:'#0F9D8F', score:mean(d.results.codex), won:wins(d.results.codex), lv:sum(d.results.codex), note:'native score, cap 1.15', bold:true},
+    {name:'OPINE-World',       c:'#7C3AED', score:d.aggregate.opine_mean_score, won:wins(d.opine), lv:sum(d.opine),      note:'published, same metric \u2021'},
+    {name:'EWM',    c:'#DB2777', score:mean(d.ewm),       won:wins(d.ewm),   lv:sum(d.ewm),        note:'native score from published runs'},
+    {name:'Codex',       c:'#B45309', score:mean(d.results['plain-codex']), won:wins(d.results['plain-codex']), lv:sum(d.results['plain-codex']), note:'same base model, no twin'},
+  ];
+  // ---- table (their Table 1) ----
+  const W=1180,rowH=44,top=86,tabH=top+SYS.length*rowH+30;
+  let svg=`<svg viewBox="0 0 ${W} ${tabH}" xmlns="http://www.w3.org/2000/svg" font-family="ui-monospace,Menlo,monospace"><rect width="${W}" height="${tabH}" fill="#0F131B"/>`;
+  svg+=`<text x="24" y="34" fill="#E9EDF4" font-size="15" font-weight="bold" font-family="-apple-system,Helvetica,sans-serif" >Aggregate performance \u00b7 ARC-AGI-3 public set (25 games, ${TOT} levels)</text>`;
+  const cols=[['System',24,'start'],['Score (%)',560,'end'],['Games won',720,'end'],['Levels cleared',900,'end'],['metric',930,'start']];
+  svg+=`<line x1="24" y1="58" x2="${W-24}" y2="58" stroke="#8A94A8" stroke-width="1.6"/>`;
+  for(const [t,x,a] of cols) svg+=`<text x="${x}" y="76" fill="#8A94A8" font-size="11.5" text-anchor="${a}">${t}</text>`;
+  svg+=`<line x1="24" y1="84" x2="${W-24}" y2="84" stroke="#3A465C"/>`;
+  SYS.forEach((r,i)=>{
+    const y=top+22+i*rowH, w=r.bold?'bold':'normal';
+    svg+=`<circle cx="34" cy="${y-4}" r="5" fill="${r.c}"/>
+      <text x="48" y="${y}" fill="#E9EDF4" font-size="13.5" font-weight="${w}">${r.name}</text>
+      <text x="560" y="${y}" fill="${r.c}" font-size="14" font-weight="bold" text-anchor="end">${r.score.toFixed(1)}</text>
+      <text x="720" y="${y}" fill="#E9EDF4" font-size="13.5" text-anchor="end" font-weight="${w}">${r.won} / 25</text>
+      <text x="900" y="${y}" fill="#E9EDF4" font-size="13.5" text-anchor="end" font-weight="${w}">${r.lv} / ${TOT}</text>
+      <text x="930" y="${y}" fill="#94A3B8" font-size="10.5">${r.note}</text>`;
+    if(i<SYS.length-1) svg+=`<line x1="24" y1="${y+14}" x2="${W-24}" y2="${y+14}" stroke="#1E2634"/>`;
+  });
+  svg+=`<line x1="24" y1="${top+SYS.length*rowH+6}" x2="${W-24}" y2="${top+SYS.length*rowH+6}" stroke="#8A94A8" stroke-width="1.6"/></svg>`;
+  // ---- heatmap (their Fig 5) ----
+  const order=envs.slice().sort((a,b)=>(sc(d.results.codex,b)??-1)-(sc(d.results.codex,a)??-1));
+  const rows=[['TWIN (ours)',e=>sc(d.results.codex,e),'#0F9D8F'],['OPINE-World',e=>sc(d.opine,e),'#B07CF0'],['EWM',e=>sc(d.ewm,e),'#F06CA8'],['Codex',e=>sc(d.results['plain-codex'],e),'#B45309']];
+  const cw=(W-190-24)/order.length, ch=40, hTop=64, hH=hTop+rows.length*ch+56;
+  const col=v=>{ if(v==null) return '#1A2130';
+    const t=Math.max(0,Math.min(1,v/100));
+    const stops=[[68,1,84],[59,82,139],[33,145,140],[94,201,98],[253,231,37]];
+    const p=t*(stops.length-1), k=Math.min(stops.length-2,Math.floor(p)), f=p-k;
+    const c=stops[k].map((a,j)=>Math.round(a+(stops[k+1][j]-a)*f));
+    return `rgb(${c[0]},${c[1]},${c[2]})`; };
+  let hm=`<svg viewBox="0 0 ${W} ${hH}" xmlns="http://www.w3.org/2000/svg" font-family="ui-monospace,Menlo,monospace"><rect width="${W}" height="${hH}" fill="#0F131B"/>`;
+  hm+=`<text x="24" y="34" fill="#E9EDF4" font-size="15" font-weight="bold" font-family="-apple-system,Helvetica,sans-serif" >Per-game score (0\u2013100), sorted by TWIN \u00b7 brighter = higher</text>`;
+  rows.forEach((r,ri)=>{
+    const y=hTop+ri*ch;
+    hm+=`<text x="180" y="${y+ch/2+4}" fill="${r[2]}" font-size="12" font-weight="bold" text-anchor="end">${r[0]}</text>`;
+    order.forEach((e,ci)=>{
+      const v=r[1](e), x=190+ci*cw;
+      hm+=`<rect x="${x}" y="${y}" width="${cw-2}" height="${ch-4}" fill="${col(v)}"/>`;
+      if(v!=null) hm+=`<text x="${x+(cw-2)/2}" y="${y+ch/2+3.5}" fill="${v>55?'#1a1a1a':'#fff'}" font-size="9" text-anchor="middle">${Math.round(v)}</text>`;
+    });
+  });
+  order.forEach((e,ci)=>{ hm+=`<text x="${190+ci*cw+(cw-2)/2}" y="${hTop+rows.length*ch+16}" fill="#B9C2D0" font-size="9.5" text-anchor="middle" transform="rotate(-38 ${190+ci*cw+(cw-2)/2} ${hTop+rows.length*ch+16})">${e}</text>`; });
+  hm+=`<text x="${W/2}" y="${hH-8}" fill="#8A94A8" font-size="11" text-anchor="middle">all cells: the benchmark's native score, cap 1.15 (OPINE as published) \u00b7 gray = not reported</text></svg>`;
+  // actions-to-clear grouped bars (their Fig 7): Human vs TWIN vs OPINE
+  const bg=envs.filter(e=>d.human[e])
+    .map(e=>{const tw=d.results.codex[e]||{};
+      return {e,h:d.human[e],t:tw.actions||null,tw:!!tw.won,
+              o:(d.opine[e]&&d.opine[e].actions)||null,ow:!!(d.opine[e]&&d.opine[e].won)};})
+    .sort((a,b)=>a.h-b.h);
+  const bW=1180,bT=64,bB=70,bH=360,bL=64,bR=20;
+  const maxA=Math.max(...bg.flatMap(x=>[x.h,x.t,x.o||0]))*1.08;
+  const BY=v=>bT+(bH-bT-bB)*(1-v/maxA);
+  const gw=(bW-bL-bR)/bg.length;
+  let bs=`<svg viewBox="0 0 ${bW} ${bH}" xmlns="http://www.w3.org/2000/svg" font-family="ui-monospace,Menlo,monospace"><rect width="${bW}" height="${bH}" fill="#0F131B"/>
+    <text x="24" y="34" fill="#E9EDF4" font-size="15" font-weight="bold" font-family="-apple-system,Helvetica,sans-serif" >Actions to clear each game, lower is better</text>
+    <rect x="${bW-330}" y="22" width="11" height="11" fill="#94A3B8"/><text x="${bW-314}" y="32" fill="#B9C2D0" font-size="12">Human</text>
+    <rect x="${bW-240}" y="22" width="11" height="11" fill="#0F9D8F"/><text x="${bW-224}" y="32" fill="#B9C2D0" font-size="12">TWIN</text>
+    <rect x="${bW-150}" y="22" width="11" height="11" fill="#7C3AED"/><text x="${bW-134}" y="32" fill="#B9C2D0" font-size="12">OPINE</text>`;
+  for(const v of [500,1000,1500,2000,2500]){ if(v>maxA) continue;
+    bs+=`<line x1="${bL}" y1="${BY(v)}" x2="${bW-bR}" y2="${BY(v)}" stroke="#1E2634"/><text x="${bL-8}" y="${BY(v)+4}" fill="#94A3B8" font-size="10" text-anchor="end">${v}</text>`; }
+  bg.forEach((x,i)=>{
+    const gx=bL+i*gw, bw=Math.min(13,(gw-14)/3);
+    bs+=`<rect x="${gx+gw/2-1.5*bw-2}" y="${BY(x.h)}" width="${bw}" height="${bH-bB-BY(x.h)}" fill="#94A3B8"/>`;
+    if(x.t) bs+=`<rect x="${gx+gw/2-bw/2}" y="${BY(x.t)}" width="${bw}" height="${bH-bB-BY(x.t)}" fill="#0F9D8F"${x.tw?'':' opacity=".35"'}/>`;
+    if(x.o) bs+=`<rect x="${gx+gw/2+bw/2+2}" y="${BY(x.o)}" width="${bw}" height="${bH-bB-BY(x.o)}" fill="#7C3AED"${x.ow?'':' opacity=".35"'}/>`;
+    if(x.tw&&x.t){const ratio=x.t/x.h;
+      bs+=`<text x="${gx+gw/2}" y="${BY(Math.max(x.h,x.t||0,x.o||0))-6}" fill="${ratio<1?'#0E9F6E':'#B45309'}" font-size="9.5" text-anchor="middle" font-weight="bold">${ratio.toFixed(2)}×</text>`;}
+    bs+=`<text x="${gx+gw/2}" y="${bH-bB+16}" fill="#B9C2D0" font-size="9.5" text-anchor="middle" transform="rotate(-38 ${gx+gw/2} ${bH-bB+16})">${x.e}</text>`;
+  });
+  bs+=`<text x="${bW/2}" y="${bH-10}" fill="#8A94A8" font-size="11" text-anchor="middle">all 25 games, sorted by human count · label = TWIN ÷ human actions · faded = partial run</text></svg>`;
+  box.innerHTML=svg+'<div style="height:14px"></div>'+hm+'<div style="height:14px"></div>'+bs;
+}
+function renderLoop(d){
+  var _loopEl=document.getElementById('loop'); if(_loopEl) _loopEl.innerHTML=(d.method||[]).map((m,i)=>{
+    const tag = m.n===5 ? 'scored' : (m.n===3||m.n===4 ? 'free' : '');
+    return `<div class="step ${tag}"><span class="n">0${m.n}</span><h3>${m.title.replace(' — free','').replace(' — halt on mismatch','')}</h3><p>${m.body}</p></div>`;
+  }).join('');
+}
+let SORT='env', DIR=1, DATA=null;
+function renderMatrix(){
+  const d=DATA, envs=d.envs;
+  const head=document.querySelector('#matrix thead');
+  head.innerHTML='<tr><th class="sortable" data-k="env">env<span class="arw">▾</span></th>'+
+    '<th class="sortable" data-k="rhae">TWIN<br><span style="font-weight:400;text-transform:none;letter-spacing:0">world-model · Codex</span><span class="arw">▾</span></th>'+
+    '<th class="sortable" data-k="delta">Codex<br><span style="font-weight:400;text-transform:none;letter-spacing:0">same model · no twin</span><span class="arw">▾</span></th>'+
+    '<th>OPINE-World<br><span style="font-weight:400;text-transform:none;letter-spacing:0">Claude Opus 4.8</span></th>'+
+    '<th>Human · SOTA<br><span style="font-weight:400;text-transform:none;letter-spacing:0">efficiency reference</span></th></tr>';
+  const rows=envs.slice().map(env=>{
+    const tw=d.results['codex'][env]||null;
+    const pl=d.results['plain-codex'][env]||null;
+    const e=(d.opine&&d.opine[env])||null;
+    let key;
+    if(SORT==='env') key=env;
+    else if(SORT==='rhae') key=tw?(tw.score!=null?tw.score:tw.rhae*100):-1;
+    else key=(tw?(tw.score||0):0)-(pl?(pl.score||0):0);
+    return {env,tw,pl,e,key};
+  });
+  rows.sort((a,b)=> SORT==='env' ? a.key.localeCompare(b.key)*DIR : (b.key-a.key)*DIR);
+  const cell=(r)=>{
+    if(!r) return '<span class="dash">—</span>';
+    const cl=clsFor(r);
+    const s=(r.score!=null?r.score:(r.rhae||0)*100);
+    const w=Math.max(4,Math.round(s/100*54));
+    const col = cl==='won'?'var(--win)':cl==='zero'?'var(--loss)':'var(--partial)';
+    return `<div class="cell"><span class="lv">${r.levels}/${r.total} ${r.won?'<span class="chip won">won</span>':''}</span>
+      <span class="rh"><b>${s.toFixed(1)}</b> <span class="mini" style="width:${w}px;background:${col}"></span></span></div>`;
+  };
+  const ecell=(e)=>{
+    if(!e||e.levels==null) return '<span class="dash">—</span>';
+    const sc=e.score!=null?e.score.toFixed(1):((e.rhae||0)*100).toFixed(1);
+    return `<div class="cell"><span class="lv">${e.levels}/${e.total} ${e.won?'<span class="chip won">won</span>':''}</span><span class="rh"><b>${sc}</b></span></div>`;
+  };
+  const body=rows.map(r=>{
+    let verdict='';
+    if(r.tw && r.e && r.e.levels!=null){
+      if(r.tw.levels>r.e.levels) verdict='<span class="verdict up">▲</span> ';
+      else if(r.tw.levels===r.e.levels) verdict='<span class="verdict eq">=</span> ';
+    }
+    // Human reference: a full clear at exactly human pace scores 100
+    const total=(r.tw&&r.tw.total)||(r.pl&&r.pl.total)||(r.e&&r.e.total)||null;
+    const hcell = total
+      ? `<div class="cell"><span class="lv">${total}/${total} <span class="chip won">won</span></span><span class="rh"><b>100</b></span></div>`
+      : '<span class="dash">—</span>';
+    return `<tr><td class="env">${r.env}</td>
+      <td>${cell(r.tw)}</td>
+      <td>${cell(r.pl)}</td>
+      <td>${verdict}${ecell(r.e)}</td>
+      <td>${hcell}</td></tr>`;
+  }).join('');
+  document.querySelector('#matrix tbody').innerHTML=body;
+  document.querySelectorAll('#matrix thead th').forEach(th=>th.removeAttribute('aria-sort'));
+  const active=[...document.querySelectorAll('#matrix thead th')].find(th=>th.dataset.k===SORT);
+  if(active) active.setAttribute('aria-sort', DIR>0?'ascending':'descending');
+  document.querySelectorAll('.seg button').forEach(b=>b.setAttribute('aria-pressed', String(b.dataset.sort===SORT)));
+}
+/* fidelity vs efficiency — the decoupling finding (all from live data.json) */
+function renderFinding(d){
+  if(!document.getElementById('finding')) return;
+  const rows=Object.entries(d.results.codex)
+    .filter(([e,r])=>r.sim_acc!=null&&(r.score!=null||r.rhae!=null))
+    .map(([e,r])=>({e, sim:r.sim_acc, rhae:(r.score!=null?r.score:r.rhae*100)/100, lv:r.levels, tot:r.total, won:r.won}));
+  if(rows.length<6){ document.getElementById('finding').hidden=true; return; }
+  const n=rows.length;
+  const mx=rows.reduce((s,p)=>s+p.sim,0)/n, my=rows.reduce((s,p)=>s+p.rhae,0)/n;
+  let sxy=0,sxx=0,syy=0;
+  for(const p of rows){ sxy+=(p.sim-mx)*(p.rhae-my); sxx+=(p.sim-mx)**2; syy+=(p.rhae-my)**2; }
+  const r=sxy/Math.sqrt(sxx*syy||1);
+  const winUgly=rows.filter(p=>p.won&&p.rhae>=0.95).sort((a,b)=>a.sim-b.sim)[0];
+  const stuck=rows.filter(p=>p.rhae<0.5).sort((a,b)=>b.sim-a.sim)[0];
+  document.getElementById('findstats').innerHTML=[
+    {k:'correlation (fidelity, efficiency)',v:'r = '+r.toFixed(2),s:'n = '+n+' solved games · flat',hi:true},
+    winUgly&&{k:winUgly.e+' · win ugly',v:Math.round(winUgly.sim*100)+'% → '+(winUgly.rhae*100).toFixed(0),s:'quarter-right twin, human-pace solve'},
+    stuck&&{k:stuck.e+' · accurate but stuck',v:Math.round(stuck.sim*100)+'% → '+(stuck.rhae*100).toFixed(0),s:'near-perfect twin, wall is the goal'},
+    {k:'what a twin owes you',v:'the plan’s cells',s:'not the whole frame',hi:true},
+  ].filter(Boolean).map(c=>`<div class="score ${c.hi?'hi':''}"><span class="k">${c.k}</span><span class="v" style="font-size:clamp(20px,3vw,32px)">${c.v}</span><span class="s">${c.s}</span></div>`).join('');
+  // scatter
+  const W=980,H=430,L=64,B=48,T=18,R=24;
+  const X=v=>L+(W-L-R)*v, Y=v=>T+(H-T-B)*(1-v);
+  let svg='';
+  for(const v of [0,.25,.5,.75,1]){
+    svg+=`<line x1="${X(v)}" y1="${T}" x2="${X(v)}" y2="${H-B}" stroke="#1A2130"/>
+          <text x="${X(v)}" y="${H-B+20}" fill="#616C82" font-size="11" text-anchor="middle" font-family="Menlo,monospace">${Math.round(v*100)}%</text>
+          <line x1="${L}" y1="${Y(v)}" x2="${W-R}" y2="${Y(v)}" stroke="#1A2130"/>
+          <text x="${L-8}" y="${Y(v)+4}" fill="#616C82" font-size="11" text-anchor="end" font-family="Menlo,monospace">${v.toFixed(2)}</text>`;
+  }
+  svg+=`<line x1="${X(0)}" y1="${Y(0)}" x2="${X(1)}" y2="${Y(1)}" stroke="#2E394D" stroke-dasharray="6 5" stroke-width="1.5"/>
+        <text x="${X(.62)}" y="${Y(.62)-10}" fill="#616C82" font-size="10.5" font-family="Menlo,monospace" transform="rotate(-21 ${X(.62)} ${Y(.62)})">the intuition: fidelity = success</text>`;
+  const slope=sxy/(sxx||1), y0=my-slope*mx;
+  svg+=`<line x1="${X(.2)}" y1="${Y(y0+slope*.2)}" x2="${X(.95)}" y2="${Y(y0+slope*.95)}" stroke="#34D9C4" stroke-width="1.5" opacity=".5"/>
+        <text x="${X(.95)}" y="${Y(y0+slope*.95)-8}" fill="#34D9C4" font-size="10.5" text-anchor="end" font-family="Menlo,monospace" opacity=".8">actual trend (flat)</text>`;
+  const label=new Set([winUgly&&winUgly.e, stuck&&stuck.e, 'wa30','ar25','vc33','ls20','sc25'].filter(Boolean));
+  for(const p of rows){
+    const c=p.won?'#34D9C4':'#E7B44C';
+    svg+=`<circle cx="${X(p.sim)}" cy="${Y(p.rhae)}" r="5.5" fill="${c}" opacity=".92"><title>${p.e} · fidelity ${Math.round(p.sim*100)}% · score ${(p.rhae*100).toFixed(0)} · ${p.lv}/${p.tot}</title></circle>`;
+    if(label.has(p.e)) svg+=`<text x="${X(p.sim)}" y="${Y(p.rhae)-10}" fill="#8A94A8" font-size="10" text-anchor="middle" font-family="Menlo,monospace">${p.e}</text>`;
+  }
+  svg+=`<text x="${W-R}" y="${H-8}" fill="#8A94A8" font-size="11" text-anchor="end" font-family="Menlo,monospace">simulation fidelity (exact next-frame match) →</text>
+        <text x="${L}" y="${T-4}" fill="#8A94A8" font-size="11" font-family="Menlo,monospace">score ↑</text>
+        <circle cx="${W-250}" cy="${T+10}" r="5" fill="#34D9C4"/><text x="${W-240}" y="${T+14}" fill="#E9EDF4" font-size="11.5" font-family="Menlo,monospace">full clear</text>
+        <circle cx="${W-140}" cy="${T+10}" r="5" fill="#E7B44C"/><text x="${W-130}" y="${T+14}" fill="#8A94A8" font-size="11.5" font-family="Menlo,monospace">fell short</text>`;
+  document.getElementById('fidscatter').innerHTML=svg;
+  // quadrants: median fidelity split x, RHAE 0.8 split y
+  const med=rows.map(p=>p.sim).sort((a,b)=>a-b)[Math.floor(n/2)];
+  const q=(lo,hi)=>rows.filter(p=>(p.sim<med)===lo&&(p.rhae>=0.8)===hi).map(p=>p.e).sort();
+  const QS=[
+    {cls:'hot',ax:'low fidelity · high efficiency',t:'Modeled only what matters',p:'A lean twin that ignores the irrelevant. The ideal abstraction; don’t “improve” it.',envs:q(true,true)},
+    {cls:'',ax:'high fidelity · high efficiency',t:'Clean solve',p:'Faithful and efficient. Nothing to diagnose.',envs:q(false,true)},
+    {cls:'warn',ax:'low fidelity · low efficiency',t:'Genuinely weak twin',p:'Wrong about the world and failing. The only quadrant where more modeling is the fix.',envs:q(true,false)},
+    {cls:'warn',ax:'high fidelity · low efficiency',t:'Model’s fine; search is the wall',p:'Accurate dynamics, poor solve. Fix goal-finding and planning, not the model.',envs:q(false,false)},
+  ];
+  document.getElementById('quads').innerHTML=QS.map(x=>
+    `<div class="quad ${x.cls}"><span class="ax">${x.ax}</span><h4>${x.t}</h4><p>${x.p}</p>
+     <div class="envs">${x.envs.length?x.envs.map(e=>`<span>${e}</span>`).join(''):'<span style="color:var(--dim);border-style:dashed">rare, the honest failure mode</span>'}</div></div>`).join('');
+  // table
+  document.querySelector('#fidtable thead').innerHTML='<tr><th>game</th><th>twin sim</th><th>RHAE</th><th>result</th></tr>';
+  document.querySelector('#fidtable tbody').innerHTML=rows.slice().sort((a,b)=>b.sim-a.sim).map(p=>
+    `<tr><td class="env">${p.e}</td><td class="mono">${Math.round(p.sim*100)}%</td><td class="mono">${p.rhae.toFixed(2)}</td>
+     <td class="mono">${p.lv}/${p.tot} ${p.won?'<span class="chip won">clear</span>':'<span class="chip part">'+p.lv+'/'+p.tot+'</span>'}</td></tr>`).join('');
+}
+
+function renderEff(d){
+ try{
+  const envs=d.envs;
+  // token gap: hero area comparison + per-game gap bars (log axis)
+  const rows2=[];
+  for(const env of envs){
+    const tw=d.results.codex[env], e=d.ewm[env];
+    if(tw&&tw.tokens>1e5&&e&&e.tokens>1e5) rows2.push({env, t:tw.tokens, o:e.tokens, c:e.cost, won:tw.won,
+      lv:tw.levels+'/'+tw.total, elv:(e.levels!=null&&e.total!=null)?e.levels+'/'+e.total:null, ew:!!e.won, r:e.tokens/tw.tokens});
+  }
+  if(rows2.length<4){ document.getElementById('efficiency').hidden=true; return; }
+  rows2.sort((a,b)=>b.r-a.r);
+  const med=rows2.map(x=>x.r).sort((a,b)=>a-b)[Math.floor(rows2.length/2)];
+  const twinTot=rows2.reduce((s,x)=>s+x.t,0), ewmTot=rows2.reduce((s,x)=>s+x.o,0);
+  const totR=ewmTot/twinTot, ewmFails=rows2.filter(x=>!x.ew).length;
+  const W=1180, rh=27, heroH=210, top=heroH+66, H=top+rows2.length*rh+46, L=120, R=215;
+  const lo=Math.log10(Math.min(...rows2.map(x=>x.t))*0.7), hi=Math.log10(Math.max(...rows2.map(x=>x.o))*1.3);
+  const X=v=>L+(W-L-R)*((Math.log10(v)-lo)/(hi-lo));
+  let svg=`<rect width="${W}" height="${H}" fill="#0F131B"/>
+    <defs><linearGradient id="gapg" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#0F9D8F"/><stop offset="1" stop-color="#3A465C"/></linearGradient></defs>`;
+  // ---- hero: area = tokens. the teal square is TWIN, tucked in EWM's corner
+  const S1=150, S2=Math.max(10, S1*Math.sqrt(twinTot/ewmTot));
+  svg+=`<rect x="26" y="30" width="${S1}" height="${S1}" fill="#232C3D" stroke="#94A3B8" stroke-width="1.4" rx="4"/>
+    <rect x="28" y="${30+S1-S2-2}" width="${S2}" height="${S2}" fill="#0F9D8F" rx="2"/>
+    <text x="${26+S1-6}" y="48" fill="#94A3B8" font-size="11" text-anchor="end" font-family="Menlo,monospace">EWM ${fmtTok(ewmTot)}</text>
+    <text x="${30+S2+6}" y="${30+S1-6}" fill="#34D9C4" font-size="11" font-family="Menlo,monospace">TWIN ${fmtTok(twinTot)}</text>
+    <text x="${26+S1/2}" y="${30+S1+22}" fill="#616C82" font-size="10.5" text-anchor="middle" font-family="-apple-system,Helvetica,sans-serif">area = total tokens, all ${rows2.length} games</text>`;
+  svg+=`<text x="230" y="66" fill="#E9EDF4" font-size="26" font-weight="bold" font-family="-apple-system,Helvetica,sans-serif">${totR.toFixed(0)}× fewer tokens overall</text>
+    <text x="230" y="94" fill="#B9C2D0" font-size="13.5" font-family="-apple-system,Helvetica,sans-serif">Same 25 games. EWM spent ${fmtTok(ewmTot)} to clear 14 of them; TWIN spent ${fmtTok(twinTot)} and cleared 23.</text>
+    <text x="230" y="116" fill="#8A94A8" font-size="12.5" font-family="-apple-system,Helvetica,sans-serif">On ${ewmFails} of these games EWM burned more tokens and still failed to finish.</text>`;
+  const b0=rows2[0];
+  svg+=`<rect x="230" y="136" width="640" height="46" rx="8" fill="#141926" stroke="#232C3D"/>
+    <text x="246" y="154" fill="#E7B44C" font-size="11" font-family="Menlo,monospace">worst case for the baseline · ${b0.env}</text>
+    <text x="246" y="172" fill="#B9C2D0" font-size="12" font-family="Menlo,monospace">EWM: ${fmtTok(b0.o)} → ${b0.elv||'gave up'} · TWIN: ${fmtTok(b0.t)} → ✓ ${b0.lv} · ${Math.round(b0.r)}× fewer</text>`;
+  // ---- axis
+  svg+=`<text x="24" y="${top-38}" fill="#E9EDF4" font-size="14" font-weight="bold" font-family="-apple-system,Helvetica,sans-serif">Per game · median ${med.toFixed(0)}× fewer · sorted by the gap</text>`;
+  for(const e of [6,7,8,9]){
+    if(10**e<10**lo||10**e>10**hi) continue;
+    svg+=`<line x1="${X(10**e)}" y1="${top-16}" x2="${X(10**e)}" y2="${H-34}" stroke="#1E2634"/>
+      <text x="${X(10**e)}" y="${top-22}" fill="#94A3B8" font-size="11" text-anchor="middle" font-family="Menlo,monospace">${e===6?'1M':e===7?'10M':e===8?'100M':'1B'}</text>`;
+  }
+  rows2.forEach((x,i)=>{
+    const y=top+i*rh, exc=x.r<1, rc=exc?'#E7B44C':'#34D9C4';
+    svg+=`<g><title>${x.env}: TWIN ${fmtTok(x.t)} (${x.lv}) vs EWM ${fmtTok(x.o)} (${x.elv||'?'}) · ${x.r.toFixed(1)}×</title>
+      <text x="${L-14}" y="${y+4}" fill="#E9EDF4" font-size="12" font-weight="bold" text-anchor="end" font-family="Menlo,monospace">${x.env}</text>
+      <rect x="${Math.min(X(x.t),X(x.o))}" y="${y-2}" width="${Math.abs(X(x.o)-X(x.t))}" height="4" rx="2" fill="url(#gapg)"${exc?' opacity="0.35"':''}/>
+      <circle cx="${X(x.o)}" cy="${y}" r="6" fill="#94A3B8"/>
+      <circle cx="${X(x.t)}" cy="${y}" r="6.5" fill="#0F9D8F"/>
+      ${!exc&&X(x.o)<W-R-64?`<text x="${X(x.o)+12}" y="${y+4}" fill="#94A3B8" font-size="10.5" font-family="Menlo,monospace">${fmtTok(x.o)}${!x.ew&&x.elv?` · ${x.elv}`:''}</text>`:(!x.ew&&x.elv?`<text x="${X(x.o)-12}" y="${y-9}" fill="#B45309" font-size="10" text-anchor="end" font-family="Menlo,monospace">${x.elv}</text>`:'')}
+      <text x="${W-R+18}" y="${y+4}" fill="${rc}" font-size="${i<3?14:12.5}" font-weight="bold" font-family="Menlo,monospace">${x.r>=10?Math.round(x.r):x.r.toFixed(1)}×</text>
+      <text x="${W-R+72}" y="${y+4}" fill="${x.won?'#0E9F6E':'#B45309'}" font-size="10.5" font-family="Menlo,monospace">${x.won?'✓ '+x.lv:x.lv}</text></g>`;
+  });
+  svg+=`<text x="${W-24}" y="${H-12}" fill="#8A94A8" font-size="11" text-anchor="end" font-family="Menlo,monospace">total tokens, log scale → · grey dot = EWM (orange result = it failed) · ✓ = TWIN full clear · ratio = EWM ÷ TWIN</text>`;
+  document.getElementById('scatter').setAttribute('viewBox',`0 0 ${W} ${H}`);
+  document.getElementById('scatter').innerHTML=svg;
+  document.querySelector('#efftable thead').innerHTML=
+    '<tr><th>env</th><th>TWIN moves</th><th>Human</th><th>vs human</th><th>Plain moves</th><th>TWIN tokens</th><th>EWM tokens</th></tr>';
+  const rows=envs.map(env=>{
+    const tw=d.results['codex'][env], pl=d.results['plain-codex'][env], e=d.ewm[env], hu=d.human[env];
+    if(!tw) return '';
+    const ratio = (hu&&tw.actions)?(tw.actions/hu):null;
+    const rtxt = ratio==null?'—':(ratio<1?`<span style="color:var(--win)">${ratio.toFixed(2)}×</span>`:`${ratio.toFixed(2)}×`);
+    return `<tr>
+      <td class="env">${env}</td>
+      <td class="mono">${tw.actions??'—'} ${tw.won?'<span class="chip won">✓</span>':'<span class="chip part">'+tw.levels+'/'+tw.total+'</span>'}</td>
+      <td class="mono" style="color:var(--mist)">${hu??'—'}</td>
+      <td class="mono">${rtxt}</td>
+      <td class="mono" style="color:var(--mist)">${pl?pl.actions:'—'}</td>
+      <td class="mono">${fmtTok(tw.tokens)}</td>
+      <td class="mono" style="color:var(--mist)">${fmtTok(e&&e.tokens)}</td>
+    </tr>`;
+  }).join('');
+  document.querySelector('#efftable tbody').innerHTML=rows;
+ }catch(e){ console.warn('renderEff', e); }
+}
+function renderLive(d){
+  const live=d.live||[];
+  const running=live.filter(x=>x.running).length;
+  const hl=document.getElementById('hlive'); if(hl) hl.textContent = running? running+' running' : (live.length?live.length+' pending':'idle');
+  const hd=document.getElementById('hdot'); if(hd) hd.style.background = running? 'var(--win)':'var(--mist)';
+  const grid=document.getElementById('livegrid');
+  if(!grid) return;
+  if(!live.length){ grid.innerHTML='<p class="empty">No runs in flight right now. New runs appear here in real time.</p>'; return; }
+  grid.innerHTML=live.map(x=>{
+    const frac = x.total? Math.max(.04,(x.levels||0)/x.total):0.04;
+    return `<div class="live-card">
+      <div class="top"><span class="env">${x.env}</span><span class="st ${x.running?'':'off'}">${x.running?'<span class="dot"></span>playing':'ended'}</span></div>
+      <div class="pbarx"><i style="width:${(frac*100).toFixed(0)}%"></i></div>
+      <div class="meta"><span>${x.levels||0} / ${x.total||'?'} levels</span><span>${x.step!=null?('move '+x.step):''}</span></div>
+    </div>`;
+  }).join('');
+}
+function renderLB(d){
+  const rows=(d.leaderboard||[]);
+  // reference rows are not ranked: the human row is the metric's normalization
+  // point and the base-model row is the same model with no harness at all.
+  const HUMAN={entry:'Human reference',score:100.0,metric:'ARC score',model:'action-count baseline',chip:'reference · public set'};
+  const BASE ={entry:'Base model, played directly',score:7,dp:0,metric:'ARC score',model:'no harness, finishes one game',chip:'self-reported · public set'};
+  const SCHEMA={entry:'Schema',score:98.98,dp:2,metric:'self-reported aggregate',
+    model:'second-model fallback on games scoring below 80',
+    note:'not directly comparable to single-run protocols',
+    url:'https://schema-harness.github.io',chip:'self-reported · public set'};
+  const max=Math.max(100, ...rows.map(r=>r.score||0), SCHEMA.score);
+  const chipFor=r=>r.chip||(r.ours?'self-reported · public set':'published · public set');
+  const row=(r,cls,rank)=>`<div class="lrow ${cls}">
+      <span class="rk">${rank||'·'}</span>
+      <span class="nm">${(r.url&&!r.ours)?`<a href="${r.url}" target="_blank" rel="noopener" style="color:inherit">${r.entry} <span style="color:var(--dim);font-size:11px">↗</span></a>`:r.entry}${r.model?`<small>${r.model}</small>`:''}${r.note?`<small>${r.note}</small>`:''}</span>
+      <span class="sc">${r.score.toFixed(r.dp==null?1:r.dp)}${r.metric?`<small style="color:var(--dim);font-size:10px;font-weight:400;margin-left:4px">${r.metric}</small>`:''}<em class="lbchip">${chipFor(r)}</em></span>
+      <span class="scbar"><i style="width:${(r.score/max*100).toFixed(0)}%"></i></span>
+    </div>`;
+  document.getElementById('lb').innerHTML=
+    row(HUMAN,'human ref')+
+    rows.map(r=>row(r,r.human?'human':(r.ours?'ours':''),String(r.rank).padStart(2,'0'))).join('')+
+    row(SCHEMA,'ctx')+
+    row(BASE,'ref');
+}
+function stamp(d){
+  const t = d.generated_at ? new Date(d.generated_at) : null;
+  const s = t? t.toLocaleString(undefined,{month:'short',day:'numeric',hour:'2-digit',minute:'2-digit'}) : 'now';
+  const g1=document.getElementById('gen1'); if(g1) g1.textContent=s;
+  const g2=document.getElementById('gen2'); if(g2) g2.textContent='last refresh '+s;
+}
+
+/* =================================================================
+   boot
+================================================================= */
+(async function(){
+  const [d, sh] = await Promise.all([loadJSON('./data.json'), loadJSON('./showcase.json')]);
+  DATA = d || FALLBACK; SH = sh;
+  renderBadges(DATA); renderScore(DATA); renderMeters(DATA); renderPaper(DATA); renderH2H(DATA);
+  renderLoop(DATA); renderMatrix(); renderEff(DATA); renderLive(DATA); renderLB(DATA); stamp(DATA);
+  if(SH && SH.games && SH.games.length){
+    const safe=(fn,name)=>{ try{ return fn(); }catch(e){ console.warn('init failed:',name,e); } };
+    await safe(initPlayer,'player'); safe(initCode,'code'); safe(initScorecard,'scorecard');
+    safe(initEvo,'evo'); safe(initRepair,'repair'); safe(initWall,'wall');
+  } else {
+    document.getElementById('worldmodel').hidden=true;
+    document.getElementById('levels').hidden=true;
+  }
+  document.querySelectorAll('.seg button').forEach(btn=>btn.addEventListener('click',()=>{
+    const k=btn.dataset.sort; if(k===SORT){DIR*=-1;} else {SORT=k; DIR=1;} renderMatrix();
+  }));
+  document.querySelector('#matrix thead').addEventListener('click',e=>{
+    const th=e.target.closest('th.sortable'); if(!th) return; const k=th.dataset.k;
+    if(k===SORT){DIR*=-1;} else {SORT=k; DIR=1;} renderMatrix();
+  });
+  // realtime: re-pull data.json every 45s while deployed
+  setInterval(async()=>{ const nd=await loadJSON('./data.json'); if(nd && nd.generated_at!==DATA.generated_at){ DATA=nd; renderScore(DATA);renderMeters(DATA);renderMatrix();renderEff(DATA);renderLive(DATA);stamp(DATA);} },45000);
+})();
+</script>
+</body>
+</html>

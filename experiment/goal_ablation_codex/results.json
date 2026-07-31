@@ -1,0 +1,4742 @@
+{
+ "aggregate": {
+  "codex_calls": 300,
+  "latency_max_s": 154.35,
+  "latency_mean_s": 32.22,
+  "latency_median_s": 28.24,
+  "leak_hits": 0,
+  "levels_completed": 13,
+  "levels_incomplete_time_budget": 17,
+  "levels_run": 17,
+  "levels_step_cap": 4,
+  "levels_total": 34,
+  "parse_fallbacks": 0,
+  "parse_retries": 0,
+  "per_game": {
+   "cd82": {
+    "codex_actions_on_completed": [
+     5,
+     6
+    ],
+    "codex_calls": 91,
+    "levels_completed": 2,
+    "levels_completed_ids": [
+     0,
+     1
+    ],
+    "levels_incomplete_time_budget": [
+     4,
+     5
+    ],
+    "levels_run": 4,
+    "levels_run_ids": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "levels_total": 6,
+    "median_codex_actions_completed": 6,
+    "median_twin_actions_same_levels": 13,
+    "twin_actions_on_same_levels": [
+     13,
+     6
+    ],
+    "twin_actions_per_level": {
+     "0": 13,
+     "1": 6,
+     "2": 25,
+     "3": 20,
+     "4": 13,
+     "5": 16
+    },
+    "twin_actions_total": 93
+   },
+   "ft09": {
+    "codex_actions_on_completed": [
+     4,
+     7,
+     14,
+     21
+    ],
+    "codex_calls": 46,
+    "levels_completed": 4,
+    "levels_completed_ids": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "levels_incomplete_time_budget": [
+     4,
+     5
+    ],
+    "levels_run": 4,
+    "levels_run_ids": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "levels_total": 6,
+    "median_codex_actions_completed": 14,
+    "median_twin_actions_same_levels": 14,
+    "twin_actions_on_same_levels": [
+     4,
+     7,
+     14,
+     21
+    ],
+    "twin_actions_per_level": {
+     "0": 4,
+     "1": 7,
+     "2": 14,
+     "3": 21,
+     "4": 21,
+     "5": 13
+    },
+    "twin_actions_total": 80
+   },
+   "lp85": {
+    "codex_actions_on_completed": [
+     5
+    ],
+    "codex_calls": 85,
+    "levels_completed": 1,
+    "levels_completed_ids": [
+     0
+    ],
+    "levels_incomplete_time_budget": [
+     3,
+     4,
+     5,
+     6,
+     7
+    ],
+    "levels_run": 3,
+    "levels_run_ids": [
+     0,
+     1,
+     2
+    ],
+    "levels_total": 8,
+    "median_codex_actions_completed": 5,
+    "median_twin_actions_same_levels": 5,
+    "twin_actions_on_same_levels": [
+     5
+    ],
+    "twin_actions_per_level": {
+     "0": 5,
+     "1": 8,
+     "2": 16,
+     "3": 13,
+     "4": 11,
+     "5": 19,
+     "6": 8,
+     "7": 24
+    },
+    "twin_actions_total": 104
+   },
+   "r11l": {
+    "codex_actions_on_completed": [
+     3,
+     15
+    ],
+    "codex_calls": 18,
+    "levels_completed": 2,
+    "levels_completed_ids": [
+     0,
+     1
+    ],
+    "levels_incomplete_time_budget": [
+     2,
+     3,
+     4,
+     5
+    ],
+    "levels_run": 2,
+    "levels_run_ids": [
+     0,
+     1
+    ],
+    "levels_total": 6,
+    "median_codex_actions_completed": 15,
+    "median_twin_actions_same_levels": 11,
+    "twin_actions_on_same_levels": [
+     5,
+     11
+    ],
+    "twin_actions_per_level": {
+     "0": 5,
+     "1": 11,
+     "2": 17,
+     "3": 13,
+     "4": 19,
+     "5": 20
+    },
+    "twin_actions_total": 85
+   },
+   "sb26": {
+    "codex_actions_on_completed": [
+     11,
+     19,
+     15,
+     15
+    ],
+    "codex_calls": 60,
+    "levels_completed": 4,
+    "levels_completed_ids": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "levels_incomplete_time_budget": [
+     4,
+     5,
+     6,
+     7
+    ],
+    "levels_run": 4,
+    "levels_run_ids": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "levels_total": 8,
+    "median_codex_actions_completed": 15,
+    "median_twin_actions_same_levels": 15,
+    "twin_actions_on_same_levels": [
+     9,
+     28,
+     15,
+     15
+    ],
+    "twin_actions_per_level": {
+     "0": 9,
+     "1": 28,
+     "2": 15,
+     "3": 15,
+     "4": 17,
+     "5": 19,
+     "6": 17,
+     "7": 17
+    },
+    "twin_actions_total": 137
+   }
+  },
+  "stop_reason": "wall-clock budget: the run was stopped after the levels above; unreached levels are marked incomplete_time_budget",
+  "stopped_early": true
+ },
+ "config": {
+  "call_timeout_s": 180,
+  "codex_args": [
+   "exec",
+   "-s",
+   "read-only",
+   "--skip-git-repo-check",
+   "--ephemeral",
+   "-c",
+   "web_search=\"disabled\"",
+   "-c",
+   "model_reasoning_effort=\"low\""
+  ],
+  "codex_bin": "codex",
+  "game_id_redacted": true,
+  "games": [
+   "ft09",
+   "cd82",
+   "sb26",
+   "lp85",
+   "r11l"
+  ],
+  "global_budget_s": 6000,
+  "goal_reached": "replaced by a reject-all stub (ablated component)",
+  "max_concurrent": 3,
+  "randomness": "codex sampling only",
+  "seeds": 1,
+  "step_cap": 40
+ },
+ "games": {
+  "cd82": {
+   "engine_version": "cd82",
+   "goal_stubbed": true,
+   "golden_model_lines": 449,
+   "golden_model_sha256": "4d503a398978572f60771dfff12c1249c0608b40f981dd79af8611d3e03d23d9",
+   "levels": {
+    "0": {
+     "actions_used": 5,
+     "auto_resets": 0,
+     "codex_calls": 5,
+     "leak_hits": 0,
+     "level": 0,
+     "parse_fallbacks": 0,
+     "parse_retries": 0,
+     "status": "completed",
+     "steps": [
+      {
+       "action": "ACTION4",
+       "i": 0,
+       "latency_s": 14.19,
+       "leak_scan": "clean",
+       "levels_completed": 0,
+       "parse": "ok",
+       "staged": [
+        "model.py:c15e36d6fe76",
+        "observation.txt:9f68ae6fdc2d"
+       ],
+       "state": "NOT_FINISHED"
+      },
+      {
+       "action": "ACTION2",
+       "i": 1,
+       "latency_s": 14.45,
+       "leak_scan": "clean",
+       "levels_completed": 0,
+       "parse": "ok",
+       "staged": [
+        "model.py:c15e36d6fe76",
+        "observation.txt:b1229a430d0f"
+       ],
+       "state": "NOT_FINISHED"
+      },
+      {
+       "action": "ACTION2",
+       "i": 2,
+       "latency_s": 12.31,
+       "leak_scan": "clean",
+       "levels_completed": 0,
+       "parse": "ok",
+       "staged": [
+        "model.py:c15e36d6fe76",
+        "observation.txt:9348d753155a"
+       ],
+       "state": "NOT_FINISHED"
+      },
+      {
+       "action": "ACTION3",
+       "i": 3,
+       "latency_s": 14.57,
+       "leak_scan": "clean",
+       "levels_completed": 0,
+       "parse": "ok",
+       "staged": [
+        "model.py:c15e36d6fe76",
+        "observation.txt:a54066c0cb49"
+       ],
+       "state": "NOT_FINISHED"
+      },
+      {
+       "action": "ACTION5",
+       "i": 4,
+       "latency_s": 8.31,
+       "leak_scan": "clean",
+       "levels_completed": 1,
+       "parse": "ok",
+       "staged": [
+        "model.py:c15e36d6fe76",
+        "observation.txt:a1c0be8fee45"
+       ],
+       "state": "NOT_FINISHED"
+      }
+     ]
+    },
+    "1": {
+     "actions_used": 6,
+     "auto_resets": 0,
+     "codex_calls": 6,
+     "leak_hits": 0,
+     "level": 1,
+     "parse_fallbacks": 0,
+     "parse_retries": 0,
+     "status": "completed",
+     "steps": [
+      {
+       "action": "ACTION5",
+       "i": 0,
+       "latency_s": 15.45,
+       "leak_scan": "clean",
+       "levels_completed": 1,
+       "parse": "ok",
+       "staged": [
+        "model.py:c15e36d6fe76",
+        "observation.txt:45eaa8a19f44"
+       ],
+       "state": "NOT_FINISHED"
+      },
+      {
+       "action": "ACTION6:48,4",
+       "i": 1,
+       "latency_s": 24.75,
+       "leak_scan": "clean",
+       "levels_completed": 1,
+       "parse": "ok",
+       "staged": [
+        "model.py:c15e36d6fe76",
+        "observation.txt:9400b4fd3d1e"
+       ],
+       "state": "NOT_FINISHED"
+      },
+      {
+       "action": "ACTION4",
+       "i": 2,
+       "latency_s": 25.13,
+       "leak_scan": "clean",
+       "levels_completed": 1,
+       "parse": "ok",
+       "staged": [
+        "model.py:c15e36d6fe76",
+        "observation.txt:2784a2269c81"
+       ],
+       "state": "NOT_FINISHED"
+      },
+      {
+       "action": "ACTION2",
+       "i": 3,
+       "latency_s": 15.55,
+       "leak_scan": "clean",
+       "levels_completed": 1,
+       "parse": "ok",
+       "staged": [
+        "model.py:c15e36d6fe76",
+        "observation.txt:af66ebd56a16"
+       ],
+       "state": "NOT_FINISHED"
+      },
+      {
+       "action": "ACTION2",
+       "i": 4,
+       "latency_s": 13.96,
+       "leak_scan": "clean",
+       "levels_completed": 1,
+       "parse": "ok",
+       "staged": [
+        "model.py:c15e36d6fe76",
+        "observation.txt:5bef099b7323"
+       ],
+       "state": "NOT_FINISHED"
+      },
+      {
+       "action": "ACTION5",
+       "i": 5,
+       "latency_s": 17.94,
+       "leak_scan": "clean",
+       "levels_completed": 2,
+       "parse": "ok",
+       "staged": [
+        "model.py:c15e36d6fe76",
+        "observation.txt:1c0462b5829d"
+       ],
+       "state": "NOT_FINISHED"
+      }
+     ]
+    },
+    "2": {
+     "auto_resets": 0,
+     "codex_calls": 40,
+     "leak_hits": 0,
+     "level": 2,
+     "parse_fallbacks": 0,
+     "parse_retries": 0,
+     "status": "step_cap",
+     "steps": [
+      {
+       "action": "ACTION6:26,4",
+       "i": 0,
+       "latency_s": 32.31,
+       "leak_scan": "clean",
+       "levels_completed": 2,
+       "parse": "ok",
+       "staged": [
+        "model.py:c15e36d6fe76",
+        "observation.txt:fc04d410a152"
+       ],
+       "state": "NOT_FINISHED"
+      },
+      {
+       "action": "ACTION5",
+       "i": 1,
+       "latency_s": 19.63,
+       "leak_scan": "clean",
+       "levels_completed": 2,
+       "parse": "ok",
+       "staged": [
+        "model.py:c15e36d6fe76",
+        "observation.txt:32b3025e249f"
+       ],
+       "state": "NOT_FINISHED"
+      },
+      {
+       "action": "ACTION6:32,4",
+       "i": 2,
+       "latency_s": 28.48,
+       "leak_scan": "clean",
+       "levels_completed": 2,
+       "parse": "ok",
+       "staged": [
+        "model.py:c15e36d6fe76",
+        "observation.txt:537f34346e5e"
+       ],
+       "state": "NOT_FINISHED"
+      },
+      {
+       "action": "ACTION6:33,4",
+       "i": 3,
+       "latency_s": 26.23,
+       "leak_scan": "clean",
+       "levels_completed": 2,
+       "parse": "ok",
+       "staged": [
+        "model.py:c15e36d6fe76",
+        "observation.txt:76b1ea2eb50b"
+       ],
+       "state": "NOT_FINISHED"
+      },
+      {
+       "action": "ACTION6:31,20",
+       "i": 4,
+       "latency_s": 20.88,
+       "leak_scan": "clean",
+       "levels_completed": 2,
+       "parse": "ok",
+       "staged": [
+        "model.py:c15e36d6fe76",
+        "observation.txt:df22a4c40b0c"
+       ],
+       "state": "NOT_FINISHED"
+      },
+      {
+       "action": "ACTION6:44,4",
+       "i": 5,
+       "latency_s": 25.01,
+       "leak_scan": "clean",
+       "levels_completed": 2,
+       "parse": "ok",
+       "staged": [
+        "model.py:c15e36d6fe76",
+        "observation.txt:336cc4269d75"
+       ],
+       "state": "NOT_FINISHED"
+      },
+      {
+       "action": "ACTION6:44,4",
+       "i": 6,
+       "latency_s": 21.13,
+       "leak_scan": "clean",
+       "levels_completed": 2,
+       "parse": "ok",
+       "staged": [
+        "model.py:c15e36d6fe76",
+        "observation.txt:e17018e594a2"
+       ],
+       "state": "NOT_FINISHED"
+      },
+      {
+       "action": "ACTION4",
+       "i": 7,
+       "latency_s": 24.31,
+       "leak_scan": "clean",
+       "levels_completed": 2,
+       "parse": "ok",
+       "staged": [
+        "model.py:c15e36d6fe76",
+        "observation.txt:46f09a9fa638"
+       ],
+       "state": "NOT_FINISHED"
+      },
+      {
+       "action": "ACTION6:44,4",
+       "i": 8,
+       "latency_s": 30.12,
+       "leak_scan": "clean",
+       "levels_completed": 2,
+       "parse": "ok",
+       "staged": [
+        "model.py:c15e36d6fe76",
+        "observation.txt:9c38c266ac0c"
+       ],
+       "state": "NOT_FINISHED"
+      },
+      {
+       "action": "ACTION6:44,4",
+       "i": 9,
+       "latency_s": 29.51,
+       "leak_scan": "clean",
+       "levels_completed": 2,
+       "parse": "ok",
+       "staged": [
+        "model.py:c15e36d6fe76",
+        "observation.txt:140949b10204"
+       ],
+       "state": "NOT_FINISHED"
+      },
+      {
+       "action": "ACTION6:44,4",
+       "i": 10,
+       "latency_s": 26.02,
+       "leak_scan": "clean",
+       "levels_completed": 2,
+       "parse": "ok",
+       "staged": [
+        "model.py:c15e36d6fe76",
+        "observation.txt:0d88c4891e31"
+       ],
+       "state": "NOT_FINISHED"
+      },
+      {
+       "action": "ACTION2",
+       "i": 11,
+       "latency_s": 31.44,
+       "leak_scan": "clean",
+       "levels_completed": 2,
+       "parse": "ok",
+       "staged": [
+        "model.py:c15e36d6fe76",
+        "observation.txt:31e20b4ad3fd"
+       ],
+       "state": "NOT_FINISHED"
+      },
+      {
+       "action": "ACTION6:44,4",
+       "i": 12,
+       "latency_s": 26.4,
+       "leak_scan": "clean",
+       "levels_completed": 2,
+       "parse": "ok",
+       "staged": [
+        "model.py:c15e36d6fe76",
+        "observation.txt:6eaa09a3474d"
+       ],
+       "state": "NOT_FINISHED"
+      },
+      {
+       "action": "ACTION2",
+       "i": 13,
+       "latency_s": 40.89,
+       "leak_scan": "clean",
+       "levels_completed": 2,
+       "parse": "ok",
+       "staged": [
+        "model.py:c15e36d6fe76",
+        "observation.txt:fde7b9fc3348"
+       ],
+       "state": "NOT_FINISHED"
+      },
+      {
+       "action": "ACTION6:47,4",
+       "i": 14,
+       "latency_s": 32.35,
+       "leak_scan": "clean",
+       "levels_completed": 2,
+       "parse": "ok",
+       "staged": [
+        "model.py:c15e36d6fe76",
+        "observation.txt:58ce4a8e4f15"
+       ],
+       "state": "NOT_FINISHED"
+      },
+      {
+       "action": "ACTION5",
+       "i": 15,
+       "latency_s": 28.31,
+       "leak_scan": "clean",
+       "levels_completed": 2,
+       "parse": "ok",
+       "staged": [
+        "model.py:c15e36d6fe76",
+        "observation.txt:523d3c64fa0b"
+       ],
+       "state": "NOT_FINISHED"
+      },
+      {
+       "action": "ACTION1",
+       "i": 16,
+       "latency_s": 45.06,
+       "leak_scan": "clean",
+       "levels_completed": 2,
+       "parse": "ok",
+       "staged": [
+        "model.py:c15e36d6fe76",
+        "observation.txt:3f807605663e"
+       ],
+       "state": "NOT_FINISHED"
+      },
+      {
+       "action": "ACTION6:29,4",
+       "i": 17,
+       "latency_s": 39.61,
+       "leak_scan": "clean",
+       "levels_completed": 2,
+       "parse": "ok",
+       "staged": [
+        "model.py:c15e36d6fe76",
+        "observation.txt:f1bb5a4e4b22"
+       ],
+       "state": "NOT_FINISHED"
+      },
+      {
+       "action": "ACTION1",
+       "i": 18,
+       "latency_s": 29.49,
+       "leak_scan": "clean",
+       "levels_completed": 2,
+       "parse": "ok",
+       "staged": [
+        "model.py:c15e36d6fe76",
+        "observation.txt:316decca0f7b"
+       ],
+       "state": "NOT_FINISHED"
+      },
+      {
+       "action": "ACTION6:26,4",
+       "i": 19,
+       "latency_s": 35.39,
+       "leak_scan": "clean",
+       "levels_completed": 2,
+       "parse": "ok",
+       "staged": [
+        "model.py:c15e36d6fe76",
+        "observation.txt:05060d510db5"
+       ],
+       "state": "NOT_FINISHED"
+      },
+      {
+       "action": "ACTION6:29,4",
+       "i": 20,
+       "latency_s": 31.95,
+       "leak_scan": "clean",
+       "levels_completed": 2,
+       "parse": "ok",
+       "staged": [
+        "model.py:c15e36d6fe76",
+        "observation.txt:a9998c99209a"
+       ],
+       "state": "NOT_FINISHED"
+      },
+      {
+       "action": "ACTION6:28,4",
+       "i": 21,
+       "latency_s": 46.94,
+       "leak_scan": "clean",
+       "levels_completed": 2,
+       "parse": "ok",
+       "staged": [
+        "model.py:c15e36d6fe76",
+        "observation.txt:479a91be7f4d"
+       ],
+       "state": "NOT_FINISHED"
+      },
+      {
+       "action": "ACTION6:26,4",
+       "i": 22,
+       "latency_s": 42.9,
+       "leak_scan": "clean",
+       "levels_completed": 2,
+       "parse": "ok",
+       "staged": [
+        "model.py:c15e36d6fe76",
+        "observation.txt:4185749ee439"
+       ],
+       "state": "NOT_FINISHED"
+      },
+      {
+       "action": "ACTION6:52,4",
+       "i": 23,
+       "latency_s": 48.03,
+       "leak_scan": "clean",
+       "levels_completed": 2,
+       "parse": "ok",
+       "staged": [
+        "model.py:c15e36d6fe76",
+        "observation.txt:22db3c546b1e"
+       ],
+       "state": "NOT_FINISHED"
+      },
+      {
+       "action": "ACTION6:26,4",
+       "i": 24,
+       "latency_s": 28.78,
+       "leak_scan": "clean",
+       "levels_completed": 2,
+       "parse": "ok",
+       "staged": [
+        "model.py:c15e36d6fe76",
+        "observation.txt:5ddec3556c7f"
+       ],
+       "state": "NOT_FINISHED"
+      },
+      {
+       "action": "ACTION6:26,4",
+       "i": 25,
+       "latency_s": 33.43,
+       "leak_scan": "clean",
+       "levels_completed": 2,
+       "parse": "ok",
+       "staged": [
+        "model.py:c15e36d6fe76",
+        "observation.txt:199cfaac92d4"
+       ],
+       "state": "NOT_FINISHED"
+      },
+      {
+       "action": "ACTION2",
+       "i": 26,
+       "latency_s": 28.12,
+       "leak_scan": "clean",
+       "levels_completed": 2,
+       "parse": "ok",
+       "staged": [
+        "model.py:c15e36d6fe76",
+        "observation.txt:2fd8ae6f4795"
+       ],
+       "state": "NOT_FINISHED"
+      },
+      {
+       "action": "ACTION2",
+       "i": 27,
+       "latency_s": 34.04,
+       "leak_scan": "clean",
+       "levels_completed": 2,
+       "parse": "ok",
+       "staged": [
+        "model.py:c15e36d6fe76",
+        "observation.txt:bc915ca877cf"
+       ],
+       "state": "NOT_FINISHED"
+      },
+      {
+       "action": "ACTION3",
+       "i": 28,
+       "latency_s": 36.12,
+       "leak_scan": "clean",
+       "levels_completed": 2,
+       "parse": "ok",
+       "staged": [
+        "model.py:c15e36d6fe76",
+        "observation.txt:028f07ce1375"
+       ],
+       "state": "NOT_FINISHED"
+      },
+      {
+       "action": "ACTION3",
+       "i": 29,
+       "latency_s": 36.45,
+       "leak_scan": "clean",
+       "levels_completed": 2,
+       "parse": "ok",
+       "staged": [
+        "model.py:c15e36d6fe76",
+        "observation.txt:cbf1caf26231"
+       ],
+       "state": "NOT_FINISHED"
+      },
+      {
+       "action": "ACTION5",
+       "i": 30,
+       "latency_s": 28.27,
+       "leak_scan": "clean",
+       "levels_completed": 2,
+       "parse": "ok",
+       "staged": [
+        "model.py:c15e36d6fe76",
+        "observation.txt:7ee99aad8411"
+       ],
+       "state": "NOT_FINISHED"
+      },
+      {
+       "action": "ACTION6:29,4",
+       "i": 31,
+       "latency_s": 51.23,
+       "leak_scan": "clean",
+       "levels_completed": 2,
+       "parse": "ok",
+       "staged": [
+        "model.py:c15e36d6fe76",
+        "observation.txt:272842ae5ee4"
+       ],
+       "state": "NOT_FINISHED"
+      },
+      {
+       "action": "ACTION6:28,4",
+       "i": 32,
+       "latency_s": 42.12,
+       "leak_scan": "clean",
+       "levels_completed": 2,
+       "parse": "ok",
+       "staged": [
+        "model.py:c15e36d6fe76",
+        "observation.txt:17427d9b7991"
+       ],
+       "state": "NOT_FINISHED"
+      },
+      {
+       "action": "ACTION6:44,4",
+       "i": 33,
+       "latency_s": 57.62,
+       "leak_scan": "clean",
+       "levels_completed": 2,
+       "parse": "ok",
+       "staged": [
+        "model.py:c15e36d6fe76",
+        "observation.txt:8e3c31ed90c0"
+       ],
+       "state": "NOT_FINISHED"
+      },
+      {
+       "action": "ACTION5",
+       "i": 34,
+       "latency_s": 44.37,
+       "leak_scan": "clean",
+       "levels_completed": 2,
+       "parse": "ok",
+       "staged": [
+        "model.py:c15e36d6fe76",
+        "observation.txt:5d1811e3595b"
+       ],
+       "state": "NOT_FINISHED"
+      },
+      {
+       "action": "ACTION6:53,4",
+       "i": 35,
+       "latency_s": 44.44,
+       "leak_scan": "clean",
+       "levels_completed": 2,
+       "parse": "ok",
+       "staged": [
+        "model.py:c15e36d6fe76",
+        "observation.txt:49b37e072000"
+       ],
+       "state": "NOT_FINISHED"
+      },
+      {
+       "action": "ACTION5",
+       "i": 36,
+       "latency_s": 42.46,
+       "leak_scan": "clean",
+       "levels_completed": 2,
+       "parse": "ok",
+       "staged": [
+        "model.py:c15e36d6fe76",
+        "observation.txt:b6d50dad7000"
+       ],
+       "state": "NOT_FINISHED"
+      },
+      {
+       "action": "ACTION6:26,4",
+       "i": 37,
+       "latency_s": 41.81,
+       "leak_scan": "clean",
+       "levels_completed": 2,
+       "parse": "ok",
+       "staged": [
+        "model.py:c15e36d6fe76",
+        "observation.txt:7555254a665b"
+       ],
+       "state": "NOT_FINISHED"
+      },
+      {
+       "action": "ACTION6:29,4",
+       "i": 38,
+       "latency_s": 55.2,
+       "leak_scan": "clean",
+       "levels_completed": 2,
+       "parse": "ok",
+       "staged": [
+        "model.py:c15e36d6fe76",
+        "observation.txt:2613d14715c9"
+       ],
+       "state": "NOT_FINISHED"
+      },
+      {
+       "action": "ACTION5",
+       "i": 39,
+       "latency_s": 42.55,
+       "leak_scan": "clean",
+       "levels_completed": 2,
+       "parse": "ok",
+       "staged": [
+        "model.py:c15e36d6fe76",
+        "observation.txt:288386a4e126"
+       ],
+       "state": "NOT_FINISHED"
+      }
+     ]
+    },
+    "3": {
+     "auto_resets": 0,
+     "codex_calls": 40,
+     "leak_hits": 0,
+     "level": 3,
+     "parse_fallbacks": 0,
+     "parse_retries": 0,
+     "status": "step_cap",
+     "steps": [
+      {
+       "action": "ACTION6:32,4",
+       "i": 0,
+       "latency_s": 30.36,
+       "leak_scan": "clean",
+       "levels_completed": 3,
+       "parse": "ok",
+       "staged": [
+        "model.py:c15e36d6fe76",
+        "observation.txt:28273ee6c8cc"
+       ],
+       "state": "NOT_FINISHED"
+      },
+      {
+       "action": "ACTION4",
+       "i": 1,
+       "latency_s": 29.29,
+       "leak_scan": "clean",
+       "levels_completed": 3,
+       "parse": "ok",
+       "staged": [
+        "model.py:c15e36d6fe76",
+        "observation.txt:934e4f942c93"
+       ],
+       "state": "NOT_FINISHED"
+      },
+      {
+       "action": "ACTION2",
+       "i": 2,
+       "latency_s": 16.34,
+       "leak_scan": "clean",
+       "levels_completed": 3,
+       "parse": "ok",
+       "staged": [
+        "model.py:c15e36d6fe76",
+        "observation.txt:46b7bd1ca387"
+       ],
+       "state": "NOT_FINISHED"
+      },
+      {
+       "action": "ACTION5",
+       "i": 3,
+       "latency_s": 28.54,
+       "leak_scan": "clean",
+       "levels_completed": 3,
+       "parse": "ok",
+       "staged": [
+        "model.py:c15e36d6fe76",
+        "observation.txt:d201363ec827"
+       ],
+       "state": "NOT_FINISHED"
+      },
+      {
+       "action": "ACTION6:32,4",
+       "i": 4,
+       "latency_s": 37.42,
+       "leak_scan": "clean",
+       "levels_completed": 3,
+       "parse": "ok",
+       "staged": [
+        "model.py:c15e36d6fe76",
+        "observation.txt:517ed30d6247"
+       ],
+       "state": "NOT_FINISHED"
+      },
+      {
+       "action": "ACTION1",
+       "i": 5,
+       "latency_s": 46.02,
+       "leak_scan": "clean",
+       "levels_completed": 3,
+       "parse": "ok",
+       "staged": [
+        "model.py:c15e36d6fe76",
+        "observation.txt:50ad4a9edbc1"
+       ],
+       "state": "NOT_FINISHED"
+      },
+      {
+       "action": "ACTION6:59,4",
+       "i": 6,
+       "latency_s": 44.91,
+       "leak_scan": "clean",
+       "levels_completed": 3,
+       "parse": "ok",
+       "staged": [
+        "model.py:c15e36d6fe76",
+        "observation.txt:45c3cdc62b1a"
+       ],
+       "state": "NOT_FINISHED"
+      },
+      {
+       "action": "ACTION3",
+       "i": 7,
+       "latency_s": 26.55,
+       "leak_scan": "clean",
+       "levels_completed": 3,
+       "parse": "ok",
+       "staged": [
+        "model.py:c15e36d6fe76",
+        "observation.txt:7ded07b53d96"
+       ],
+       "state": "NOT_FINISHED"
+      },
+      {
+       "action": "ACTION3",
+       "i": 8,
+       "latency_s": 20.39,
+       "leak_scan": "clean",
+       "levels_completed": 3,
+       "parse": "ok",
+       "staged": [
+        "model.py:c15e36d6fe76",
+        "observation.txt:c3d3582439b6"
+       ],
+       "state": "NOT_FINISHED"
+      },
+      {
+       "action": "ACTION2",
+       "i": 9,
+       "latency_s": 27.45,
+       "leak_scan": "clean",
+       "levels_completed": 3,
+       "parse": "ok",
+       "staged": [
+        "model.py:c15e36d6fe76",
+        "observation.txt:6c40260172bc"
+       ],
+       "state": "NOT_FINISHED"
+      },
+      {
+       "action": "ACTION5",
+       "i": 10,
+       "latency_s": 20.75,
+       "leak_scan": "clean",
+       "levels_completed": 3,
+       "parse": "ok",
+       "staged": [
+        "model.py:c15e36d6fe76",
+        "observation.txt:d28425559a15"
+       ],
+       "state": "NOT_FINISHED"
+      },
+      {
+       "action": "ACTION6:40,4",
+       "i": 11,
+       "latency_s": 20.18,
+       "leak_scan": "clean",
+       "levels_completed": 3,
+       "parse": "ok",
+       "staged": [
+        "model.py:c15e36d6fe76",
+        "observation.txt:61db4907bc39"
+       ],
+       "state": "NOT_FINISHED"
+      },
+      {
+       "action": "ACTION6:13,38",
+       "i": 12,
+       "latency_s": 21.27,
+       "leak_scan": "clean",
+       "levels_completed": 3,
+       "parse": "ok",
+       "staged": [
+        "model.py:c15e36d6fe76",
+        "observation.txt:c1850a6bea60"
+       ],
+       "state": "NOT_FINISHED"
+      },
+      {
+       "action": "ACTION6:32,4",
+       "i": 13,
+       "latency_s": 20.27,
+       "leak_scan": "clean",
+       "levels_completed": 3,
+       "parse": "ok",
+       "staged": [
+        "model.py:c15e36d6fe76",
+        "observation.txt:120587da5ac0"
+       ],
+       "state": "NOT_FINISHED"
+      },
+      {
+       "action": "ACTION6:32,4",
+       "i": 14,
+       "latency_s": 24.28,
+       "leak_scan": "clean",
+       "levels_completed": 3,
+       "parse": "ok",
+       "staged": [
+        "model.py:c15e36d6fe76",
+        "observation.txt:fc612aadafa9"
+       ],
+       "state": "NOT_FINISHED"
+      },
+      {
+       "action": "ACTION6:32,4",
+       "i": 15,
+       "latency_s": 29.67,
+       "leak_scan": "clean",
+       "levels_completed": 3,
+       "parse": "ok",
+       "staged": [
+        "model.py:c15e36d6fe76",
+        "observation.txt:464ca0b1cf6c"
+       ],
+       "state": "NOT_FINISHED"
+      },
+      {
+       "action": "ACTION6:32,4",
+       "i": 16,
+       "latency_s": 25.73,
+       "leak_scan": "clean",
+       "levels_completed": 3,
+       "parse": "ok",
+       "staged": [
+        "model.py:c15e36d6fe76",
+        "observation.txt:90292d24b4db"
+       ],
+       "state": "NOT_FINISHED"
+      },
+      {
+       "action": "ACTION6:35,4",
+       "i": 17,
+       "latency_s": 29.9,
+       "leak_scan": "clean",
+       "levels_completed": 3,
+       "parse": "ok",
+       "staged": [
+        "model.py:c15e36d6fe76",
+        "observation.txt:7e8240753c71"
+       ],
+       "state": "NOT_FINISHED"
+      },
+      {
+       "action": "ACTION1",
+       "i": 18,
+       "latency_s": 50.3,
+       "leak_scan": "clean",
+       "levels_completed": 3,
+       "parse": "ok",
+       "staged": [
+        "model.py:c15e36d6fe76",
+        "observation.txt:e4cee7b07172"
+       ],
+       "state": "NOT_FINISHED"
+      },
+      {
+       "action": "ACTION5",
+       "i": 19,
+       "latency_s": 37.88,
+       "leak_scan": "clean",
+       "levels_completed": 3,
+       "parse": "ok",
+       "staged": [
+        "model.py:c15e36d6fe76",
+        "observation.txt:27561a698156"
+       ],
+       "state": "NOT_FINISHED"
+      },
+      {
+       "action": "ACTION6:56,4",
+       "i": 20,
+       "latency_s": 37.29,
+       "leak_scan": "clean",
+       "levels_completed": 3,
+       "parse": "ok",
+       "staged": [
+        "model.py:c15e36d6fe76",
+        "observation.txt:ef6217f573b1"
+       ],
+       "state": "NOT_FINISHED"
+      },
+      {
+       "action": "ACTION6:56,4",
+       "i": 21,
+       "latency_s": 28.24,
+       "leak_scan": "clean",
+       "levels_completed": 3,
+       "parse": "ok",
+       "staged": [
+        "model.py:c15e36d6fe76",
+        "observation.txt:2a2052086d32"
+       ],
+       "state": "NOT_FINISHED"
+      },
+      {
+       "action": "ACTION2",
+       "i": 22,
+       "latency_s": 22.73,
+       "leak_scan": "clean",
+       "levels_completed": 3,
+       "parse": "ok",
+       "staged": [
+        "model.py:c15e36d6fe76",
+        "observation.txt:20798a6f95ae"
+       ],
+       "state": "NOT_FINISHED"
+      },
+      {
+       "action": "ACTION6:56,4",
+       "i": 23,
+       "latency_s": 27.08,
+       "leak_scan": "clean",
+       "levels_completed": 3,
+       "parse": "ok",
+       "staged": [
+        "model.py:c15e36d6fe76",
+        "observation.txt:35718d1fa3e0"
+       ],
+       "state": "NOT_FINISHED"
+      },
+      {
+       "action": "ACTION6:56,4",
+       "i": 24,
+       "latency_s": 27.58,
+       "leak_scan": "clean",
+       "levels_completed": 3,
+       "parse": "ok",
+       "staged": [
+        "model.py:c15e36d6fe76",
+        "observation.txt:62518c35cc7e"
+       ],
+       "state": "NOT_FINISHED"
+      },
+      {
+       "action": "ACTION6:56,4",
+       "i": 25,
+       "latency_s": 47.83,
+       "leak_scan": "clean",
+       "levels_completed": 3,
+       "parse": "ok",
+       "staged": [
+        "model.py:c15e36d6fe76",
+        "observation.txt:73d96672397c"
+       ],
+       "state": "NOT_FINISHED"
+      },
+      {
+       "action": "ACTION6:56,4",
+       "i": 26,
+       "latency_s": 27.58,
+       "leak_scan": "clean",
+       "levels_completed": 3,
+       "parse": "ok",
+       "staged": [
+        "model.py:c15e36d6fe76",
+        "observation.txt:354180625b78"
+       ],
+       "state": "NOT_FINISHED"
+      },
+      {
+       "action": "ACTION1",
+       "i": 27,
+       "latency_s": 36.09,
+       "leak_scan": "clean",
+       "levels_completed": 3,
+       "parse": "ok",
+       "staged": [
+        "model.py:c15e36d6fe76",
+        "observation.txt:6b706bef5ccc"
+       ],
+       "state": "NOT_FINISHED"
+      },
+      {
+       "action": "ACTION6:59,4",
+       "i": 28,
+       "latency_s": 37.6,
+       "leak_scan": "clean",
+       "levels_completed": 3,
+       "parse": "ok",
+       "staged": [
+        "model.py:c15e36d6fe76",
+        "observation.txt:567e58500e0f"
+       ],
+       "state": "NOT_FINISHED"
+      },
+      {
+       "action": "ACTION5",
+       "i": 29,
+       "latency_s": 42.68,
+       "leak_scan": "clean",
+       "levels_completed": 3,
+       "parse": "ok",
+       "staged": [
+        "model.py:c15e36d6fe76",
+        "observation.txt:ad3ab1005551"
+       ],
+       "state": "NOT_FINISHED"
+      },
+      {
+       "action": "ACTION6:32,4",
+       "i": 30,
+       "latency_s": 31.96,
+       "leak_scan": "clean",
+       "levels_completed": 3,
+       "parse": "ok",
+       "staged": [
+        "model.py:c15e36d6fe76",
+        "observation.txt:855b347f07a3"
+       ],
+       "state": "NOT_FINISHED"
+      },
+      {
+       "action": "ACTION6:30,4",
+       "i": 31,
+       "latency_s": 30.79,
+       "leak_scan": "clean",
+       "levels_completed": 3,
+       "parse": "ok",
+       "staged": [
+        "model.py:c15e36d6fe76",
+        "observation.txt:5397a77be5f9"
+       ],
+       "state": "NOT_FINISHED"
+      },
+      {
+       "action": "ACTION6:32,4",
+       "i": 32,
+       "latency_s": 39.6,
+       "leak_scan": "clean",
+       "levels_completed": 3,
+       "parse": "ok",
+       "staged": [
+        "model.py:c15e36d6fe76",
+        "observation.txt:1f1504dae835"
+       ],
+       "state": "NOT_FINISHED"
+      },
+      {
+       "action": "ACTION6:35,4",
+       "i": 33,
+       "latency_s": 36.18,
+       "leak_scan": "clean",
+       "levels_completed": 3,
+       "parse": "ok",
+       "staged": [
+        "model.py:c15e36d6fe76",
+        "observation.txt:50eb6cd5bc08"
+       ],
+       "state": "NOT_FINISHED"
+      },
+      {
+       "action": "ACTION5",
+       "i": 34,
+       "latency_s": 14.6,
+       "leak_scan": "clean",
+       "levels_completed": 3,
+       "parse": "ok",
+       "staged": [
+        "model.py:c15e36d6fe76",
+        "observation.txt:df0517d4a9f6"
+       ],
+       "state": "NOT_FINISHED"
+      },
+      {
+       "action": "ACTION6:56,4",
+       "i": 35,
+       "latency_s": 38.68,
+       "leak_scan": "clean",
+       "levels_completed": 3,
+       "parse": "ok",
+       "staged": [
+        "model.py:c15e36d6fe76",
+        "observation.txt:58f2e872a3ea"
+       ],
+       "state": "NOT_FINISHED"
+      },
+      {
+       "action": "ACTION6:58,4",
+       "i": 36,
+       "latency_s": 39.56,
+       "leak_scan": "clean",
+       "levels_completed": 3,
+       "parse": "ok",
+       "staged": [
+        "model.py:c15e36d6fe76",
+        "observation.txt:b5f1c7dc709f"
+       ],
+       "state": "NOT_FINISHED"
+      },
+      {
+       "action": "ACTION2",
+       "i": 37,
+       "latency_s": 20.15,
+       "leak_scan": "clean",
+       "levels_completed": 3,
+       "parse": "ok",
+       "staged": [
+        "model.py:c15e36d6fe76",
+        "observation.txt:bce119a48488"
+       ],
+       "state": "NOT_FINISHED"
+      },
+      {
+       "action": "ACTION5",
+       "i": 38,
+       "latency_s": 31.6,
+       "leak_scan": "clean",
+       "levels_completed": 3,
+       "parse": "ok",
+       "staged": [
+        "model.py:c15e36d6fe76",
+        "observation.txt:f2abcfc850a5"
+       ],
+       "state": "NOT_FINISHED"
+      },
+      {
+       "action": "ACTION6:38,4",
+       "i": 39,
+       "latency_s": 34.25,
+       "leak_scan": "clean",
+       "levels_completed": 3,
+       "parse": "ok",
+       "staged": [
+        "model.py:c15e36d6fe76",
+        "observation.txt:7ba0c8439e62"
+       ],
+       "state": "NOT_FINISHED"
+      }
+     ]
+    },
+    "4": {
+     "codex_calls": 0,
+     "level": 4,
+     "status": "incomplete_time_budget",
+     "steps": []
+    },
+    "5": {
+     "codex_calls": 0,
+     "level": 5,
+     "status": "incomplete_time_budget",
+     "steps": []
+    }
+   },
+   "needs_empty_transitions": false,
+   "redactions": 0,
+   "replay_verified": true,
+   "run": "golden/runs/codex/cd82/20260713_093149_codex_codex plan-default",
+   "staged_model_lines": 448,
+   "staged_model_sha256": "c15e36d6fe76c4b9bc162c558d6959de2ad4e2ff7e10525567273cb2622fecb0",
+   "twin_actions_per_level": {
+    "0": 13,
+    "1": 6,
+    "2": 25,
+    "3": 20,
+    "4": 13,
+    "5": 16
+   }
+  },
+  "ft09": {
+   "engine_version": "ft09",
+   "goal_stubbed": true,
+   "golden_model_lines": 593,
+   "golden_model_sha256": "0c617b3157730c1456ae4a40f94ee37da0f86f202dc542395e1fd7b0ee288f2d",
+   "levels": {
+    "0": {
+     "actions_used": 4,
+     "auto_resets": 0,
+     "codex_calls": 4,
+     "leak_hits": 0,
+     "level": 0,
+     "parse_fallbacks": 0,
+     "parse_retries": 0,
+     "status": "completed",
+     "steps": [
+      {
+       "action": "ACTION6:36,36",
+       "i": 0,
+       "latency_s": 22.7,
+       "leak_scan": "clean",
+       "levels_completed": 0,
+       "parse": "ok",
+       "staged": [
+        "model.py:46270422dd56",
+        "observation.txt:4d18c5d82642"
+       ],
+       "state": "NOT_FINISHED"
+      },
+      {
+       "action": "ACTION6:36,44",
+       "i": 1,
+       "latency_s": 11.2,
+       "leak_scan": "clean",
+       "levels_completed": 0,
+       "parse": "ok",
+       "staged": [
+        "model.py:46270422dd56",
+        "observation.txt:ee632daddf76"
+       ],
+       "state": "NOT_FINISHED"
+      },
+      {
+       "action": "ACTION6:54,44",
+       "i": 2,
+       "latency_s": 16.38,
+       "leak_scan": "clean",
+       "levels_completed": 0,
+       "parse": "ok",
+       "staged": [
+        "model.py:46270422dd56",
+        "observation.txt:e42f25200aef"
+       ],
+       "state": "NOT_FINISHED"
+      },
+      {
+       "action": "ACTION6:36,52",
+       "i": 3,
+       "latency_s": 19.85,
+       "leak_scan": "clean",
+       "levels_completed": 1,
+       "parse": "ok",
+       "staged": [
+        "model.py:46270422dd56",
+        "observation.txt:8a47a7ed44d3"
+       ],
+       "state": "NOT_FINISHED"
+      }
+     ]
+    },
+    "1": {
+     "actions_used": 7,
+     "auto_resets": 0,
+     "codex_calls": 7,
+     "leak_hits": 0,
+     "level": 1,
+     "parse_fallbacks": 0,
+     "parse_retries": 0,
+     "status": "completed",
+     "steps": [
+      {
+       "action": "ACTION6:20,14",
+       "i": 0,
+       "latency_s": 14.95,
+       "leak_scan": "clean",
+       "levels_completed": 1,
+       "parse": "ok",
+       "staged": [
+        "model.py:46270422dd56",
+        "observation.txt:e911226ff8ee"
+       ],
+       "state": "NOT_FINISHED"
+      },
+      {
+       "action": "ACTION6:20,22",
+       "i": 1,
+       "latency_s": 28.57,
+       "leak_scan": "clean",
+       "levels_completed": 1,
+       "parse": "ok",
+       "staged": [
+        "model.py:46270422dd56",
+        "observation.txt:f72fe0f1a45b"
+       ],
+       "state": "NOT_FINISHED"
+      },
+      {
+       "action": "ACTION6:36,22",
+       "i": 2,
+       "latency_s": 25.02,
+       "leak_scan": "clean",
+       "levels_completed": 1,
+       "parse": "ok",
+       "staged": [
+        "model.py:46270422dd56",
+        "observation.txt:d6d3fd63e685"
+       ],
+       "state": "NOT_FINISHED"
+      },
+      {
+       "action": "ACTION6:20,30",
+       "i": 3,
+       "latency_s": 24.93,
+       "leak_scan": "clean",
+       "levels_completed": 1,
+       "parse": "ok",
+       "staged": [
+        "model.py:46270422dd56",
+        "observation.txt:ed4b1602ad7a"
+       ],
+       "state": "NOT_FINISHED"
+      },
+      {
+       "action": "ACTION6:36,30",
+       "i": 4,
+       "latency_s": 22.97,
+       "leak_scan": "clean",
+       "levels_completed": 1,
+       "parse": "ok",
+       "staged": [
+        "model.py:46270422dd56",
+        "observation.txt:bac5a8cb8352"
+       ],
+       "state": "NOT_FINISHED"
+      },
+      {
+       "action": "ACTION6:20,46",
+       "i": 5,
+       "latency_s": 28.25,
+       "leak_scan": "clean",
+       "levels_completed": 1,
+       "parse": "ok",
+       "staged": [
+        "model.py:46270422dd56",
+        "observation.txt:b8b3def97aaa"
+       ],
+       "state": "NOT_FINISHED"
+      },
+      {
+       "action": "ACTION6:28,46",
+       "i": 6,
+       "latency_s": 24.0,
+       "leak_scan": "clean",
+       "levels_completed": 2,
+       "parse": "ok",
+       "staged": [
+        "model.py:46270422dd56",
+        "observation.txt:870b847b31a8"
+       ],
+       "state": "NOT_FINISHED"
+      }
+     ]
+    },
+    "2": {
+     "actions_used": 14,
+     "auto_resets": 0,
+     "codex_calls": 14,
+     "leak_hits": 0,
+     "level": 2,
+     "parse_fallbacks": 0,
+     "parse_retries": 0,
+     "status": "completed",
+     "steps": [
+      {
+       "action": "ACTION6:20,4",
+       "i": 0,
+       "latency_s": 21.5,
+       "leak_scan": "clean",
+       "levels_completed": 2,
+       "parse": "ok",
+       "staged": [
+        "model.py:46270422dd56",
+        "observation.txt:4d3de02dd6ef"
+       ],
+       "state": "NOT_FINISHED"
+      },
+      {
+       "action": "ACTION6:28,4",
+       "i": 1,
+       "latency_s": 26.72,
+       "leak_scan": "clean",
+       "levels_completed": 2,
+       "parse": "ok",
+       "staged": [
+        "model.py:46270422dd56",
+        "observation.txt:e95bfc0e666f"
+       ],
+       "state": "NOT_FINISHED"
+      },
+      {
+       "action": "ACTION6:36,4",
+       "i": 2,
+       "latency_s": 27.72,
+       "leak_scan": "clean",
+       "levels_completed": 2,
+       "parse": "ok",
+       "staged": [
+        "model.py:46270422dd56",
+        "observation.txt:8f08335978f4"
+       ],
+       "state": "NOT_FINISHED"
+      },
+      {
+       "action": "ACTION6:20,12",
+       "i": 3,
+       "latency_s": 22.54,
+       "leak_scan": "clean",
+       "levels_completed": 2,
+       "parse": "ok",
+       "staged": [
+        "model.py:46270422dd56",
+        "observation.txt:f4d42e3bcf72"
+       ],
+       "state": "NOT_FINISHED"
+      },
+      {
+       "action": "ACTION6:12,20",
+       "i": 4,
+       "latency_s": 25.97,
+       "leak_scan": "clean",
+       "levels_completed": 2,
+       "parse": "ok",
+       "staged": [
+        "model.py:46270422dd56",
+        "observation.txt:89bf7a3fbd23"
+       ],
+       "state": "NOT_FINISHED"
+      },
+      {
+       "action": "ACTION6:28,20",
+       "i": 5,
+       "latency_s": 27.29,
+       "leak_scan": "clean",
+       "levels_completed": 2,
+       "parse": "ok",
+       "staged": [
+        "model.py:46270422dd56",
+        "observation.txt:99b2a2f27f99"
+       ],
+       "state": "NOT_FINISHED"
+      },
+      {
+       "action": "ACTION6:12,28",
+       "i": 6,
+       "latency_s": 23.54,
+       "leak_scan": "clean",
+       "levels_completed": 2,
+       "parse": "ok",
+       "staged": [
+        "model.py:46270422dd56",
+        "observation.txt:2f44f1c37080"
+       ],
+       "state": "NOT_FINISHED"
+      },
+      {
+       "action": "ACTION6:44,28",
+       "i": 7,
+       "latency_s": 25.62,
+       "leak_scan": "clean",
+       "levels_completed": 2,
+       "parse": "ok",
+       "staged": [
+        "model.py:46270422dd56",
+        "observation.txt:1e71384f8cdb"
+       ],
+       "state": "NOT_FINISHED"
+      },
+      {
+       "action": "ACTION6:28,36",
+       "i": 8,
+       "latency_s": 21.34,
+       "leak_scan": "clean",
+       "levels_completed": 2,
+       "parse": "ok",
+       "staged": [
+        "model.py:46270422dd56",
+        "observation.txt:2fadba244c30"
+       ],
+       "state": "NOT_FINISHED"
+      },
+      {
+       "action": "ACTION6:44,36",
+       "i": 9,
+       "latency_s": 22.4,
+       "leak_scan": "clean",
+       "levels_completed": 2,
+       "parse": "ok",
+       "staged": [
+        "model.py:46270422dd56",
+        "observation.txt:4d6483740614"
+       ],
+       "state": "NOT_FINISHED"
+      },
+      {
+       "action": "ACTION6:20,44",
+       "i": 10,
+       "latency_s": 22.46,
+       "leak_scan": "clean",
+       "levels_completed": 2,
+       "parse": "ok",
+       "staged": [
+        "model.py:46270422dd56",
+        "observation.txt:21c808338771"
+       ],
+       "state": "NOT_FINISHED"
+      },
+      {
+       "action": "ACTION6:20,52",
+       "i": 11,
+       "latency_s": 24.17,
+       "leak_scan": "clean",
+       "levels_completed": 2,
+       "parse": "ok",
+       "staged": [
+        "model.py:46270422dd56",
+        "observation.txt:d0c472c639d8"
+       ],
+       "state": "NOT_FINISHED"
+      },
+      {
+       "action": "ACTION6:28,52",
+       "i": 12,
+       "latency_s": 24.65,
+       "leak_scan": "clean",
+       "levels_completed": 2,
+       "parse": "ok",
+       "staged": [
+        "model.py:46270422dd56",
+        "observation.txt:68b85d538f01"
+       ],
+       "state": "NOT_FINISHED"
+      },
+      {
+       "action": "ACTION6:36,52",
+       "i": 13,
+       "latency_s": 17.35,
+       "leak_scan": "clean",
+       "levels_completed": 3,
+       "parse": "ok",
+       "staged": [
+        "model.py:46270422dd56",
+        "observation.txt:1255dff1a8ab"
+       ],
+       "state": "NOT_FINISHED"
+      }
+     ]
+    },
+    "3": {
+     "actions_used": 21,
+     "auto_resets": 0,
+     "codex_calls": 21,
+     "leak_hits": 0,
+     "level": 3,
+     "parse_fallbacks": 0,
+     "parse_retries": 0,
+     "status": "completed",
+     "steps": [
+      {
+       "action": "ACTION6:12,14",
+       "i": 0,
+       "latency_s": 21.31,
+       "leak_scan": "clean",
+       "levels_completed": 3,
+       "parse": "ok",
+       "staged": [
+        "model.py:46270422dd56",
+        "observation.txt:60ac6003652f"
+       ],
+       "state": "NOT_FINISHED"
+      },
+      {
+       "action": "ACTION6:28,14",
+       "i": 1,
+       "latency_s": 23.39,
+       "leak_scan": "clean",
+       "levels_completed": 3,
+       "parse": "ok",
+       "staged": [
+        "model.py:46270422dd56",
+        "observation.txt:b498031e387c"
+       ],
+       "state": "NOT_FINISHED"
+      },
+      {
+       "action": "ACTION6:44,14",
+       "i": 2,
+       "latency_s": 35.58,
+       "leak_scan": "clean",
+       "levels_completed": 3,
+       "parse": "ok",
+       "staged": [
+        "model.py:46270422dd56",
+        "observation.txt:905781316245"
+       ],
+       "state": "NOT_FINISHED"
+      },
+      {
+       "action": "ACTION6:20,14",
+       "i": 3,
+       "latency_s": 36.29,
+       "leak_scan": "clean",
+       "levels_completed": 3,
+       "parse": "ok",
+       "staged": [
+        "model.py:46270422dd56",
+        "observation.txt:6a61f6cdba74"
+       ],
+       "state": "NOT_FINISHED"
+      },
+      {
+       "action": "ACTION6:20,14",
+       "i": 4,
+       "latency_s": 34.61,
+       "leak_scan": "clean",
+       "levels_completed": 3,
+       "parse": "ok",
+       "staged": [
+        "model.py:46270422dd56",
+        "observation.txt:c0ebf46842fe"
+       ],
+       "state": "NOT_FINISHED"
+      },
+      {
+       "action": "ACTION6:12,22",
+       "i": 5,
+       "latency_s": 30.1,
+       "leak_scan": "clean",
+       "levels_completed": 3,
+       "parse": "ok",
+       "staged": [
+        "model.py:46270422dd56",
+        "observation.txt:1db3771d7044"
+       ],
+       "state": "NOT_FINISHED"
+      },
+      {
+       "action": "ACTION6:28,22",
+       "i": 6,
+       "latency_s": 46.78,
+       "leak_scan": "clean",
+       "levels_completed": 3,
+       "parse": "ok",
+       "staged": [
+        "model.py:46270422dd56",
+        "observation.txt:a828b0e87c51"
+       ],
+       "state": "NOT_FINISHED"
+      },
+      {
+       "action": "ACTION6:44,22",
+       "i": 7,
+       "latency_s": 26.5,
+       "leak_scan": "clean",
+       "levels_completed": 3,
+       "parse": "ok",
+       "staged": [
+        "model.py:46270422dd56",
+        "observation.txt:087579fe30f7"
+       ],
+       "state": "NOT_FINISHED"
+      },
+      {
+       "action": "ACTION6:14,32",
+       "i": 8,
+       "latency_s": 24.6,
+       "leak_scan": "clean",
+       "levels_completed": 3,
+       "parse": "ok",
+       "staged": [
+        "model.py:46270422dd56",
+        "observation.txt:a8af7776acf6"
+       ],
+       "state": "NOT_FINISHED"
+      },
+      {
+       "action": "ACTION6:20,30",
+       "i": 9,
+       "latency_s": 29.05,
+       "leak_scan": "clean",
+       "levels_completed": 3,
+       "parse": "ok",
+       "staged": [
+        "model.py:46270422dd56",
+        "observation.txt:f6891da55c5a"
+       ],
+       "state": "NOT_FINISHED"
+      },
+      {
+       "action": "ACTION6:20,30",
+       "i": 10,
+       "latency_s": 26.74,
+       "leak_scan": "clean",
+       "levels_completed": 3,
+       "parse": "ok",
+       "staged": [
+        "model.py:46270422dd56",
+        "observation.txt:5f8da32dd322"
+       ],
+       "state": "NOT_FINISHED"
+      },
+      {
+       "action": "ACTION6:28,30",
+       "i": 11,
+       "latency_s": 21.67,
+       "leak_scan": "clean",
+       "levels_completed": 3,
+       "parse": "ok",
+       "staged": [
+        "model.py:46270422dd56",
+        "observation.txt:7faa90138e67"
+       ],
+       "state": "NOT_FINISHED"
+      },
+      {
+       "action": "ACTION6:36,30",
+       "i": 12,
+       "latency_s": 23.03,
+       "leak_scan": "clean",
+       "levels_completed": 3,
+       "parse": "ok",
+       "staged": [
+        "model.py:46270422dd56",
+        "observation.txt:d7fbbf266287"
+       ],
+       "state": "NOT_FINISHED"
+      },
+      {
+       "action": "ACTION6:20,38",
+       "i": 13,
+       "latency_s": 25.68,
+       "leak_scan": "clean",
+       "levels_completed": 3,
+       "parse": "ok",
+       "staged": [
+        "model.py:46270422dd56",
+        "observation.txt:06fd5bb28879"
+       ],
+       "state": "NOT_FINISHED"
+      },
+      {
+       "action": "ACTION6:36,38",
+       "i": 14,
+       "latency_s": 21.79,
+       "leak_scan": "clean",
+       "levels_completed": 3,
+       "parse": "ok",
+       "staged": [
+        "model.py:46270422dd56",
+        "observation.txt:9876c78fbdaf"
+       ],
+       "state": "NOT_FINISHED"
+      },
+      {
+       "action": "ACTION6:20,46",
+       "i": 15,
+       "latency_s": 23.87,
+       "leak_scan": "clean",
+       "levels_completed": 3,
+       "parse": "ok",
+       "staged": [
+        "model.py:46270422dd56",
+        "observation.txt:453eb9234015"
+       ],
+       "state": "NOT_FINISHED"
+      },
+      {
+       "action": "ACTION6:20,46",
+       "i": 16,
+       "latency_s": 25.9,
+       "leak_scan": "clean",
+       "levels_completed": 3,
+       "parse": "ok",
+       "staged": [
+        "model.py:46270422dd56",
+        "observation.txt:f708fee58d98"
+       ],
+       "state": "NOT_FINISHED"
+      },
+      {
+       "action": "ACTION6:28,46",
+       "i": 17,
+       "latency_s": 20.67,
+       "leak_scan": "clean",
+       "levels_completed": 3,
+       "parse": "ok",
+       "staged": [
+        "model.py:46270422dd56",
+        "observation.txt:ff7aeb906f94"
+       ],
+       "state": "NOT_FINISHED"
+      },
+      {
+       "action": "ACTION6:28,46",
+       "i": 18,
+       "latency_s": 23.68,
+       "leak_scan": "clean",
+       "levels_completed": 3,
+       "parse": "ok",
+       "staged": [
+        "model.py:46270422dd56",
+        "observation.txt:08d40747b6fc"
+       ],
+       "state": "NOT_FINISHED"
+      },
+      {
+       "action": "ACTION6:36,46",
+       "i": 19,
+       "latency_s": 20.39,
+       "leak_scan": "clean",
+       "levels_completed": 3,
+       "parse": "ok",
+       "staged": [
+        "model.py:46270422dd56",
+        "observation.txt:9c1a00dcaa47"
+       ],
+       "state": "NOT_FINISHED"
+      },
+      {
+       "action": "ACTION6:36,46",
+       "i": 20,
+       "latency_s": 21.83,
+       "leak_scan": "clean",
+       "levels_completed": 4,
+       "parse": "ok",
+       "staged": [
+        "model.py:46270422dd56",
+        "observation.txt:e1ce25d69249"
+       ],
+       "state": "NOT_FINISHED"
+      }
+     ]
+    },
+    "4": {
+     "codex_calls": 0,
+     "level": 4,
+     "status": "incomplete_time_budget",
+     "steps": []
+    },
+    "5": {
+     "codex_calls": 0,
+     "level": 5,
+     "status": "incomplete_time_budget",
+     "steps": []
+    }
+   },
+   "needs_empty_transitions": false,
+   "redactions": 0,
+   "replay_verified": true,
+   "run": "golden/runs/codex/ft09/20260713_093149_codex_codex plan-default",
+   "staged_model_lines": 556,
+   "staged_model_sha256": "46270422dd566baf88f64891a388971a5a96fe95b7bf5e8aa59a75253394734a",
+   "twin_actions_per_level": {
+    "0": 4,
+    "1": 7,
+    "2": 14,
+    "3": 21,
+    "4": 21,
+    "5": 13
+   }
+  },
+  "lp85": {
+   "engine_version": "lp85",
+   "goal_stubbed": true,
+   "golden_model_lines": 387,
+   "golden_model_sha256": "1f52e6a1974c00fcf3cc451663d912529b9a9e0d217d8964aeb66939e44dc320",
+   "levels": {
+    "0": {
+     "actions_used": 5,
+     "auto_resets": 0,
+     "codex_calls": 5,
+     "leak_hits": 0,
+     "level": 0,
+     "parse_fallbacks": 0,
+     "parse_retries": 0,
+     "status": "completed",
+     "steps": [
+      {
+       "action": "ACTION6:5,32",
+       "i": 0,
+       "latency_s": 18.22,
+       "leak_scan": "clean",
+       "levels_completed": 0,
+       "parse": "ok",
+       "staged": [
+        "model.py:56960bc30f1f",
+        "observation.txt:daebe8737951",
+        "transitions.jsonl:e3b0c44298fc"
+       ],
+       "state": "NOT_FINISHED"
+      },
+      {
+       "action": "ACTION6:4,32",
+       "i": 1,
+       "latency_s": 20.18,
+       "leak_scan": "clean",
+       "levels_completed": 0,
+       "parse": "ok",
+       "staged": [
+        "model.py:56960bc30f1f",
+        "observation.txt:cb5faaf83b9e",
+        "transitions.jsonl:e3b0c44298fc"
+       ],
+       "state": "NOT_FINISHED"
+      },
+      {
+       "action": "ACTION6:4,32",
+       "i": 2,
+       "latency_s": 13.8,
+       "leak_scan": "clean",
+       "levels_completed": 0,
+       "parse": "ok",
+       "staged": [
+        "model.py:56960bc30f1f",
+        "observation.txt:c47d972b9714",
+        "transitions.jsonl:e3b0c44298fc"
+       ],
+       "state": "NOT_FINISHED"
+      },
+      {
+       "action": "ACTION6:4,32",
+       "i": 3,
+       "latency_s": 22.17,
+       "leak_scan": "clean",
+       "levels_completed": 0,
+       "parse": "ok",
+       "staged": [
+        "model.py:56960bc30f1f",
+        "observation.txt:475a58e18051",
+        "transitions.jsonl:e3b0c44298fc"
+       ],
+       "state": "NOT_FINISHED"
+      },
+      {
+       "action": "ACTION6:5,32",
+       "i": 4,
+       "latency_s": 24.87,
+       "leak_scan": "clean",
+       "levels_completed": 1,
+       "parse": "ok",
+       "staged": [
+        "model.py:56960bc30f1f",
+        "observation.txt:9a3875f622da",
+        "transitions.jsonl:e3b0c44298fc"
+       ],
+       "state": "NOT_FINISHED"
+      }
+     ]
+    },
+    "1": {
+     "auto_resets": 0,
+     "codex_calls": 40,
+     "leak_hits": 0,
+     "level": 1,
+     "parse_fallbacks": 0,
+     "parse_retries": 0,
+     "status": "step_cap",
+     "steps": [
+      {
+       "action": "ACTION6:14,26",
+       "i": 0,
+       "latency_s": 30.59,
+       "leak_scan": "clean",
+       "levels_completed": 1,
+       "parse": "ok",
+       "staged": [
+        "model.py:56960bc30f1f",
+        "observation.txt:eeb19fbfb047",
+        "transitions.jsonl:e3b0c44298fc"
+       ],
+       "state": "NOT_FINISHED"
+      },
+      {
+       "action": "ACTION6:20,17",
+       "i": 1,
+       "latency_s": 63.21,
+       "leak_scan": "clean",
+       "levels_completed": 1,
+       "parse": "ok",
+       "staged": [
+        "model.py:56960bc30f1f",
+        "observation.txt:80a2790a4929",
+        "transitions.jsonl:e3b0c44298fc"
+       ],
+       "state": "NOT_FINISHED"
+      },
+      {
+       "action": "ACTION6:48,35",
+       "i": 2,
+       "latency_s": 47.37,
+       "leak_scan": "clean",
+       "levels_completed": 1,
+       "parse": "ok",
+       "staged": [
+        "model.py:56960bc30f1f",
+        "observation.txt:9f5bc13d220e",
+        "transitions.jsonl:e3b0c44298fc"
+       ],
+       "state": "NOT_FINISHED"
+      },
+      {
+       "action": "ACTION6:39,17",
+       "i": 3,
+       "latency_s": 51.86,
+       "leak_scan": "clean",
+       "levels_completed": 1,
+       "parse": "ok",
+       "staged": [
+        "model.py:56960bc30f1f",
+        "observation.txt:93870028f3f7",
+        "transitions.jsonl:e3b0c44298fc"
+       ],
+       "state": "NOT_FINISHED"
+      },
+      {
+       "action": "ACTION6:14,35",
+       "i": 4,
+       "latency_s": 44.85,
+       "leak_scan": "clean",
+       "levels_completed": 1,
+       "parse": "ok",
+       "staged": [
+        "model.py:56960bc30f1f",
+        "observation.txt:c0050a143a86",
+        "transitions.jsonl:e3b0c44298fc"
+       ],
+       "state": "NOT_FINISHED"
+      },
+      {
+       "action": "ACTION6:39,17",
+       "i": 5,
+       "latency_s": 59.0,
+       "leak_scan": "clean",
+       "levels_completed": 1,
+       "parse": "ok",
+       "staged": [
+        "model.py:56960bc30f1f",
+        "observation.txt:ae8f5838cbcd",
+        "transitions.jsonl:e3b0c44298fc"
+       ],
+       "state": "NOT_FINISHED"
+      },
+      {
+       "action": "ACTION6:39,18",
+       "i": 6,
+       "latency_s": 43.22,
+       "leak_scan": "clean",
+       "levels_completed": 1,
+       "parse": "ok",
+       "staged": [
+        "model.py:56960bc30f1f",
+        "observation.txt:977876c92310",
+        "transitions.jsonl:e3b0c44298fc"
+       ],
+       "state": "NOT_FINISHED"
+      },
+      {
+       "action": "ACTION6:48,26",
+       "i": 7,
+       "latency_s": 33.07,
+       "leak_scan": "clean",
+       "levels_completed": 1,
+       "parse": "ok",
+       "staged": [
+        "model.py:56960bc30f1f",
+        "observation.txt:c7d2056fddf2",
+        "transitions.jsonl:e3b0c44298fc"
+       ],
+       "state": "NOT_FINISHED"
+      },
+      {
+       "action": "ACTION6:48,26",
+       "i": 8,
+       "latency_s": 62.38,
+       "leak_scan": "clean",
+       "levels_completed": 1,
+       "parse": "ok",
+       "staged": [
+        "model.py:56960bc30f1f",
+        "observation.txt:93a864122d78",
+        "transitions.jsonl:e3b0c44298fc"
+       ],
+       "state": "NOT_FINISHED"
+      },
+      {
+       "action": "ACTION6:48,26",
+       "i": 9,
+       "latency_s": 51.15,
+       "leak_scan": "clean",
+       "levels_completed": 1,
+       "parse": "ok",
+       "staged": [
+        "model.py:56960bc30f1f",
+        "observation.txt:b9c2af260865",
+        "transitions.jsonl:e3b0c44298fc"
+       ],
+       "state": "NOT_FINISHED"
+      },
+      {
+       "action": "ACTION6:14,35",
+       "i": 10,
+       "latency_s": 117.34,
+       "leak_scan": "clean",
+       "levels_completed": 1,
+       "parse": "ok",
+       "staged": [
+        "model.py:56960bc30f1f",
+        "observation.txt:c74555876a0c",
+        "transitions.jsonl:e3b0c44298fc"
+       ],
+       "state": "NOT_FINISHED"
+      },
+      {
+       "action": "ACTION6:20,17",
+       "i": 11,
+       "latency_s": 50.89,
+       "leak_scan": "clean",
+       "levels_completed": 1,
+       "parse": "ok",
+       "staged": [
+        "model.py:56960bc30f1f",
+        "observation.txt:8a360742c46d",
+        "transitions.jsonl:e3b0c44298fc"
+       ],
+       "state": "NOT_FINISHED"
+      },
+      {
+       "action": "ACTION6:39,17",
+       "i": 12,
+       "latency_s": 43.47,
+       "leak_scan": "clean",
+       "levels_completed": 1,
+       "parse": "ok",
+       "staged": [
+        "model.py:56960bc30f1f",
+        "observation.txt:c3e8fb1ddc99",
+        "transitions.jsonl:e3b0c44298fc"
+       ],
+       "state": "NOT_FINISHED"
+      },
+      {
+       "action": "ACTION6:20,17",
+       "i": 13,
+       "latency_s": 34.8,
+       "leak_scan": "clean",
+       "levels_completed": 1,
+       "parse": "ok",
+       "staged": [
+        "model.py:56960bc30f1f",
+        "observation.txt:7acb7eda5034",
+        "transitions.jsonl:e3b0c44298fc"
+       ],
+       "state": "NOT_FINISHED"
+      },
+      {
+       "action": "ACTION6:48,35",
+       "i": 14,
+       "latency_s": 35.19,
+       "leak_scan": "clean",
+       "levels_completed": 1,
+       "parse": "ok",
+       "staged": [
+        "model.py:56960bc30f1f",
+        "observation.txt:d3cc5884f464",
+        "transitions.jsonl:e3b0c44298fc"
+       ],
+       "state": "NOT_FINISHED"
+      },
+      {
+       "action": "ACTION6:48,35",
+       "i": 15,
+       "latency_s": 52.5,
+       "leak_scan": "clean",
+       "levels_completed": 1,
+       "parse": "ok",
+       "staged": [
+        "model.py:56960bc30f1f",
+        "observation.txt:4cc4546eb7a7",
+        "transitions.jsonl:e3b0c44298fc"
+       ],
+       "state": "NOT_FINISHED"
+      },
+      {
+       "action": "ACTION6:48,35",
+       "i": 16,
+       "latency_s": 50.06,
+       "leak_scan": "clean",
+       "levels_completed": 1,
+       "parse": "ok",
+       "staged": [
+        "model.py:56960bc30f1f",
+        "observation.txt:bfd95212f289",
+        "transitions.jsonl:e3b0c44298fc"
+       ],
+       "state": "NOT_FINISHED"
+      },
+      {
+       "action": "ACTION6:48,35",
+       "i": 17,
+       "latency_s": 39.41,
+       "leak_scan": "clean",
+       "levels_completed": 1,
+       "parse": "ok",
+       "staged": [
+        "model.py:56960bc30f1f",
+        "observation.txt:058508e6ae27",
+        "transitions.jsonl:e3b0c44298fc"
+       ],
+       "state": "NOT_FINISHED"
+      },
+      {
+       "action": "ACTION6:14,35",
+       "i": 18,
+       "latency_s": 35.09,
+       "leak_scan": "clean",
+       "levels_completed": 1,
+       "parse": "ok",
+       "staged": [
+        "model.py:56960bc30f1f",
+        "observation.txt:e98fae5c169d",
+        "transitions.jsonl:e3b0c44298fc"
+       ],
+       "state": "NOT_FINISHED"
+      },
+      {
+       "action": "ACTION6:48,35",
+       "i": 19,
+       "latency_s": 24.95,
+       "leak_scan": "clean",
+       "levels_completed": 1,
+       "parse": "ok",
+       "staged": [
+        "model.py:56960bc30f1f",
+        "observation.txt:ce9623c96c71",
+        "transitions.jsonl:e3b0c44298fc"
+       ],
+       "state": "NOT_FINISHED"
+      },
+      {
+       "action": "ACTION6:14,35",
+       "i": 20,
+       "latency_s": 36.81,
+       "leak_scan": "clean",
+       "levels_completed": 1,
+       "parse": "ok",
+       "staged": [
+        "model.py:56960bc30f1f",
+        "observation.txt:627d2be025a6",
+        "transitions.jsonl:e3b0c44298fc"
+       ],
+       "state": "NOT_FINISHED"
+      },
+      {
+       "action": "ACTION6:48,35",
+       "i": 21,
+       "latency_s": 77.02,
+       "leak_scan": "clean",
+       "levels_completed": 1,
+       "parse": "ok",
+       "staged": [
+        "model.py:56960bc30f1f",
+        "observation.txt:80d12495e6e9",
+        "transitions.jsonl:e3b0c44298fc"
+       ],
+       "state": "NOT_FINISHED"
+      },
+      {
+       "action": "ACTION6:14,35",
+       "i": 22,
+       "latency_s": 40.89,
+       "leak_scan": "clean",
+       "levels_completed": 1,
+       "parse": "ok",
+       "staged": [
+        "model.py:56960bc30f1f",
+        "observation.txt:da0bfc6529b3",
+        "transitions.jsonl:e3b0c44298fc"
+       ],
+       "state": "NOT_FINISHED"
+      },
+      {
+       "action": "ACTION6:20,17",
+       "i": 23,
+       "latency_s": 48.06,
+       "leak_scan": "clean",
+       "levels_completed": 1,
+       "parse": "ok",
+       "staged": [
+        "model.py:56960bc30f1f",
+        "observation.txt:8c189a9421b1",
+        "transitions.jsonl:e3b0c44298fc"
+       ],
+       "state": "NOT_FINISHED"
+      },
+      {
+       "action": "ACTION6:48,35",
+       "i": 24,
+       "latency_s": 52.11,
+       "leak_scan": "clean",
+       "levels_completed": 1,
+       "parse": "ok",
+       "staged": [
+        "model.py:56960bc30f1f",
+        "observation.txt:5f7a21f8428e",
+        "transitions.jsonl:e3b0c44298fc"
+       ],
+       "state": "NOT_FINISHED"
+      },
+      {
+       "action": "ACTION6:14,35",
+       "i": 25,
+       "latency_s": 36.89,
+       "leak_scan": "clean",
+       "levels_completed": 1,
+       "parse": "ok",
+       "staged": [
+        "model.py:56960bc30f1f",
+        "observation.txt:1fbf875a062d",
+        "transitions.jsonl:e3b0c44298fc"
+       ],
+       "state": "NOT_FINISHED"
+      },
+      {
+       "action": "ACTION6:48,35",
+       "i": 26,
+       "latency_s": 53.16,
+       "leak_scan": "clean",
+       "levels_completed": 1,
+       "parse": "ok",
+       "staged": [
+        "model.py:56960bc30f1f",
+        "observation.txt:cfce028bfd02",
+        "transitions.jsonl:e3b0c44298fc"
+       ],
+       "state": "NOT_FINISHED"
+      },
+      {
+       "action": "ACTION6:14,35",
+       "i": 27,
+       "latency_s": 62.09,
+       "leak_scan": "clean",
+       "levels_completed": 1,
+       "parse": "ok",
+       "staged": [
+        "model.py:56960bc30f1f",
+        "observation.txt:2b46a3301feb",
+        "transitions.jsonl:e3b0c44298fc"
+       ],
+       "state": "NOT_FINISHED"
+      },
+      {
+       "action": "ACTION6:48,35",
+       "i": 28,
+       "latency_s": 68.56,
+       "leak_scan": "clean",
+       "levels_completed": 1,
+       "parse": "ok",
+       "staged": [
+        "model.py:56960bc30f1f",
+        "observation.txt:e3d77800d827",
+        "transitions.jsonl:e3b0c44298fc"
+       ],
+       "state": "NOT_FINISHED"
+      },
+      {
+       "action": "ACTION6:14,35",
+       "i": 29,
+       "latency_s": 40.11,
+       "leak_scan": "clean",
+       "levels_completed": 1,
+       "parse": "ok",
+       "staged": [
+        "model.py:56960bc30f1f",
+        "observation.txt:73c2bf66cdb9",
+        "transitions.jsonl:e3b0c44298fc"
+       ],
+       "state": "NOT_FINISHED"
+      },
+      {
+       "action": "ACTION6:48,26",
+       "i": 30,
+       "latency_s": 87.3,
+       "leak_scan": "clean",
+       "levels_completed": 1,
+       "parse": "ok",
+       "staged": [
+        "model.py:56960bc30f1f",
+        "observation.txt:fb5348108b40",
+        "transitions.jsonl:e3b0c44298fc"
+       ],
+       "state": "NOT_FINISHED"
+      },
+      {
+       "action": "ACTION6:48,35",
+       "i": 31,
+       "latency_s": 37.76,
+       "leak_scan": "clean",
+       "levels_completed": 1,
+       "parse": "ok",
+       "staged": [
+        "model.py:56960bc30f1f",
+        "observation.txt:83a43f6cc626",
+        "transitions.jsonl:e3b0c44298fc"
+       ],
+       "state": "NOT_FINISHED"
+      },
+      {
+       "action": "ACTION6:39,17",
+       "i": 32,
+       "latency_s": 36.67,
+       "leak_scan": "clean",
+       "levels_completed": 1,
+       "parse": "ok",
+       "staged": [
+        "model.py:56960bc30f1f",
+        "observation.txt:25c9befff17a",
+        "transitions.jsonl:e3b0c44298fc"
+       ],
+       "state": "NOT_FINISHED"
+      },
+      {
+       "action": "ACTION6:14,26",
+       "i": 33,
+       "latency_s": 82.54,
+       "leak_scan": "clean",
+       "levels_completed": 1,
+       "parse": "ok",
+       "staged": [
+        "model.py:56960bc30f1f",
+        "observation.txt:2252f94e53d5",
+        "transitions.jsonl:e3b0c44298fc"
+       ],
+       "state": "NOT_FINISHED"
+      },
+      {
+       "action": "ACTION6:48,26",
+       "i": 34,
+       "latency_s": 47.39,
+       "leak_scan": "clean",
+       "levels_completed": 1,
+       "parse": "ok",
+       "staged": [
+        "model.py:56960bc30f1f",
+        "observation.txt:e4fafb474975",
+        "transitions.jsonl:e3b0c44298fc"
+       ],
+       "state": "NOT_FINISHED"
+      },
+      {
+       "action": "ACTION6:20,17",
+       "i": 35,
+       "latency_s": 46.35,
+       "leak_scan": "clean",
+       "levels_completed": 1,
+       "parse": "ok",
+       "staged": [
+        "model.py:56960bc30f1f",
+        "observation.txt:788df360c25d",
+        "transitions.jsonl:e3b0c44298fc"
+       ],
+       "state": "NOT_FINISHED"
+      },
+      {
+       "action": "ACTION6:39,17",
+       "i": 36,
+       "latency_s": 43.21,
+       "leak_scan": "clean",
+       "levels_completed": 1,
+       "parse": "ok",
+       "staged": [
+        "model.py:56960bc30f1f",
+        "observation.txt:f6359d668ba5",
+        "transitions.jsonl:e3b0c44298fc"
+       ],
+       "state": "NOT_FINISHED"
+      },
+      {
+       "action": "ACTION6:39,17",
+       "i": 37,
+       "latency_s": 51.13,
+       "leak_scan": "clean",
+       "levels_completed": 1,
+       "parse": "ok",
+       "staged": [
+        "model.py:56960bc30f1f",
+        "observation.txt:aa0b6f1066e8",
+        "transitions.jsonl:e3b0c44298fc"
+       ],
+       "state": "NOT_FINISHED"
+      },
+      {
+       "action": "ACTION6:20,17",
+       "i": 38,
+       "latency_s": 48.23,
+       "leak_scan": "clean",
+       "levels_completed": 1,
+       "parse": "ok",
+       "staged": [
+        "model.py:56960bc30f1f",
+        "observation.txt:72dcd3c62352",
+        "transitions.jsonl:e3b0c44298fc"
+       ],
+       "state": "NOT_FINISHED"
+      },
+      {
+       "action": "ACTION6:20,17",
+       "i": 39,
+       "latency_s": 43.27,
+       "leak_scan": "clean",
+       "levels_completed": 1,
+       "parse": "ok",
+       "staged": [
+        "model.py:56960bc30f1f",
+        "observation.txt:9399c82f4e8d",
+        "transitions.jsonl:e3b0c44298fc"
+       ],
+       "state": "NOT_FINISHED"
+      }
+     ]
+    },
+    "2": {
+     "auto_resets": 0,
+     "codex_calls": 40,
+     "leak_hits": 0,
+     "level": 2,
+     "parse_fallbacks": 0,
+     "parse_retries": 0,
+     "status": "step_cap",
+     "steps": [
+      {
+       "action": "ACTION6:23,41",
+       "i": 0,
+       "latency_s": 23.65,
+       "leak_scan": "clean",
+       "levels_completed": 2,
+       "parse": "ok",
+       "staged": [
+        "model.py:56960bc30f1f",
+        "observation.txt:314dd5dedf4a",
+        "transitions.jsonl:e3b0c44298fc"
+       ],
+       "state": "NOT_FINISHED"
+      },
+      {
+       "action": "ACTION6:23,41",
+       "i": 1,
+       "latency_s": 34.24,
+       "leak_scan": "clean",
+       "levels_completed": 2,
+       "parse": "ok",
+       "staged": [
+        "model.py:56960bc30f1f",
+        "observation.txt:ec624ef3be40",
+        "transitions.jsonl:e3b0c44298fc"
+       ],
+       "state": "NOT_FINISHED"
+      },
+      {
+       "action": "ACTION6:23,41",
+       "i": 2,
+       "latency_s": 33.71,
+       "leak_scan": "clean",
+       "levels_completed": 2,
+       "parse": "ok",
+       "staged": [
+        "model.py:56960bc30f1f",
+        "observation.txt:da80a4924934",
+        "transitions.jsonl:e3b0c44298fc"
+       ],
+       "state": "NOT_FINISHED"
+      },
+      {
+       "action": "ACTION6:23,41",
+       "i": 3,
+       "latency_s": 24.83,
+       "leak_scan": "clean",
+       "levels_completed": 2,
+       "parse": "ok",
+       "staged": [
+        "model.py:56960bc30f1f",
+        "observation.txt:bc1477aebb44",
+        "transitions.jsonl:e3b0c44298fc"
+       ],
+       "state": "NOT_FINISHED"
+      },
+      {
+       "action": "ACTION6:35,41",
+       "i": 4,
+       "latency_s": 39.58,
+       "leak_scan": "clean",
+       "levels_completed": 2,
+       "parse": "ok",
+       "staged": [
+        "model.py:56960bc30f1f",
+        "observation.txt:732731d76479",
+        "transitions.jsonl:e3b0c44298fc"
+       ],
+       "state": "NOT_FINISHED"
+      },
+      {
+       "action": "ACTION6:35,41",
+       "i": 5,
+       "latency_s": 57.12,
+       "leak_scan": "clean",
+       "levels_completed": 2,
+       "parse": "ok",
+       "staged": [
+        "model.py:56960bc30f1f",
+        "observation.txt:b64870d47448",
+        "transitions.jsonl:e3b0c44298fc"
+       ],
+       "state": "NOT_FINISHED"
+      },
+      {
+       "action": "ACTION6:35,41",
+       "i": 6,
+       "latency_s": 43.12,
+       "leak_scan": "clean",
+       "levels_completed": 2,
+       "parse": "ok",
+       "staged": [
+        "model.py:56960bc30f1f",
+        "observation.txt:99389b751809",
+        "transitions.jsonl:e3b0c44298fc"
+       ],
+       "state": "NOT_FINISHED"
+      },
+      {
+       "action": "ACTION6:35,41",
+       "i": 7,
+       "latency_s": 29.09,
+       "leak_scan": "clean",
+       "levels_completed": 2,
+       "parse": "ok",
+       "staged": [
+        "model.py:56960bc30f1f",
+        "observation.txt:6f11f2040e1e",
+        "transitions.jsonl:e3b0c44298fc"
+       ],
+       "state": "NOT_FINISHED"
+      },
+      {
+       "action": "ACTION6:38,42",
+       "i": 8,
+       "latency_s": 49.02,
+       "leak_scan": "clean",
+       "levels_completed": 2,
+       "parse": "ok",
+       "staged": [
+        "model.py:56960bc30f1f",
+        "observation.txt:9c110026d01b",
+        "transitions.jsonl:e3b0c44298fc"
+       ],
+       "state": "NOT_FINISHED"
+      },
+      {
+       "action": "ACTION6:35,41",
+       "i": 9,
+       "latency_s": 44.41,
+       "leak_scan": "clean",
+       "levels_completed": 2,
+       "parse": "ok",
+       "staged": [
+        "model.py:56960bc30f1f",
+        "observation.txt:5416141c0828",
+        "transitions.jsonl:e3b0c44298fc"
+       ],
+       "state": "NOT_FINISHED"
+      },
+      {
+       "action": "ACTION6:38,41",
+       "i": 10,
+       "latency_s": 27.06,
+       "leak_scan": "clean",
+       "levels_completed": 2,
+       "parse": "ok",
+       "staged": [
+        "model.py:56960bc30f1f",
+        "observation.txt:a731fcca9a0c",
+        "transitions.jsonl:e3b0c44298fc"
+       ],
+       "state": "NOT_FINISHED"
+      },
+      {
+       "action": "ACTION6:35,41",
+       "i": 11,
+       "latency_s": 42.72,
+       "leak_scan": "clean",
+       "levels_completed": 2,
+       "parse": "ok",
+       "staged": [
+        "model.py:56960bc30f1f",
+        "observation.txt:dad12d3a1d9d",
+        "transitions.jsonl:e3b0c44298fc"
+       ],
+       "state": "NOT_FINISHED"
+      },
+      {
+       "action": "ACTION6:38,41",
+       "i": 12,
+       "latency_s": 27.97,
+       "leak_scan": "clean",
+       "levels_completed": 2,
+       "parse": "ok",
+       "staged": [
+        "model.py:56960bc30f1f",
+        "observation.txt:95bca288ec5c",
+        "transitions.jsonl:e3b0c44298fc"
+       ],
+       "state": "NOT_FINISHED"
+      },
+      {
+       "action": "ACTION6:35,41",
+       "i": 13,
+       "latency_s": 33.5,
+       "leak_scan": "clean",
+       "levels_completed": 2,
+       "parse": "ok",
+       "staged": [
+        "model.py:56960bc30f1f",
+        "observation.txt:20371a34220a",
+        "transitions.jsonl:e3b0c44298fc"
+       ],
+       "state": "NOT_FINISHED"
+      },
+      {
+       "action": "ACTION6:26,41",
+       "i": 14,
+       "latency_s": 41.02,
+       "leak_scan": "clean",
+       "levels_completed": 2,
+       "parse": "ok",
+       "staged": [
+        "model.py:56960bc30f1f",
+        "observation.txt:a51dc18b917b",
+        "transitions.jsonl:e3b0c44298fc"
+       ],
+       "state": "NOT_FINISHED"
+      },
+      {
+       "action": "ACTION6:35,41",
+       "i": 15,
+       "latency_s": 42.77,
+       "leak_scan": "clean",
+       "levels_completed": 2,
+       "parse": "ok",
+       "staged": [
+        "model.py:56960bc30f1f",
+        "observation.txt:aa29416aeb22",
+        "transitions.jsonl:e3b0c44298fc"
+       ],
+       "state": "NOT_FINISHED"
+      },
+      {
+       "action": "ACTION6:23,41",
+       "i": 16,
+       "latency_s": 23.89,
+       "leak_scan": "clean",
+       "levels_completed": 2,
+       "parse": "ok",
+       "staged": [
+        "model.py:56960bc30f1f",
+        "observation.txt:840ef29e6323",
+        "transitions.jsonl:e3b0c44298fc"
+       ],
+       "state": "NOT_FINISHED"
+      },
+      {
+       "action": "ACTION6:38,41",
+       "i": 17,
+       "latency_s": 41.07,
+       "leak_scan": "clean",
+       "levels_completed": 2,
+       "parse": "ok",
+       "staged": [
+        "model.py:56960bc30f1f",
+        "observation.txt:ae7c3a3b7d67",
+        "transitions.jsonl:e3b0c44298fc"
+       ],
+       "state": "NOT_FINISHED"
+      },
+      {
+       "action": "ACTION6:35,41",
+       "i": 18,
+       "latency_s": 31.07,
+       "leak_scan": "clean",
+       "levels_completed": 2,
+       "parse": "ok",
+       "staged": [
+        "model.py:56960bc30f1f",
+        "observation.txt:89aa1d2b1409",
+        "transitions.jsonl:e3b0c44298fc"
+       ],
+       "state": "NOT_FINISHED"
+      },
+      {
+       "action": "ACTION6:38,41",
+       "i": 19,
+       "latency_s": 32.36,
+       "leak_scan": "clean",
+       "levels_completed": 2,
+       "parse": "ok",
+       "staged": [
+        "model.py:56960bc30f1f",
+        "observation.txt:c6b9a4381643",
+        "transitions.jsonl:e3b0c44298fc"
+       ],
+       "state": "NOT_FINISHED"
+      },
+      {
+       "action": "ACTION6:35,41",
+       "i": 20,
+       "latency_s": 43.69,
+       "leak_scan": "clean",
+       "levels_completed": 2,
+       "parse": "ok",
+       "staged": [
+        "model.py:56960bc30f1f",
+        "observation.txt:7ba8cb5bcb38",
+        "transitions.jsonl:e3b0c44298fc"
+       ],
+       "state": "NOT_FINISHED"
+      },
+      {
+       "action": "ACTION6:38,42",
+       "i": 21,
+       "latency_s": 46.56,
+       "leak_scan": "clean",
+       "levels_completed": 2,
+       "parse": "ok",
+       "staged": [
+        "model.py:56960bc30f1f",
+        "observation.txt:ec550a16e378",
+        "transitions.jsonl:e3b0c44298fc"
+       ],
+       "state": "NOT_FINISHED"
+      },
+      {
+       "action": "ACTION6:35,41",
+       "i": 22,
+       "latency_s": 27.95,
+       "leak_scan": "clean",
+       "levels_completed": 2,
+       "parse": "ok",
+       "staged": [
+        "model.py:56960bc30f1f",
+        "observation.txt:6cf799c075e6",
+        "transitions.jsonl:e3b0c44298fc"
+       ],
+       "state": "NOT_FINISHED"
+      },
+      {
+       "action": "ACTION6:23,41",
+       "i": 23,
+       "latency_s": 32.67,
+       "leak_scan": "clean",
+       "levels_completed": 2,
+       "parse": "ok",
+       "staged": [
+        "model.py:56960bc30f1f",
+        "observation.txt:24b1fa2b13b7",
+        "transitions.jsonl:e3b0c44298fc"
+       ],
+       "state": "NOT_FINISHED"
+      },
+      {
+       "action": "ACTION6:26,41",
+       "i": 24,
+       "latency_s": 36.34,
+       "leak_scan": "clean",
+       "levels_completed": 2,
+       "parse": "ok",
+       "staged": [
+        "model.py:56960bc30f1f",
+        "observation.txt:047685a693c6",
+        "transitions.jsonl:e3b0c44298fc"
+       ],
+       "state": "NOT_FINISHED"
+      },
+      {
+       "action": "ACTION6:38,41",
+       "i": 25,
+       "latency_s": 18.19,
+       "leak_scan": "clean",
+       "levels_completed": 2,
+       "parse": "ok",
+       "staged": [
+        "model.py:56960bc30f1f",
+        "observation.txt:092476fc09cb",
+        "transitions.jsonl:e3b0c44298fc"
+       ],
+       "state": "NOT_FINISHED"
+      },
+      {
+       "action": "ACTION6:35,41",
+       "i": 26,
+       "latency_s": 35.67,
+       "leak_scan": "clean",
+       "levels_completed": 2,
+       "parse": "ok",
+       "staged": [
+        "model.py:56960bc30f1f",
+        "observation.txt:e754fb8d90ee",
+        "transitions.jsonl:e3b0c44298fc"
+       ],
+       "state": "NOT_FINISHED"
+      },
+      {
+       "action": "ACTION6:38,41",
+       "i": 27,
+       "latency_s": 32.62,
+       "leak_scan": "clean",
+       "levels_completed": 2,
+       "parse": "ok",
+       "staged": [
+        "model.py:56960bc30f1f",
+        "observation.txt:b284ef7016b5",
+        "transitions.jsonl:e3b0c44298fc"
+       ],
+       "state": "NOT_FINISHED"
+      },
+      {
+       "action": "ACTION6:35,41",
+       "i": 28,
+       "latency_s": 29.52,
+       "leak_scan": "clean",
+       "levels_completed": 2,
+       "parse": "ok",
+       "staged": [
+        "model.py:56960bc30f1f",
+        "observation.txt:c60ffc64dd5b",
+        "transitions.jsonl:e3b0c44298fc"
+       ],
+       "state": "NOT_FINISHED"
+      },
+      {
+       "action": "ACTION6:38,41",
+       "i": 29,
+       "latency_s": 53.44,
+       "leak_scan": "clean",
+       "levels_completed": 2,
+       "parse": "ok",
+       "staged": [
+        "model.py:56960bc30f1f",
+        "observation.txt:bcd534b56fbf",
+        "transitions.jsonl:e3b0c44298fc"
+       ],
+       "state": "NOT_FINISHED"
+      },
+      {
+       "action": "ACTION6:35,41",
+       "i": 30,
+       "latency_s": 53.4,
+       "leak_scan": "clean",
+       "levels_completed": 2,
+       "parse": "ok",
+       "staged": [
+        "model.py:56960bc30f1f",
+        "observation.txt:4294677d38f6",
+        "transitions.jsonl:e3b0c44298fc"
+       ],
+       "state": "NOT_FINISHED"
+      },
+      {
+       "action": "ACTION6:38,41",
+       "i": 31,
+       "latency_s": 34.01,
+       "leak_scan": "clean",
+       "levels_completed": 2,
+       "parse": "ok",
+       "staged": [
+        "model.py:56960bc30f1f",
+        "observation.txt:070c4d700e22",
+        "transitions.jsonl:e3b0c44298fc"
+       ],
+       "state": "NOT_FINISHED"
+      },
+      {
+       "action": "ACTION6:35,41",
+       "i": 32,
+       "latency_s": 33.66,
+       "leak_scan": "clean",
+       "levels_completed": 2,
+       "parse": "ok",
+       "staged": [
+        "model.py:56960bc30f1f",
+        "observation.txt:d2537807eb59",
+        "transitions.jsonl:e3b0c44298fc"
+       ],
+       "state": "NOT_FINISHED"
+      },
+      {
+       "action": "ACTION6:23,41",
+       "i": 33,
+       "latency_s": 33.59,
+       "leak_scan": "clean",
+       "levels_completed": 2,
+       "parse": "ok",
+       "staged": [
+        "model.py:56960bc30f1f",
+        "observation.txt:75864aa0a1a1",
+        "transitions.jsonl:e3b0c44298fc"
+       ],
+       "state": "NOT_FINISHED"
+      },
+      {
+       "action": "ACTION6:26,42",
+       "i": 34,
+       "latency_s": 35.48,
+       "leak_scan": "clean",
+       "levels_completed": 2,
+       "parse": "ok",
+       "staged": [
+        "model.py:56960bc30f1f",
+        "observation.txt:e5c2895dfbd7",
+        "transitions.jsonl:e3b0c44298fc"
+       ],
+       "state": "NOT_FINISHED"
+      },
+      {
+       "action": "ACTION6:38,41",
+       "i": 35,
+       "latency_s": 26.03,
+       "leak_scan": "clean",
+       "levels_completed": 2,
+       "parse": "ok",
+       "staged": [
+        "model.py:56960bc30f1f",
+        "observation.txt:4545107d94af",
+        "transitions.jsonl:e3b0c44298fc"
+       ],
+       "state": "NOT_FINISHED"
+      },
+      {
+       "action": "ACTION6:35,41",
+       "i": 36,
+       "latency_s": 35.73,
+       "leak_scan": "clean",
+       "levels_completed": 2,
+       "parse": "ok",
+       "staged": [
+        "model.py:56960bc30f1f",
+        "observation.txt:81d01c587aa2",
+        "transitions.jsonl:e3b0c44298fc"
+       ],
+       "state": "NOT_FINISHED"
+      },
+      {
+       "action": "ACTION6:38,41",
+       "i": 37,
+       "latency_s": 36.62,
+       "leak_scan": "clean",
+       "levels_completed": 2,
+       "parse": "ok",
+       "staged": [
+        "model.py:56960bc30f1f",
+        "observation.txt:ca973877900a",
+        "transitions.jsonl:e3b0c44298fc"
+       ],
+       "state": "NOT_FINISHED"
+      },
+      {
+       "action": "ACTION6:35,41",
+       "i": 38,
+       "latency_s": 44.22,
+       "leak_scan": "clean",
+       "levels_completed": 2,
+       "parse": "ok",
+       "staged": [
+        "model.py:56960bc30f1f",
+        "observation.txt:9fe98c76df09",
+        "transitions.jsonl:e3b0c44298fc"
+       ],
+       "state": "NOT_FINISHED"
+      },
+      {
+       "action": "ACTION6:38,41",
+       "i": 39,
+       "latency_s": 38.46,
+       "leak_scan": "clean",
+       "levels_completed": 2,
+       "parse": "ok",
+       "staged": [
+        "model.py:56960bc30f1f",
+        "observation.txt:3987b1970f2c",
+        "transitions.jsonl:e3b0c44298fc"
+       ],
+       "state": "NOT_FINISHED"
+      }
+     ]
+    },
+    "3": {
+     "codex_calls": 0,
+     "level": 3,
+     "status": "incomplete_time_budget",
+     "steps": []
+    },
+    "4": {
+     "codex_calls": 0,
+     "level": 4,
+     "status": "incomplete_time_budget",
+     "steps": []
+    },
+    "5": {
+     "codex_calls": 0,
+     "level": 5,
+     "status": "incomplete_time_budget",
+     "steps": []
+    },
+    "6": {
+     "codex_calls": 0,
+     "level": 6,
+     "status": "incomplete_time_budget",
+     "steps": []
+    },
+    "7": {
+     "codex_calls": 0,
+     "level": 7,
+     "status": "incomplete_time_budget",
+     "steps": []
+    }
+   },
+   "needs_empty_transitions": true,
+   "redactions": 0,
+   "replay_verified": true,
+   "run": "golden/runs/codex/lp85/20260713_150840_codex_codex plan-default",
+   "staged_model_lines": 366,
+   "staged_model_sha256": "56960bc30f1f9c93a99262935598bd430d5dbb416247a3d5dbd53d3d3d5c00c1",
+   "twin_actions_per_level": {
+    "0": 5,
+    "1": 8,
+    "2": 16,
+    "3": 13,
+    "4": 11,
+    "5": 19,
+    "6": 8,
+    "7": 24
+   }
+  },
+  "r11l": {
+   "engine_version": "r11l",
+   "goal_stubbed": true,
+   "golden_model_lines": 843,
+   "golden_model_sha256": "7e6a8d813f76d3a69d7bd6138f656113312294e780d93ea796447bf748cedc2e",
+   "levels": {
+    "0": {
+     "actions_used": 3,
+     "auto_resets": 0,
+     "codex_calls": 3,
+     "leak_hits": 0,
+     "level": 0,
+     "parse_fallbacks": 0,
+     "parse_retries": 0,
+     "status": "completed",
+     "steps": [
+      {
+       "action": "ACTION6:52,8",
+       "i": 0,
+       "latency_s": 23.47,
+       "leak_scan": "clean",
+       "levels_completed": 0,
+       "parse": "ok",
+       "staged": [
+        "model.py:fb16b9817d87",
+        "observation.txt:d8dab8060ca1"
+       ],
+       "state": "NOT_FINISHED"
+      },
+      {
+       "action": "ACTION6:27,59",
+       "i": 1,
+       "latency_s": 23.63,
+       "leak_scan": "clean",
+       "levels_completed": 0,
+       "parse": "ok",
+       "staged": [
+        "model.py:fb16b9817d87",
+        "observation.txt:69877086c424"
+       ],
+       "state": "NOT_FINISHED"
+      },
+      {
+       "action": "ACTION6:26,34",
+       "i": 2,
+       "latency_s": 32.99,
+       "leak_scan": "clean",
+       "levels_completed": 1,
+       "parse": "ok",
+       "staged": [
+        "model.py:fb16b9817d87",
+        "observation.txt:e9675f532d80"
+       ],
+       "state": "NOT_FINISHED"
+      }
+     ]
+    },
+    "1": {
+     "actions_used": 15,
+     "auto_resets": 0,
+     "codex_calls": 15,
+     "leak_hits": 0,
+     "level": 1,
+     "parse_fallbacks": 0,
+     "parse_retries": 0,
+     "status": "completed",
+     "steps": [
+      {
+       "action": "ACTION6:51,30",
+       "i": 0,
+       "latency_s": 88.06,
+       "leak_scan": "clean",
+       "levels_completed": 1,
+       "parse": "ok",
+       "staged": [
+        "model.py:fb16b9817d87",
+        "observation.txt:1743af7c1e17"
+       ],
+       "state": "NOT_FINISHED"
+      },
+      {
+       "action": "ACTION6:61,35",
+       "i": 1,
+       "latency_s": 101.66,
+       "leak_scan": "clean",
+       "levels_completed": 1,
+       "parse": "ok",
+       "staged": [
+        "model.py:fb16b9817d87",
+        "observation.txt:a0d7c6151f42"
+       ],
+       "state": "NOT_FINISHED"
+      },
+      {
+       "action": "ACTION6:51,57",
+       "i": 2,
+       "latency_s": 84.01,
+       "leak_scan": "clean",
+       "levels_completed": 1,
+       "parse": "ok",
+       "staged": [
+        "model.py:fb16b9817d87",
+        "observation.txt:d6cbbcbdb71d"
+       ],
+       "state": "NOT_FINISHED"
+      },
+      {
+       "action": "ACTION6:49,9",
+       "i": 3,
+       "latency_s": 25.16,
+       "leak_scan": "clean",
+       "levels_completed": 1,
+       "parse": "ok",
+       "staged": [
+        "model.py:fb16b9817d87",
+        "observation.txt:eeed5d4337ca"
+       ],
+       "state": "NOT_FINISHED"
+      },
+      {
+       "action": "ACTION6:8,21",
+       "i": 4,
+       "latency_s": 105.32,
+       "leak_scan": "clean",
+       "levels_completed": 1,
+       "parse": "ok",
+       "staged": [
+        "model.py:fb16b9817d87",
+        "observation.txt:1b35b881ddc0"
+       ],
+       "state": "NOT_FINISHED"
+      },
+      {
+       "action": "ACTION6:49,9",
+       "i": 5,
+       "latency_s": 36.1,
+       "leak_scan": "clean",
+       "levels_completed": 1,
+       "parse": "ok",
+       "staged": [
+        "model.py:fb16b9817d87",
+        "observation.txt:b991a0e29754"
+       ],
+       "state": "NOT_FINISHED"
+      },
+      {
+       "action": "ACTION6:54,48",
+       "i": 6,
+       "latency_s": 42.81,
+       "leak_scan": "clean",
+       "levels_completed": 1,
+       "parse": "ok",
+       "staged": [
+        "model.py:fb16b9817d87",
+        "observation.txt:b6b4260f91ee"
+       ],
+       "state": "NOT_FINISHED"
+      },
+      {
+       "action": "ACTION6:61,8",
+       "i": 7,
+       "latency_s": 54.09,
+       "leak_scan": "clean",
+       "levels_completed": 1,
+       "parse": "ok",
+       "staged": [
+        "model.py:fb16b9817d87",
+        "observation.txt:218daf2fd014"
+       ],
+       "state": "NOT_FINISHED"
+      },
+      {
+       "action": "ACTION6:49,9",
+       "i": 8,
+       "latency_s": 42.55,
+       "leak_scan": "clean",
+       "levels_completed": 1,
+       "parse": "ok",
+       "staged": [
+        "model.py:fb16b9817d87",
+        "observation.txt:53fd24817a4c"
+       ],
+       "state": "NOT_FINISHED"
+      },
+      {
+       "action": "ACTION6:49,58",
+       "i": 9,
+       "latency_s": 95.95,
+       "leak_scan": "clean",
+       "levels_completed": 1,
+       "parse": "ok",
+       "staged": [
+        "model.py:fb16b9817d87",
+        "observation.txt:aea09d8b7092"
+       ],
+       "state": "NOT_FINISHED"
+      },
+      {
+       "action": "ACTION6:49,9",
+       "i": 10,
+       "latency_s": 65.68,
+       "leak_scan": "clean",
+       "levels_completed": 1,
+       "parse": "ok",
+       "staged": [
+        "model.py:fb16b9817d87",
+        "observation.txt:a74049da304e"
+       ],
+       "state": "NOT_FINISHED"
+      },
+      {
+       "action": "ACTION6:8,21",
+       "i": 11,
+       "latency_s": 154.35,
+       "leak_scan": "clean",
+       "levels_completed": 1,
+       "parse": "ok",
+       "staged": [
+        "model.py:fb16b9817d87",
+        "observation.txt:b8b9d663b831"
+       ],
+       "state": "NOT_FINISHED"
+      },
+      {
+       "action": "ACTION6:24,60",
+       "i": 12,
+       "latency_s": 101.63,
+       "leak_scan": "clean",
+       "levels_completed": 1,
+       "parse": "ok",
+       "staged": [
+        "model.py:fb16b9817d87",
+        "observation.txt:d181ed59386d"
+       ],
+       "state": "NOT_FINISHED"
+      },
+      {
+       "action": "ACTION6:49,9",
+       "i": 13,
+       "latency_s": 28.81,
+       "leak_scan": "clean",
+       "levels_completed": 1,
+       "parse": "ok",
+       "staged": [
+        "model.py:fb16b9817d87",
+        "observation.txt:75447b75ac5b"
+       ],
+       "state": "NOT_FINISHED"
+      },
+      {
+       "action": "ACTION6:53,38",
+       "i": 14,
+       "latency_s": 22.47,
+       "leak_scan": "clean",
+       "levels_completed": 2,
+       "parse": "ok",
+       "staged": [
+        "model.py:fb16b9817d87",
+        "observation.txt:08556498acdc"
+       ],
+       "state": "NOT_FINISHED"
+      }
+     ]
+    },
+    "2": {
+     "codex_calls": 0,
+     "level": 2,
+     "status": "incomplete_time_budget",
+     "steps": []
+    },
+    "3": {
+     "codex_calls": 0,
+     "level": 3,
+     "status": "incomplete_time_budget",
+     "steps": []
+    },
+    "4": {
+     "codex_calls": 0,
+     "level": 4,
+     "status": "incomplete_time_budget",
+     "steps": []
+    },
+    "5": {
+     "codex_calls": 0,
+     "level": 5,
+     "status": "incomplete_time_budget",
+     "steps": []
+    }
+   },
+   "needs_empty_transitions": false,
+   "redactions": 1,
+   "replay_verified": true,
+   "run": "golden/runs/codex/r11l/20260714_112153_codex_codex plan-default",
+   "staged_model_lines": 772,
+   "staged_model_sha256": "fb16b9817d87ed416408db498c577bd56a9172cbebea624a17a83879e6b4ec7c",
+   "twin_actions_per_level": {
+    "0": 5,
+    "1": 11,
+    "2": 17,
+    "3": 13,
+    "4": 19,
+    "5": 20
+   }
+  },
+  "sb26": {
+   "engine_version": "sb26",
+   "goal_stubbed": true,
+   "golden_model_lines": 400,
+   "golden_model_sha256": "b998a11b1c0afeb203081f70d64f9c270f4503771befc501646fcc5e86b78ffc",
+   "levels": {
+    "0": {
+     "actions_used": 11,
+     "auto_resets": 0,
+     "codex_calls": 11,
+     "leak_hits": 0,
+     "level": 0,
+     "parse_fallbacks": 0,
+     "parse_retries": 0,
+     "status": "completed",
+     "steps": [
+      {
+       "action": "ACTION6:39,58",
+       "i": 0,
+       "latency_s": 12.04,
+       "leak_scan": "clean",
+       "levels_completed": 0,
+       "parse": "ok",
+       "staged": [
+        "model.py:bc6f9d27e7b3",
+        "observation.txt:992a7f67b53b",
+        "transitions.jsonl:e3b0c44298fc"
+       ],
+       "state": "NOT_FINISHED"
+      },
+      {
+       "action": "ACTION6:35,58",
+       "i": 1,
+       "latency_s": 21.1,
+       "leak_scan": "clean",
+       "levels_completed": 0,
+       "parse": "ok",
+       "staged": [
+        "model.py:bc6f9d27e7b3",
+        "observation.txt:02367ab76856",
+        "transitions.jsonl:e3b0c44298fc"
+       ],
+       "state": "NOT_FINISHED"
+      },
+      {
+       "action": "ACTION6:22,29",
+       "i": 2,
+       "latency_s": 11.46,
+       "leak_scan": "clean",
+       "levels_completed": 0,
+       "parse": "ok",
+       "staged": [
+        "model.py:bc6f9d27e7b3",
+        "observation.txt:d9235ead8a56",
+        "transitions.jsonl:e3b0c44298fc"
+       ],
+       "state": "NOT_FINISHED"
+      },
+      {
+       "action": "ACTION6:19,59",
+       "i": 3,
+       "latency_s": 12.85,
+       "leak_scan": "clean",
+       "levels_completed": 0,
+       "parse": "ok",
+       "staged": [
+        "model.py:bc6f9d27e7b3",
+        "observation.txt:1c9b47781960",
+        "transitions.jsonl:e3b0c44298fc"
+       ],
+       "state": "NOT_FINISHED"
+      },
+      {
+       "action": "ACTION6:26,29",
+       "i": 4,
+       "latency_s": 10.93,
+       "leak_scan": "clean",
+       "levels_completed": 0,
+       "parse": "ok",
+       "staged": [
+        "model.py:bc6f9d27e7b3",
+        "observation.txt:2c5ab60cedd7",
+        "transitions.jsonl:e3b0c44298fc"
+       ],
+       "state": "NOT_FINISHED"
+      },
+      {
+       "action": "ACTION6:45,58",
+       "i": 5,
+       "latency_s": 12.08,
+       "leak_scan": "clean",
+       "levels_completed": 0,
+       "parse": "ok",
+       "staged": [
+        "model.py:bc6f9d27e7b3",
+        "observation.txt:3037468f2845",
+        "transitions.jsonl:e3b0c44298fc"
+       ],
+       "state": "NOT_FINISHED"
+      },
+      {
+       "action": "ACTION6:35,29",
+       "i": 6,
+       "latency_s": 9.19,
+       "leak_scan": "clean",
+       "levels_completed": 0,
+       "parse": "ok",
+       "staged": [
+        "model.py:bc6f9d27e7b3",
+        "observation.txt:685239852298",
+        "transitions.jsonl:e3b0c44298fc"
+       ],
+       "state": "NOT_FINISHED"
+      },
+      {
+       "action": "ACTION6:27,58",
+       "i": 7,
+       "latency_s": 10.75,
+       "leak_scan": "clean",
+       "levels_completed": 0,
+       "parse": "ok",
+       "staged": [
+        "model.py:bc6f9d27e7b3",
+        "observation.txt:788b2786d223",
+        "transitions.jsonl:e3b0c44298fc"
+       ],
+       "state": "NOT_FINISHED"
+      },
+      {
+       "action": "ACTION6:45,29",
+       "i": 8,
+       "latency_s": 11.35,
+       "leak_scan": "clean",
+       "levels_completed": 0,
+       "parse": "ok",
+       "staged": [
+        "model.py:bc6f9d27e7b3",
+        "observation.txt:f34dae1a6708",
+        "transitions.jsonl:e3b0c44298fc"
+       ],
+       "state": "NOT_FINISHED"
+      },
+      {
+       "action": "ACTION6:42,29",
+       "i": 9,
+       "latency_s": 11.06,
+       "leak_scan": "clean",
+       "levels_completed": 0,
+       "parse": "ok",
+       "staged": [
+        "model.py:bc6f9d27e7b3",
+        "observation.txt:ea11e3d226a5",
+        "transitions.jsonl:e3b0c44298fc"
+       ],
+       "state": "NOT_FINISHED"
+      },
+      {
+       "action": "ACTION5",
+       "i": 10,
+       "latency_s": 13.95,
+       "leak_scan": "clean",
+       "levels_completed": 1,
+       "parse": "ok",
+       "staged": [
+        "model.py:bc6f9d27e7b3",
+        "observation.txt:f2ebfc6508c4",
+        "transitions.jsonl:e3b0c44298fc"
+       ],
+       "state": "NOT_FINISHED"
+      }
+     ]
+    },
+    "1": {
+     "actions_used": 19,
+     "auto_resets": 0,
+     "codex_calls": 19,
+     "leak_hits": 0,
+     "level": 1,
+     "parse_fallbacks": 0,
+     "parse_retries": 0,
+     "status": "completed",
+     "steps": [
+      {
+       "action": "ACTION6:34,59",
+       "i": 0,
+       "latency_s": 12.33,
+       "leak_scan": "clean",
+       "levels_completed": 1,
+       "parse": "ok",
+       "staged": [
+        "model.py:bc6f9d27e7b3",
+        "observation.txt:09efff174d3f",
+        "transitions.jsonl:e3b0c44298fc"
+       ],
+       "state": "NOT_FINISHED"
+      },
+      {
+       "action": "ACTION6:22,22",
+       "i": 1,
+       "latency_s": 14.4,
+       "leak_scan": "clean",
+       "levels_completed": 1,
+       "parse": "ok",
+       "staged": [
+        "model.py:bc6f9d27e7b3",
+        "observation.txt:de091b119574",
+        "transitions.jsonl:e3b0c44298fc"
+       ],
+       "state": "NOT_FINISHED"
+      },
+      {
+       "action": "ACTION6:17,58",
+       "i": 2,
+       "latency_s": 22.5,
+       "leak_scan": "clean",
+       "levels_completed": 1,
+       "parse": "ok",
+       "staged": [
+        "model.py:bc6f9d27e7b3",
+        "observation.txt:50430a5faa81",
+        "transitions.jsonl:e3b0c44298fc"
+       ],
+       "state": "NOT_FINISHED"
+      },
+      {
+       "action": "ACTION6:29,22",
+       "i": 3,
+       "latency_s": 13.34,
+       "leak_scan": "clean",
+       "levels_completed": 1,
+       "parse": "ok",
+       "staged": [
+        "model.py:bc6f9d27e7b3",
+        "observation.txt:58c861fad108",
+        "transitions.jsonl:e3b0c44298fc"
+       ],
+       "state": "NOT_FINISHED"
+      },
+      {
+       "action": "ACTION6:10,58",
+       "i": 4,
+       "latency_s": 19.73,
+       "leak_scan": "clean",
+       "levels_completed": 1,
+       "parse": "ok",
+       "staged": [
+        "model.py:bc6f9d27e7b3",
+        "observation.txt:207eaa71eeaf",
+        "transitions.jsonl:e3b0c44298fc"
+       ],
+       "state": "NOT_FINISHED"
+      },
+      {
+       "action": "ACTION6:22,36",
+       "i": 5,
+       "latency_s": 14.97,
+       "leak_scan": "clean",
+       "levels_completed": 1,
+       "parse": "ok",
+       "staged": [
+        "model.py:bc6f9d27e7b3",
+        "observation.txt:6553ed164884",
+        "transitions.jsonl:e3b0c44298fc"
+       ],
+       "state": "NOT_FINISHED"
+      },
+      {
+       "action": "ACTION6:22,36",
+       "i": 6,
+       "latency_s": 21.82,
+       "leak_scan": "clean",
+       "levels_completed": 1,
+       "parse": "ok",
+       "staged": [
+        "model.py:bc6f9d27e7b3",
+        "observation.txt:ab4b03e32fc6",
+        "transitions.jsonl:e3b0c44298fc"
+       ],
+       "state": "NOT_FINISHED"
+      },
+      {
+       "action": "ACTION6:41,22",
+       "i": 7,
+       "latency_s": 21.88,
+       "leak_scan": "clean",
+       "levels_completed": 1,
+       "parse": "ok",
+       "staged": [
+        "model.py:bc6f9d27e7b3",
+        "observation.txt:d8ba9a6a804b",
+        "transitions.jsonl:e3b0c44298fc"
+       ],
+       "state": "NOT_FINISHED"
+      },
+      {
+       "action": "ACTION6:43,22",
+       "i": 8,
+       "latency_s": 16.06,
+       "leak_scan": "clean",
+       "levels_completed": 1,
+       "parse": "ok",
+       "staged": [
+        "model.py:bc6f9d27e7b3",
+        "observation.txt:b982aa09e0c7",
+        "transitions.jsonl:e3b0c44298fc"
+       ],
+       "state": "NOT_FINISHED"
+      },
+      {
+       "action": "ACTION6:23,36",
+       "i": 9,
+       "latency_s": 21.32,
+       "leak_scan": "clean",
+       "levels_completed": 1,
+       "parse": "ok",
+       "staged": [
+        "model.py:bc6f9d27e7b3",
+        "observation.txt:f139902d1c06",
+        "transitions.jsonl:e3b0c44298fc"
+       ],
+       "state": "NOT_FINISHED"
+      },
+      {
+       "action": "ACTION6:45,57",
+       "i": 10,
+       "latency_s": 16.46,
+       "leak_scan": "clean",
+       "levels_completed": 1,
+       "parse": "ok",
+       "staged": [
+        "model.py:bc6f9d27e7b3",
+        "observation.txt:04189a62d456",
+        "transitions.jsonl:e3b0c44298fc"
+       ],
+       "state": "NOT_FINISHED"
+      },
+      {
+       "action": "ACTION6:29,36",
+       "i": 11,
+       "latency_s": 17.97,
+       "leak_scan": "clean",
+       "levels_completed": 1,
+       "parse": "ok",
+       "staged": [
+        "model.py:bc6f9d27e7b3",
+        "observation.txt:3cc3309d491a",
+        "transitions.jsonl:e3b0c44298fc"
+       ],
+       "state": "NOT_FINISHED"
+      },
+      {
+       "action": "ACTION6:24,58",
+       "i": 12,
+       "latency_s": 26.23,
+       "leak_scan": "clean",
+       "levels_completed": 1,
+       "parse": "ok",
+       "staged": [
+        "model.py:bc6f9d27e7b3",
+        "observation.txt:07b92632e2dc",
+        "transitions.jsonl:e3b0c44298fc"
+       ],
+       "state": "NOT_FINISHED"
+      },
+      {
+       "action": "ACTION6:34,36",
+       "i": 13,
+       "latency_s": 34.49,
+       "leak_scan": "clean",
+       "levels_completed": 1,
+       "parse": "ok",
+       "staged": [
+        "model.py:bc6f9d27e7b3",
+        "observation.txt:e50546296c7d",
+        "transitions.jsonl:e3b0c44298fc"
+       ],
+       "state": "NOT_FINISHED"
+      },
+      {
+       "action": "ACTION6:52,58",
+       "i": 14,
+       "latency_s": 21.88,
+       "leak_scan": "clean",
+       "levels_completed": 1,
+       "parse": "ok",
+       "staged": [
+        "model.py:bc6f9d27e7b3",
+        "observation.txt:3848a71d7cb8",
+        "transitions.jsonl:e3b0c44298fc"
+       ],
+       "state": "NOT_FINISHED"
+      },
+      {
+       "action": "ACTION6:42,36",
+       "i": 15,
+       "latency_s": 17.96,
+       "leak_scan": "clean",
+       "levels_completed": 1,
+       "parse": "ok",
+       "staged": [
+        "model.py:bc6f9d27e7b3",
+        "observation.txt:6df44c9c893e",
+        "transitions.jsonl:e3b0c44298fc"
+       ],
+       "state": "NOT_FINISHED"
+      },
+      {
+       "action": "ACTION6:38,58",
+       "i": 16,
+       "latency_s": 37.22,
+       "leak_scan": "clean",
+       "levels_completed": 1,
+       "parse": "ok",
+       "staged": [
+        "model.py:bc6f9d27e7b3",
+        "observation.txt:66fb3be83a08",
+        "transitions.jsonl:e3b0c44298fc"
+       ],
+       "state": "NOT_FINISHED"
+      },
+      {
+       "action": "ACTION6:38,22",
+       "i": 17,
+       "latency_s": 15.55,
+       "leak_scan": "clean",
+       "levels_completed": 1,
+       "parse": "ok",
+       "staged": [
+        "model.py:bc6f9d27e7b3",
+        "observation.txt:8d505dc39e58",
+        "transitions.jsonl:e3b0c44298fc"
+       ],
+       "state": "NOT_FINISHED"
+      },
+      {
+       "action": "ACTION5",
+       "i": 18,
+       "latency_s": 13.86,
+       "leak_scan": "clean",
+       "levels_completed": 2,
+       "parse": "ok",
+       "staged": [
+        "model.py:bc6f9d27e7b3",
+        "observation.txt:e907be6c9905",
+        "transitions.jsonl:e3b0c44298fc"
+       ],
+       "state": "NOT_FINISHED"
+      }
+     ]
+    },
+    "2": {
+     "actions_used": 15,
+     "auto_resets": 0,
+     "codex_calls": 15,
+     "leak_hits": 0,
+     "level": 2,
+     "parse_fallbacks": 0,
+     "parse_retries": 0,
+     "status": "completed",
+     "steps": [
+      {
+       "action": "ACTION6:52,58",
+       "i": 0,
+       "latency_s": 21.51,
+       "leak_scan": "clean",
+       "levels_completed": 2,
+       "parse": "ok",
+       "staged": [
+        "model.py:bc6f9d27e7b3",
+        "observation.txt:1b1685303838",
+        "transitions.jsonl:e3b0c44298fc"
+       ],
+       "state": "NOT_FINISHED"
+      },
+      {
+       "action": "ACTION6:19,23",
+       "i": 1,
+       "latency_s": 18.09,
+       "leak_scan": "clean",
+       "levels_completed": 2,
+       "parse": "ok",
+       "staged": [
+        "model.py:bc6f9d27e7b3",
+        "observation.txt:0c8eb5f7595b",
+        "transitions.jsonl:e3b0c44298fc"
+       ],
+       "state": "NOT_FINISHED"
+      },
+      {
+       "action": "ACTION6:17,58",
+       "i": 2,
+       "latency_s": 19.19,
+       "leak_scan": "clean",
+       "levels_completed": 2,
+       "parse": "ok",
+       "staged": [
+        "model.py:bc6f9d27e7b3",
+        "observation.txt:bcc8531beca7",
+        "transitions.jsonl:e3b0c44298fc"
+       ],
+       "state": "NOT_FINISHED"
+      },
+      {
+       "action": "ACTION6:19,35",
+       "i": 3,
+       "latency_s": 17.01,
+       "leak_scan": "clean",
+       "levels_completed": 2,
+       "parse": "ok",
+       "staged": [
+        "model.py:bc6f9d27e7b3",
+        "observation.txt:966353cd1818",
+        "transitions.jsonl:e3b0c44298fc"
+       ],
+       "state": "NOT_FINISHED"
+      },
+      {
+       "action": "ACTION6:24,58",
+       "i": 4,
+       "latency_s": 19.03,
+       "leak_scan": "clean",
+       "levels_completed": 2,
+       "parse": "ok",
+       "staged": [
+        "model.py:bc6f9d27e7b3",
+        "observation.txt:02e45a88ee00",
+        "transitions.jsonl:e3b0c44298fc"
+       ],
+       "state": "NOT_FINISHED"
+      },
+      {
+       "action": "ACTION6:25,35",
+       "i": 5,
+       "latency_s": 19.64,
+       "leak_scan": "clean",
+       "levels_completed": 2,
+       "parse": "ok",
+       "staged": [
+        "model.py:bc6f9d27e7b3",
+        "observation.txt:d8113ff38f3c",
+        "transitions.jsonl:e3b0c44298fc"
+       ],
+       "state": "NOT_FINISHED"
+      },
+      {
+       "action": "ACTION6:31,58",
+       "i": 6,
+       "latency_s": 20.7,
+       "leak_scan": "clean",
+       "levels_completed": 2,
+       "parse": "ok",
+       "staged": [
+        "model.py:bc6f9d27e7b3",
+        "observation.txt:50b62470cecf",
+        "transitions.jsonl:e3b0c44298fc"
+       ],
+       "state": "NOT_FINISHED"
+      },
+      {
+       "action": "ACTION6:31,23",
+       "i": 7,
+       "latency_s": 17.86,
+       "leak_scan": "clean",
+       "levels_completed": 2,
+       "parse": "ok",
+       "staged": [
+        "model.py:bc6f9d27e7b3",
+        "observation.txt:6c776b0f338a",
+        "transitions.jsonl:e3b0c44298fc"
+       ],
+       "state": "NOT_FINISHED"
+      },
+      {
+       "action": "ACTION6:45,58",
+       "i": 8,
+       "latency_s": 20.06,
+       "leak_scan": "clean",
+       "levels_completed": 2,
+       "parse": "ok",
+       "staged": [
+        "model.py:bc6f9d27e7b3",
+        "observation.txt:4c13e643432d",
+        "transitions.jsonl:e3b0c44298fc"
+       ],
+       "state": "NOT_FINISHED"
+      },
+      {
+       "action": "ACTION6:37,35",
+       "i": 9,
+       "latency_s": 18.02,
+       "leak_scan": "clean",
+       "levels_completed": 2,
+       "parse": "ok",
+       "staged": [
+        "model.py:bc6f9d27e7b3",
+        "observation.txt:c13a0fe24abf",
+        "transitions.jsonl:e3b0c44298fc"
+       ],
+       "state": "NOT_FINISHED"
+      },
+      {
+       "action": "ACTION6:37,58",
+       "i": 10,
+       "latency_s": 17.0,
+       "leak_scan": "clean",
+       "levels_completed": 2,
+       "parse": "ok",
+       "staged": [
+        "model.py:bc6f9d27e7b3",
+        "observation.txt:f0505f9a1e48",
+        "transitions.jsonl:e3b0c44298fc"
+       ],
+       "state": "NOT_FINISHED"
+      },
+      {
+       "action": "ACTION6:43,35",
+       "i": 11,
+       "latency_s": 17.74,
+       "leak_scan": "clean",
+       "levels_completed": 2,
+       "parse": "ok",
+       "staged": [
+        "model.py:bc6f9d27e7b3",
+        "observation.txt:596f3d08a40a",
+        "transitions.jsonl:e3b0c44298fc"
+       ],
+       "state": "NOT_FINISHED"
+      },
+      {
+       "action": "ACTION6:10,58",
+       "i": 12,
+       "latency_s": 11.38,
+       "leak_scan": "clean",
+       "levels_completed": 2,
+       "parse": "ok",
+       "staged": [
+        "model.py:bc6f9d27e7b3",
+        "observation.txt:f8810ad5faa3",
+        "transitions.jsonl:e3b0c44298fc"
+       ],
+       "state": "NOT_FINISHED"
+      },
+      {
+       "action": "ACTION6:45,23",
+       "i": 13,
+       "latency_s": 11.72,
+       "leak_scan": "clean",
+       "levels_completed": 2,
+       "parse": "ok",
+       "staged": [
+        "model.py:bc6f9d27e7b3",
+        "observation.txt:83859fb088c2",
+        "transitions.jsonl:e3b0c44298fc"
+       ],
+       "state": "NOT_FINISHED"
+      },
+      {
+       "action": "ACTION5",
+       "i": 14,
+       "latency_s": 16.36,
+       "leak_scan": "clean",
+       "levels_completed": 3,
+       "parse": "ok",
+       "staged": [
+        "model.py:bc6f9d27e7b3",
+        "observation.txt:c6f612e5aa04",
+        "transitions.jsonl:e3b0c44298fc"
+       ],
+       "state": "NOT_FINISHED"
+      }
+     ]
+    },
+    "3": {
+     "actions_used": 15,
+     "auto_resets": 0,
+     "codex_calls": 15,
+     "leak_hits": 0,
+     "level": 3,
+     "parse_fallbacks": 0,
+     "parse_retries": 0,
+     "status": "completed",
+     "steps": [
+      {
+       "action": "ACTION6:10,58",
+       "i": 0,
+       "latency_s": 13.91,
+       "leak_scan": "clean",
+       "levels_completed": 3,
+       "parse": "ok",
+       "staged": [
+        "model.py:bc6f9d27e7b3",
+        "observation.txt:89760e358769",
+        "transitions.jsonl:e3b0c44298fc"
+       ],
+       "state": "NOT_FINISHED"
+      },
+      {
+       "action": "ACTION6:19,22",
+       "i": 1,
+       "latency_s": 26.43,
+       "leak_scan": "clean",
+       "levels_completed": 3,
+       "parse": "ok",
+       "staged": [
+        "model.py:bc6f9d27e7b3",
+        "observation.txt:00e8c8a9324c",
+        "transitions.jsonl:e3b0c44298fc"
+       ],
+       "state": "NOT_FINISHED"
+      },
+      {
+       "action": "ACTION6:32,58",
+       "i": 2,
+       "latency_s": 18.01,
+       "leak_scan": "clean",
+       "levels_completed": 3,
+       "parse": "ok",
+       "staged": [
+        "model.py:bc6f9d27e7b3",
+        "observation.txt:79bb8d03dd6a",
+        "transitions.jsonl:e3b0c44298fc"
+       ],
+       "state": "NOT_FINISHED"
+      },
+      {
+       "action": "ACTION6:27,22",
+       "i": 3,
+       "latency_s": 15.1,
+       "leak_scan": "clean",
+       "levels_completed": 3,
+       "parse": "ok",
+       "staged": [
+        "model.py:bc6f9d27e7b3",
+        "observation.txt:0f701b0573eb",
+        "transitions.jsonl:e3b0c44298fc"
+       ],
+       "state": "NOT_FINISHED"
+      },
+      {
+       "action": "ACTION6:52,58",
+       "i": 4,
+       "latency_s": 15.29,
+       "leak_scan": "clean",
+       "levels_completed": 3,
+       "parse": "ok",
+       "staged": [
+        "model.py:bc6f9d27e7b3",
+        "observation.txt:a211083371fc",
+        "transitions.jsonl:e3b0c44298fc"
+       ],
+       "state": "NOT_FINISHED"
+      },
+      {
+       "action": "ACTION6:31,22",
+       "i": 5,
+       "latency_s": 14.35,
+       "leak_scan": "clean",
+       "levels_completed": 3,
+       "parse": "ok",
+       "staged": [
+        "model.py:bc6f9d27e7b3",
+        "observation.txt:735ac8af171f",
+        "transitions.jsonl:e3b0c44298fc"
+       ],
+       "state": "NOT_FINISHED"
+      },
+      {
+       "action": "ACTION6:44,58",
+       "i": 6,
+       "latency_s": 12.55,
+       "leak_scan": "clean",
+       "levels_completed": 3,
+       "parse": "ok",
+       "staged": [
+        "model.py:bc6f9d27e7b3",
+        "observation.txt:14cda614cdb3",
+        "transitions.jsonl:e3b0c44298fc"
+       ],
+       "state": "NOT_FINISHED"
+      },
+      {
+       "action": "ACTION6:32,36",
+       "i": 7,
+       "latency_s": 13.29,
+       "leak_scan": "clean",
+       "levels_completed": 3,
+       "parse": "ok",
+       "staged": [
+        "model.py:bc6f9d27e7b3",
+        "observation.txt:4a77da9d605d",
+        "transitions.jsonl:e3b0c44298fc"
+       ],
+       "state": "NOT_FINISHED"
+      },
+      {
+       "action": "ACTION6:17,58",
+       "i": 8,
+       "latency_s": 14.13,
+       "leak_scan": "clean",
+       "levels_completed": 3,
+       "parse": "ok",
+       "staged": [
+        "model.py:bc6f9d27e7b3",
+        "observation.txt:d1ca461abf61",
+        "transitions.jsonl:e3b0c44298fc"
+       ],
+       "state": "NOT_FINISHED"
+      },
+      {
+       "action": "ACTION6:37,36",
+       "i": 9,
+       "latency_s": 23.04,
+       "leak_scan": "clean",
+       "levels_completed": 3,
+       "parse": "ok",
+       "staged": [
+        "model.py:bc6f9d27e7b3",
+        "observation.txt:53714fdb0336",
+        "transitions.jsonl:e3b0c44298fc"
+       ],
+       "state": "NOT_FINISHED"
+      },
+      {
+       "action": "ACTION6:24,58",
+       "i": 10,
+       "latency_s": 14.88,
+       "leak_scan": "clean",
+       "levels_completed": 3,
+       "parse": "ok",
+       "staged": [
+        "model.py:bc6f9d27e7b3",
+        "observation.txt:4104c26a47d6",
+        "transitions.jsonl:e3b0c44298fc"
+       ],
+       "state": "NOT_FINISHED"
+      },
+      {
+       "action": "ACTION6:37,22",
+       "i": 11,
+       "latency_s": 18.84,
+       "leak_scan": "clean",
+       "levels_completed": 3,
+       "parse": "ok",
+       "staged": [
+        "model.py:bc6f9d27e7b3",
+        "observation.txt:1044daa96aaa",
+        "transitions.jsonl:e3b0c44298fc"
+       ],
+       "state": "NOT_FINISHED"
+      },
+      {
+       "action": "ACTION6:38,58",
+       "i": 12,
+       "latency_s": 12.29,
+       "leak_scan": "clean",
+       "levels_completed": 3,
+       "parse": "ok",
+       "staged": [
+        "model.py:bc6f9d27e7b3",
+        "observation.txt:7c217efbb9f9",
+        "transitions.jsonl:e3b0c44298fc"
+       ],
+       "state": "NOT_FINISHED"
+      },
+      {
+       "action": "ACTION6:42,22",
+       "i": 13,
+       "latency_s": 11.3,
+       "leak_scan": "clean",
+       "levels_completed": 3,
+       "parse": "ok",
+       "staged": [
+        "model.py:bc6f9d27e7b3",
+        "observation.txt:80d4bebfbb93",
+        "transitions.jsonl:e3b0c44298fc"
+       ],
+       "state": "NOT_FINISHED"
+      },
+      {
+       "action": "ACTION5",
+       "i": 14,
+       "latency_s": 12.26,
+       "leak_scan": "clean",
+       "levels_completed": 4,
+       "parse": "ok",
+       "staged": [
+        "model.py:bc6f9d27e7b3",
+        "observation.txt:9bdeead5d74e",
+        "transitions.jsonl:e3b0c44298fc"
+       ],
+       "state": "NOT_FINISHED"
+      }
+     ]
+    },
+    "4": {
+     "codex_calls": 0,
+     "level": 4,
+     "status": "incomplete_time_budget",
+     "steps": []
+    },
+    "5": {
+     "codex_calls": 0,
+     "level": 5,
+     "status": "incomplete_time_budget",
+     "steps": []
+    },
+    "6": {
+     "codex_calls": 0,
+     "level": 6,
+     "status": "incomplete_time_budget",
+     "steps": []
+    },
+    "7": {
+     "codex_calls": 0,
+     "level": 7,
+     "status": "incomplete_time_budget",
+     "steps": []
+    }
+   },
+   "needs_empty_transitions": true,
+   "redactions": 1,
+   "replay_verified": true,
+   "run": "golden/runs/codex/sb26/20260714_154031_codex_codex plan-default",
+   "staged_model_lines": 396,
+   "staged_model_sha256": "bc6f9d27e7b31c5f65b0f516ceecffa83385353098eee1a2bac6dec642b24b4b",
+   "twin_actions_per_level": {
+    "0": 9,
+    "1": 28,
+    "2": 15,
+    "3": 15,
+    "4": 17,
+    "5": 19,
+    "6": 17,
+    "7": 17
+   }
+  }
+ },
+ "goal_stub": "def goal_reached(grid):\n    # ABLATED: the learned goal predicate is withheld in this condition.\n    return False\n",
+ "observation_template": "step {step} of {cap} in this level\n\ngrid {h}x{w}, one row per line, row y=0 first, each cell one hex digit (color id 0-f):\n{grid}\n\navailable actions: {actions}\nACTION6 needs a click target: ACTION6:x,y with x the column (0-{xmax}) and y the row (0-{ymax}).\n",
+ "prompt_template": "You are playing an unknown grid game. The file model.py is your current learned world model of its dynamics (its goal predicate is unknown). observation.txt holds the current 64x64 grid (one row per line, cells as color digits/letters) and the available actions. Choose the single next action most likely to make progress toward completing the level. Reply with EXACTLY one action string, nothing else: one of the listed actions, e.g. ACTION1 or ACTION6:x,y.",
+ "retry_suffix": "\n\nYour previous reply did not contain a valid action string. Reply with EXACTLY one action string and nothing else.",
+ "smoke": {
+  "actions": [
+   "ACTION6:20,14",
+   "ACTION6:20,14",
+   "ACTION6:20,14"
+  ],
+  "latencies_s": [
+   20.38,
+   19.86,
+   20.6
+  ],
+  "mean_latency_s": 20.28,
+  "passed": true
+ }
+}

@@ -1,0 +1,856 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>TWIN: Playing an Unknown Game by Building Its Digital Twin at Test Time</title>
+<meta name="description" content="A coding agent lifts the same base model from 7 to 93.3 of 100 on the ARC-AGI-3 public set by writing each game as a program it validates for free before it spends a scored move." />
+<style>
+  :root{
+    --bg:#FFFFFF;
+    --bg-soft:#F6F8FC;
+    --bg-panel:#F3F7FD;
+    --ink:#1A2230;
+    --gray:#4A5568;
+    --gray-soft:#6B7688;
+    --accent:#3E7DE8;
+    --accent-ink:#1F52A8;
+    --accent-soft:#EAF1FD;
+    --accent-line:#CFE0FA;
+    --border:#E8EDF2;
+    --muted:#9AA7B8;
+    --mono:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;
+    --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    --maxw:720px;
+    --wide:1060px;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--ink);
+    font-family:var(--sans);
+    font-size:18px;
+    line-height:1.65;
+    letter-spacing:-0.003em;
+    -webkit-font-smoothing:antialiased;
+    text-rendering:optimizeLegibility;
+    overflow-x:hidden;
+  }
+  ::selection{background:var(--accent-soft);color:var(--accent-ink)}
+
+  /* progress bar */
+  #progress{position:fixed;top:0;left:0;height:2px;width:0;background:var(--accent);z-index:60;transition:width .08s linear}
+
+  /* left rail */
+  #rail{position:fixed;left:24px;top:50%;transform:translateY(-50%);z-index:40;display:none}
+  #rail ol{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:11px}
+  #rail a{display:flex;align-items:center;gap:10px;font-family:var(--mono);font-size:10.5px;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);text-decoration:none;transition:color .2s}
+  #rail a .dot{width:6px;height:6px;border-radius:50%;background:var(--border);transition:all .2s}
+  #rail a:hover{color:var(--gray)}
+  #rail a.active{color:var(--accent-ink)}
+  #rail a.active .dot{background:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+  @media(min-width:1240px){#rail{display:block}}
+
+  /* layout */
+  .wrap{width:100%;max-width:var(--maxw);margin:0 auto;padding:0 24px}
+  .breakout{width:100%;max-width:var(--wide);margin:0 auto;padding:0 24px}
+  section{padding:0}
+  .rule{height:1px;background:var(--border);border:0;margin:0}
+
+  /* kicker + eyebrow */
+  .kicker{font-family:var(--mono);font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);font-weight:600}
+  .eyebrow{font-family:var(--mono);font-size:11.5px;letter-spacing:.15em;text-transform:uppercase;color:var(--gray-soft);display:flex;align-items:center;gap:12px}
+  .eyebrow .num{color:var(--accent);font-weight:600}
+  .eyebrow::after{content:"";flex:1;height:1px;background:var(--border)}
+
+  h1{font-size:clamp(30px,5.4vw,46px);line-height:1.08;letter-spacing:-0.02em;font-weight:700;margin:0;text-wrap:balance}
+  h2{font-size:clamp(24px,3.6vw,31px);line-height:1.14;letter-spacing:-0.018em;font-weight:700;margin:0;text-wrap:balance}
+  h3{font-size:19px;line-height:1.3;letter-spacing:-0.01em;font-weight:650;margin:0}
+  p{margin:0}
+  .lede{font-size:clamp(19px,2.4vw,22px);line-height:1.5;color:var(--gray);letter-spacing:-0.008em}
+  a{color:var(--accent-ink);text-decoration:none;border-bottom:1px solid var(--accent-line)}
+  a:hover{border-bottom-color:var(--accent)}
+  strong{font-weight:650;color:var(--ink)}
+  .flow > * + *{margin-top:22px}
+  .flow p{color:var(--gray)}
+  .flow p strong{color:var(--ink)}
+
+  /* HERO */
+  #hero{padding:72px 0 24px}
+  .hero-grid{display:grid;grid-template-columns:1fr;gap:34px}
+  .hero-claim{font-size:clamp(20px,2.6vw,23px);line-height:1.45;color:var(--ink);font-weight:450;letter-spacing:-0.01em}
+  .hero-claim b{font-weight:680}
+  .byline{display:flex;flex-wrap:wrap;align-items:center;gap:14px;font-family:var(--mono);font-size:12px;letter-spacing:.04em;color:var(--gray-soft);text-transform:uppercase}
+  .byline .who{color:var(--ink);font-weight:600;letter-spacing:.06em}
+  .byline .sep{width:4px;height:4px;border-radius:50%;background:var(--muted)}
+
+  .bignum{display:flex;align-items:baseline;gap:16px;flex-wrap:wrap;font-variant-numeric:tabular-nums}
+  .bignum .a{font-size:clamp(44px,9vw,76px);font-weight:750;letter-spacing:-0.03em;line-height:1;color:var(--muted)}
+  .bignum .arrow{font-size:clamp(34px,7vw,58px);color:var(--accent);line-height:1}
+  .bignum .b{font-size:clamp(52px,11vw,92px);font-weight:800;letter-spacing:-0.035em;line-height:1;color:var(--accent)}
+  .bignum .unit{font-family:var(--mono);font-size:13px;letter-spacing:.06em;color:var(--gray-soft);text-transform:uppercase;align-self:flex-end;padding-bottom:10px}
+
+  .statrow{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border:1px solid var(--border);border-radius:12px;overflow:hidden;margin-top:6px}
+  .statrow .cell{padding:18px 20px;border-right:1px solid var(--border)}
+  .statrow .cell:last-child{border-right:0}
+  .statrow .v{font-size:26px;font-weight:720;letter-spacing:-0.02em;font-variant-numeric:tabular-nums}
+  .statrow .k{font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--gray-soft);margin-top:4px}
+
+  figure{margin:0}
+  .frame{border:1px solid var(--border);border-radius:14px;overflow:hidden;background:var(--bg-soft)}
+  .frame img{display:block;width:100%;height:auto}
+  .gif-card{position:relative;background:#0e1420}
+  .gif-card img{display:block;width:100%;height:auto;image-rendering:pixelated}
+  .cap{font-family:var(--mono);font-size:12.5px;line-height:1.55;color:var(--gray-soft);margin-top:12px;letter-spacing:.01em}
+  .cap .fnum{color:var(--accent);font-weight:600;letter-spacing:.08em;text-transform:uppercase}
+
+  /* section spacing */
+  .sec{padding:64px 0}
+  .sec-head{display:flex;flex-direction:column;gap:16px;margin-bottom:30px}
+
+  /* landscape + charts */
+  .chart-wrap{border:1px solid var(--border);border-radius:16px;padding:26px 22px 18px;background:var(--bg)}
+  .chart-wrap svg{display:block;width:100%;height:auto}
+  .legend{display:flex;flex-wrap:wrap;gap:20px;margin-top:6px;padding:0 4px}
+  .legend .item{display:flex;align-items:center;gap:8px;font-family:var(--mono);font-size:11px;letter-spacing:.04em;color:var(--gray);text-transform:uppercase}
+  .legend .sw{width:12px;height:12px;border-radius:3px}
+
+  /* tooltip */
+  #tt{position:fixed;z-index:70;pointer-events:none;opacity:0;transform:translateY(4px);transition:opacity .12s;background:var(--ink);color:#fff;border-radius:10px;padding:11px 13px;font-size:12.5px;line-height:1.5;box-shadow:0 8px 28px rgba(16,24,40,.24);max-width:250px}
+  #tt .ttg{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#9fc0f5;margin-bottom:5px}
+  #tt .ttrow{display:flex;justify-content:space-between;gap:18px;font-variant-numeric:tabular-nums}
+  #tt .ttrow span:first-child{color:#b9c2d0}
+  #tt b{color:#fff}
+
+  /* step cards */
+  .steps{display:grid;grid-template-columns:1fr;gap:14px}
+  .step{border:1px solid var(--border);border-radius:14px;padding:22px 22px;background:var(--bg);position:relative;transition:border-color .2s,box-shadow .2s}
+  .step:hover{border-color:var(--accent-line);box-shadow:0 6px 22px rgba(62,125,232,.07)}
+  .step .sn{font-family:var(--mono);font-size:11px;letter-spacing:.1em;color:var(--accent);font-weight:600}
+  .step h3{margin:9px 0 7px}
+  .step p{color:var(--gray);font-size:16px;line-height:1.55}
+  .step .tag{display:inline-block;margin-top:11px;font-family:var(--mono);font-size:10.5px;letter-spacing:.05em;text-transform:uppercase;color:var(--accent-ink);background:var(--accent-soft);border-radius:6px;padding:3px 8px}
+  @media(min-width:680px){.steps{grid-template-columns:1fr 1fr}.step.wide-step{grid-column:1 / -1}}
+
+  /* code panel */
+  .code{border:1px solid var(--border);border-radius:14px;overflow:hidden;background:#0F1622}
+  .code .bar{display:flex;align-items:center;gap:8px;padding:11px 16px;background:#141c2b;border-bottom:1px solid #202a3d}
+  .code .bar .fn{font-family:var(--mono);font-size:11px;letter-spacing:.06em;color:#8ea3c6;text-transform:uppercase}
+  .code .bar .dots{display:flex;gap:6px}
+  .code .bar .dots i{width:9px;height:9px;border-radius:50%;background:#2a3550;display:block}
+  .code pre{margin:0;padding:18px 18px;overflow-x:auto;font-family:var(--mono);font-size:13px;line-height:1.62;color:#d6def0}
+  .code .c{color:#6f86ad}
+  .code .k{color:#7db0ff}
+  .code .s{color:#8fd6a8}
+  .code .f{color:#e5c98a}
+
+  /* trace panel */
+  .trace{border:1px solid var(--border);border-left:3px solid var(--accent);border-radius:12px;background:var(--bg-panel);padding:22px 24px}
+  .trace .th{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--accent-ink);font-weight:600;margin-bottom:14px;display:flex;align-items:center;gap:10px}
+  .tsteps{display:flex;flex-direction:column;gap:0;position:relative}
+  .tstep{display:grid;grid-template-columns:22px 1fr;gap:14px;padding-bottom:16px}
+  .tstep:last-child{padding-bottom:0}
+  .tstep .rail{display:flex;flex-direction:column;align-items:center}
+  .tstep .rail .node{width:11px;height:11px;border-radius:50%;background:var(--accent);margin-top:5px;flex:0 0 auto}
+  .tstep .rail .line{width:2px;flex:1;background:var(--accent-line);margin-top:4px}
+  .tstep:last-child .rail .line{display:none}
+  .tstep .body h4{margin:0;font-size:15px;font-weight:650}
+  .tstep .body p{margin:4px 0 0;font-size:14.5px;color:var(--gray);line-height:1.5}
+
+  /* pull quote */
+  .quote{border-left:3px solid var(--accent);padding:4px 0 4px 22px;margin:0}
+  .quote p{font-size:19px;line-height:1.5;color:var(--ink);font-weight:420;letter-spacing:-0.008em}
+  .quote .src{font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--gray-soft);margin-top:10px}
+
+  /* callout */
+  .callout{background:var(--accent-soft);border:1px solid var(--accent-line);border-radius:14px;padding:22px 24px}
+  .callout .t{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--accent-ink);font-weight:600;margin-bottom:8px}
+  .callout p{color:var(--accent-ink);font-size:16.5px;line-height:1.55}
+
+  /* case study */
+  .case{display:grid;grid-template-columns:1fr;gap:26px;align-items:start}
+  @media(min-width:820px){.case{grid-template-columns:minmax(0,1fr) 300px}.case.rev{grid-template-columns:300px minmax(0,1fr)}.case.rev .case-media{order:-1}}
+  .case-media{position:sticky;top:24px}
+  .caseflow > * + *{margin-top:16px}
+  .caseflow p{color:var(--gray);font-size:16.5px}
+  .hyp{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+  .hyp li{display:flex;align-items:flex-start;gap:11px;font-size:15px;line-height:1.45;color:var(--gray)}
+  .hyp li .st{font-family:var(--mono);font-size:10px;letter-spacing:.05em;text-transform:uppercase;padding:3px 7px;border-radius:5px;flex:0 0 auto;margin-top:2px}
+  .hyp li .st.fail{background:#FBECEC;color:#B4453C}
+  .hyp li .st.win{background:var(--accent-soft);color:var(--accent-ink)}
+
+  /* mini metric tiles */
+  .tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px}
+  .tile{border:1px solid var(--border);border-radius:12px;padding:16px 16px;background:var(--bg-soft)}
+  .tile .v{font-size:23px;font-weight:720;letter-spacing:-0.02em;font-variant-numeric:tabular-nums}
+  .tile .v.accent{color:var(--accent)}
+  .tile .k{font-family:var(--mono);font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--gray-soft);margin-top:5px;line-height:1.4}
+
+  /* residual table */
+  .tblwrap{overflow-x:auto;border:1px solid var(--border);border-radius:14px}
+  table{border-collapse:collapse;width:100%;min-width:520px;font-size:15px}
+  th,td{text-align:right;padding:13px 16px;border-bottom:1px solid var(--border);font-variant-numeric:tabular-nums}
+  th:first-child,td:first-child{text-align:left}
+  thead th{font-family:var(--mono);font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--gray-soft);font-weight:600;background:var(--bg-soft)}
+  tbody tr:last-child td{border-bottom:0}
+  td .g{font-family:var(--mono);font-weight:600;color:var(--ink)}
+  .badge{display:inline-block;font-family:var(--mono);font-size:10px;letter-spacing:.04em;text-transform:uppercase;padding:2px 7px;border-radius:5px}
+  .badge.lost{background:#FBECEC;color:#B4453C}
+  .badge.win{background:var(--accent-soft);color:var(--accent-ink)}
+
+  /* verify box */
+  .verify{border:1px solid var(--border);border-radius:16px;overflow:hidden}
+  .verify .top{background:var(--bg-panel);padding:20px 24px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+  .verify .top .lab{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--accent-ink);font-weight:600}
+  .verify .top .pill{font-family:var(--mono);font-size:10.5px;letter-spacing:.05em;text-transform:uppercase;padding:4px 10px;border-radius:20px;background:var(--accent-soft);color:var(--accent-ink);border:1px solid var(--accent-line)}
+  .verify ul{list-style:none;margin:0;padding:8px 24px 20px}
+  .verify li{display:grid;grid-template-columns:20px 1fr;gap:12px;padding:12px 0;border-bottom:1px solid var(--border);font-size:15.5px;color:var(--gray);line-height:1.5}
+  .verify li:last-child{border-bottom:0}
+  .verify li .ck{color:var(--accent);font-weight:700;line-height:1.4}
+  .verify li b{color:var(--ink)}
+
+  /* cite */
+  .cite{background:#0F1622;border-radius:14px;overflow:hidden}
+  .cite .bar{display:flex;justify-content:space-between;align-items:center;padding:12px 18px;border-bottom:1px solid #202a3d}
+  .cite .bar span{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#8ea3c6}
+  .cite pre{margin:0;padding:18px;overflow-x:auto;font-family:var(--mono);font-size:13px;line-height:1.65;color:#d6def0}
+  .cite .k{color:#7db0ff}
+  .cite .s{color:#8fd6a8}
+
+  footer{padding:48px 0 64px;color:var(--gray-soft);font-family:var(--mono);font-size:12px;letter-spacing:.03em}
+  footer .fl{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center}
+
+  /* reveal */
+  .rev{opacity:0;transform:translateY(14px);transition:opacity .6s cubic-bezier(.2,.7,.2,1),transform .6s cubic-bezier(.2,.7,.2,1)}
+  .rev.in{opacity:1;transform:none}
+  @media(prefers-reduced-motion:reduce){
+    .rev{opacity:1;transform:none;transition:none}
+    #progress{transition:none}
+  }
+  :focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:3px}
+</style>
+</head>
+<body>
+<div id="progress" aria-hidden="true"></div>
+
+<nav id="rail" aria-label="Section navigation">
+  <ol>
+    <li><a href="#arc"><span class="dot"></span>The game</a></li>
+    <li><a href="#landscape"><span class="dot"></span>Landscape</a></li>
+    <li><a href="#loop"><span class="dot"></span>The loop</a></li>
+    <li><a href="#numbers"><span class="dot"></span>The numbers</a></li>
+    <li><a href="#cases"><span class="dot"></span>Case studies</a></li>
+    <li><a href="#residual"><span class="dot"></span>The residual</a></li>
+    <li><a href="#verify"><span class="dot"></span>Verification</a></li>
+    <li><a href="#cite"><span class="dot"></span>Cite</a></li>
+  </ol>
+</nav>
+
+<div id="tt" role="tooltip" aria-hidden="true"></div>
+
+<!-- ============ HERO ============ -->
+<header id="hero" class="wrap">
+  <div class="hero-grid">
+    <div class="flow" style="--flow:1">
+      <div class="kicker">Test-time World-model Inference</div>
+      <h1>TWIN: Playing an Unknown Game by Building Its Digital Twin at Test Time</h1>
+      <p class="hero-claim">A coding agent lifts the same base model from <b>7 to 93.3 of 100</b> on the ARC-AGI-3 public set, self-reported, by writing each game as a Python program it validates for free before it spends a single scored move.</p>
+      <div class="byline">
+        <span class="who">Anonymous authors</span>
+        <span class="sep" aria-hidden="true"></span>
+        <span>Jul 2026</span>
+        <span class="sep" aria-hidden="true"></span>
+        <span>Self-reported result</span>
+      </div>
+    </div>
+
+    <div class="bignum rev">
+      <span class="a">7</span>
+      <span class="arrow" aria-hidden="true">&rarr;</span>
+      <span class="b">93.3</span>
+      <span class="unit">ARC score, same base model</span>
+    </div>
+
+    <div class="statrow rev">
+      <div class="cell"><div class="v">23 <span style="color:var(--muted);font-weight:500">/ 25</span></div><div class="k">games cleared</div></div>
+      <div class="cell"><div class="v">179 <span style="color:var(--muted);font-weight:500">/ 183</span></div><div class="k">levels cleared</div></div>
+      <div class="cell"><div class="v">0.61&times;</div><div class="k">mean actions vs human</div></div>
+    </div>
+
+    <figure class="rev">
+      <div class="frame gif-card">
+        <img src="assets/m0r0.gif" alt="TWIN clearing the ARC-AGI-3 game m0r0 on a 64 by 64 grid" loading="lazy" />
+      </div>
+      <figcaption class="cap"><span class="fnum">Live</span> &nbsp;TWIN clearing m0r0. The 64 by 64 board, the controls, and the win condition are all hidden at the start. TWIN finishes in 236 scored actions against a 1,107-action human reference, 4.7x fewer moves.</figcaption>
+    </figure>
+  </div>
+</header>
+
+<div class="wrap" style="margin-top:44px"><hr class="rule" /></div>
+
+<!-- ============ ARC ============ -->
+<section id="arc" class="sec">
+  <div class="wrap sec-head rev">
+    <div class="eyebrow"><span class="num">01</span> The benchmark</div>
+    <h2>Games that do not tell you the rules</h2>
+  </div>
+  <div class="wrap flow rev">
+    <p>Every game in <strong>ARC-AGI-3</strong> hands the agent a <strong>64 by 64</strong> grid of colored cells and nothing else. The controls are hidden: no manual says which of the six actions moves, clicks, or does nothing. The objective is hidden: no text says what winning looks like. A level ends the instant the board reaches some unknown target state, and only then does the environment reveal, with one bit, that the last arrangement was correct.</p>
+    <p>Two things are concealed at once, and they are learned in opposite ways. The <strong>dynamics</strong>, the function that maps a board and an action to the next board, leave a footprint on every move: each interaction is a labeled example. The <strong>goal</strong> leaves none. It shows itself exactly once per level, at the boundary, and a hard level may withhold that single signal for hundreds of moves. This is a sparse-reward problem wearing a puzzle costume.</p>
+    <p>The public set is <strong>25 games across 183 levels</strong>. Scoring is the official action-efficiency metric: a level counts only if you complete it, and completion is scaled by how economical you were, the squared ratio of the human reference move count to the agent's, capped near parity and weighted by level depth. Waste a hundred moves feeling around and the score falls even though the level is cleared.</p>
+    <p>Frontier models sat down to play these directly, one action at a time, and reached only <strong>7 of 100</strong>. The board is legible to them, and the moves are legal, but the model burns its move budget probing an environment it has no memory of and no model of. It never gets to reuse what a move taught it. That gap, between reading a grid and modeling a grid, is the whole opening.</p>
+  </div>
+</section>
+
+<!-- ============ LANDSCAPE ============ -->
+<section id="landscape" class="sec" style="background:var(--bg-soft)">
+  <div class="breakout sec-head rev">
+    <div class="eyebrow"><span class="num">02</span> Where the systems land</div>
+    <h2>One base model, five ways of using it</h2>
+    <p class="lede" style="max-width:620px">The same OpenAI Codex model spans nearly the entire scale depending on the scaffold around it. Direct play scores 7. Wrapped in the TWIN method, it scores 93.3.</p>
+  </div>
+  <div class="breakout rev">
+    <div class="chart-wrap">
+      <svg id="landscape-svg" viewBox="0 0 960 250" role="img" aria-label="Score landscape from 0 to 100: direct play 7, ablation 61.1, EWM 63.8, OPINE-World 78.4, TWIN 93.3"></svg>
+    </div>
+    <div class="legend">
+      <div class="item"><span class="sw" style="background:var(--accent)"></span>This work, self-reported</div>
+      <div class="item"><span class="sw" style="background:var(--muted)"></span>Reference systems, as reported by their authors</div>
+    </div>
+    <p class="cap"><span class="fnum">Fig. 1</span> &nbsp;Mean ARC score on the 25-game public set. Direct play (7) and the harness ablation (61.1) share TWIN's exact base model. EWM (63.8, 14 of 25 games won) and OPINE-World (78.4, 20 of 25 won) are separate systems reported by their own authors. TWIN's 93.3 is self-reported and integrity-audited, not verified by the ARC Prize.</p>
+  </div>
+</section>
+
+<!-- ============ LOOP ============ -->
+<section id="loop" class="sec">
+  <div class="wrap sec-head rev">
+    <div class="eyebrow"><span class="num">03</span> The method</div>
+    <h2>The twin loop</h2>
+    <p class="lede">TWIN never treats a scored action as its unit of learning. It treats a <em>program</em> as the unit of learning, and spends scored moves only to execute a plan that already checks out inside that program.</p>
+  </div>
+
+  <div class="breakout rev">
+    <div class="steps">
+      <div class="step">
+        <div class="sn">Step 01</div>
+        <h3>Observe</h3>
+        <p>Read the current board. Append the triple (previous grid, action, next grid) to an append-only transition log. Every move, scored or free, adds one labeled example of the game's physics.</p>
+      </div>
+      <div class="step">
+        <div class="sn">Step 02</div>
+        <h3>Deliberate</h3>
+        <p>A coding agent writes the game as an executable program, model.py, with a step function for the dynamics and a goal_reached predicate for the win condition. Then it replays that program against every logged transition. Zero mismatches, or it rewrites.</p>
+        <span class="tag">au.validate(step) == [ ]</span>
+      </div>
+      <div class="step">
+        <div class="sn">Step 03</div>
+        <h3>Plan</h3>
+        <p>Inside the validated twin, a bounded breadth-first search looks for an imagined action sequence that drives a board into a goal_reached state. The plan is found offline, for free, at zero action cost.</p>
+      </div>
+      <div class="step">
+        <div class="sn">Step 04</div>
+        <h3>Execute</h3>
+        <p>Run the plan in the real game under a halt-on-mismatch executor. As long as reality matches the twin's prediction, keep going. The first cell that disagrees becomes a counterexample and stops the plan on the spot.</p>
+        <span class="tag">first wrong cell &rarr; counterexample</span>
+      </div>
+      <div class="step wide-step">
+        <div class="sn">Step 05</div>
+        <h3>Record, then close the loop</h3>
+        <p>A counterexample is appended to the log and the twin is rewritten to fit it, which is why the model gets sharper on exactly the cases it got wrong. Goal search treats the objective as a revisable hypothesis: when a validated twin still has nothing its planner is willing to aim at, TWIN proposes rival goal_reached predicates, drives the cheapest one with information-buying probe moves, and reads a level-up as its first and only reward example. The dynamics loop is gated and bounded. Goal search is an educated, revisable hope.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="breakout rev" style="margin-top:30px">
+    <figure>
+      <div class="frame"><img src="assets/fig_loop_v4.png" alt="The TWIN loop: observe, write the twin, validate, explore, plan, and checked execution, split into a free zone and a scored zone" loading="lazy" /></div>
+      <figcaption class="cap"><span class="fnum">Method</span> &nbsp;The full loop, drawn with real states from an ft09 run. Everything left of the scored boundary is free: write the twin, replay it against every logged transition, diagnose which wall you are on, search for a route. Only the checked executor on the right submits real moves, one at a time, and the first move that breaks its prediction halts the plan and returns as a counterexample.</figcaption>
+    </figure>
+  </div>
+
+  <div class="breakout rev" style="margin-top:34px">
+    <div class="sec-head" style="margin-bottom:20px">
+      <div class="kicker">Written by the agent, during play</div>
+      <h3 style="font-size:22px">The twin is real code, not a description</h3>
+    </div>
+    <div class="code">
+      <div class="bar"><span class="dots"><i></i><i></i><i></i></span><span class="fn">golden / runs / codex / m0r0 / memory / model.py</span></div>
+<pre><span class="c"># the movement table the agent inferred for m0r0</span>
+DIRECTIONS = {
+    <span class="s">"ACTION1"</span>: (0, -1),
+    <span class="s">"ACTION2"</span>: (0, 1),
+    <span class="s">"ACTION3"</span>: (-1, 0),
+    <span class="s">"ACTION4"</span>: (1, 0),  <span class="c"># inward for left-origin piece; sign flips on right</span>
+}
+
+<span class="k">def</span> <span class="f">step</span>(grid: Grid, action: str) -> Grid:
+    out = [row[:] <span class="k">for</span> row <span class="k">in</span> grid]
+    base_action = action.split(<span class="s">":"</span>, 1)[0]
+    direction = DIRECTIONS.get(base_action)
+    pieces, cell = piece_geometry(out)
+    piece_color = _piece_color(out)
+    <span class="k">if</span> <span class="k">not</span> pieces:
+        <span class="k">return</span> out
+
+    <span class="c"># When the pieces are gray/inactive, arrows control the selected yellow</span>
+    <span class="c"># marker globally. Markers retain the board's piece-cell stride even</span>
+    <span class="c"># though their own sprite is 2x2.</span>
+    <span class="k">if</span> piece_color == ACTIVE_PIECE <span class="k">and</span> active_points:
+        ...</pre>
+    </div>
+    <p class="cap"><span class="fnum">Listing</span> &nbsp;An unedited fragment of the model.py the agent wrote for m0r0 during the run. The full file also contains a goal_reached predicate and the observed edge cases. Written by the agent during play.</p>
+  </div>
+
+  <div class="wrap rev" style="margin-top:34px">
+    <div class="trace">
+      <div class="th"><span aria-hidden="true">&#9679;</span> Trace &middot; ft09 goal refined twice, for free</div>
+      <div class="tsteps">
+        <div class="tstep"><div class="rail"><span class="node"></span><span class="line"></span></div><div class="body"><h4>Propose</h4><p>The agent decodes the center glyph as a color code and writes its first goal_reached. It clears three levels.</p></div></div>
+        <div class="tstep"><div class="rail"><span class="node"></span><span class="line"></span></div><div class="body"><h4>Reject in simulation</h4><p>Level 3 changes the palette. A check inside the twin catches the wrong decode before any scored move. The half-built plan is never executed.</p></div></div>
+        <div class="tstep"><div class="rail"><span class="node"></span><span class="line"></span></div><div class="body"><h4>Refine, again for free</h4><p>The rule is generalized to a relative decode, verified inside the twin, then driven at its computed minimum.</p></div></div>
+        <div class="tstep"><div class="rail"><span class="node"></span></div><div class="body"><h4>Result</h4><p>6 of 6 levels cleared in <strong>80 scored actions against a 208-action human reference</strong>. Two goal revisions, zero scored moves wasted on a rejected guess.</p></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ NUMBERS ============ -->
+<section id="numbers" class="sec" style="background:var(--bg-soft)">
+  <div class="wrap sec-head rev">
+    <div class="eyebrow"><span class="num">04</span> Reading the result honestly</div>
+    <h2>What the numbers say</h2>
+  </div>
+
+  <div class="wrap flow rev">
+    <p>The metric rewards two things at once, and it is worth stating plainly so the headline is not read as more than it is. Each level contributes only if it is completed. Completion is then multiplied by an efficiency term, the square of the human reference move count over the agent's move count, clipped just above parity so that beating a human by a wide margin does not inflate the score without bound. Level contributions are weighted by depth and rolled up to a 0 to 100 scale. A cleared level solved wastefully scores well below a cleared level solved tightly.</p>
+  </div>
+
+  <div class="breakout rev" style="margin-top:30px">
+    <figure>
+      <div class="frame"><img src="assets/fig_scoremap.png" alt="Per-game score heatmap comparing TWIN, OPINE-World, and EWM across all 25 games" loading="lazy" /></div>
+      <figcaption class="cap"><span class="fnum">Fig. 2</span> &nbsp;Per-game ARC score for TWIN, OPINE-World, and EWM across all 25 public games, sorted by TWIN score. TWIN posts a perfect 100.0 on 18 games and stays above both reference systems on the long tail where the others thin out.</figcaption>
+    </figure>
+  </div>
+
+  <div class="breakout rev" style="margin-top:30px">
+    <div class="sec-head" style="margin-bottom:18px">
+      <div class="kicker">Interactive &middot; hover a bar</div>
+      <h3 style="font-size:22px">Every game, its score and its move budget</h3>
+    </div>
+    <div class="chart-wrap">
+      <svg id="games-svg" viewBox="0 0 960 360" role="img" aria-label="Per-game TWIN ARC scores for all 25 public games, from ar25 to sc25"></svg>
+    </div>
+    <p class="cap"><span class="fnum">Fig. 3</span> &nbsp;TWIN ARC score by game, tallest to shortest. Hover any bar for the move counts behind it: TWIN, the human reference, and the two rival systems. The two muted bars, sp80 and sc25, are the only unfinished games.</p>
+  </div>
+
+  <div class="breakout rev" style="margin-top:30px">
+    <figure>
+      <div class="frame"><img src="assets/fig_parity.png" alt="Bar chart of TWIN divided by human action counts per game, most below the human parity line" loading="lazy" /></div>
+      <figcaption class="cap"><span class="fnum">Fig. 4</span> &nbsp;TWIN move count divided by the human reference, per game. Bars below the dashed line mean TWIN used fewer actions than the human. The mean across the 23 wins is 0.61x, with the widest margins on m0r0 (0.21x), lp85 (0.27x), and cn04 (0.33x). Only tn36 (1.5x) and ka59 (1.6x) finish above the line.</figcaption>
+    </figure>
+  </div>
+
+  <div class="wrap flow rev" style="margin-top:34px">
+    <h3 style="font-size:22px;color:var(--ink)">Where the efficiency comes from: the prior, then the fallback</h3>
+    <p>The reason a handful of interactions is enough to model a whole game is that the coding agent is an enormous learned prior over programs. It proposes the <em>plausible</em> rule, a movement table, a wall detector, a color toggle, instead of enumerating every program consistent with the data. That prior is strong enough that TWIN's twin <strong>predicts 79.0 percent of first-seen state-action pairs exactly</strong> on the very first attempt.</p>
+    <p>The same prior writes the goal, and here it carries even more of the load. On <strong>156 of 179 cleared levels, that is 87 percent</strong>, TWIN infers the win condition zero-shot and reaches it at human-optimal efficiency, spending no scored move feeling around. The remaining 13 percent is where explicit goal search earns its keep, paying real probe moves to pin down an objective the prior missed. These are two different numbers about two different hidden functions, and they should not be merged: 79.0 percent is <em>dynamics</em>, did the twin predict the next frame; 87 percent is <em>goals</em>, did the agent go straight to the win.</p>
+  </div>
+
+  <div class="wrap rev" style="margin-top:26px">
+    <div class="callout">
+      <div class="t">The ablation</div>
+      <p>Strip the TWIN harness away and hand the identical agent a bare play loop, no twin, no free validation, no offline planning, and it scores <strong>61.1</strong> against the full method's 93.3. The base model, the prompts, and the reasoning budget are the same in both runs. The 32-point gap is the method, not the model. An unchecked good guess is still a guess.</p>
+    </div>
+  </div>
+
+  <div class="wrap rev" style="margin-top:26px">
+    <div class="tiles">
+      <div class="tile"><div class="v accent">79.0%</div><div class="k">first-seen state-action pairs predicted exactly (dynamics)</div></div>
+      <div class="tile"><div class="v accent">87%</div><div class="k">levels with the goal inferred zero-shot, 156 of 179</div></div>
+      <div class="tile"><div class="v">61.1</div><div class="k">same agent, harness removed</div></div>
+      <div class="tile"><div class="v">156 / 179</div><div class="k">levels using no more actions than the human</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CASES ============ -->
+<section id="cases" class="sec">
+  <div class="wrap sec-head rev">
+    <div class="eyebrow"><span class="num">05</span> Two case studies, real run data</div>
+    <h2>Where a wrong guess dies, and where it charges</h2>
+    <p class="lede">Goal discovery has two faces. When the twin itself falsifies a bad guess, rejection is free. When only the real game falsifies it, rejection costs the move budget.</p>
+  </div>
+
+  <!-- ft09 -->
+  <div class="breakout rev" style="margin-bottom:56px">
+    <div class="case">
+      <div class="caseflow">
+        <div class="kicker">Case A &middot; ft09 &middot; the free refinement</div>
+        <h3 style="font-size:23px;margin:10px 0 4px">The goal, refined twice, for zero scored moves</h3>
+        <p>ft09 is a click game: a framed board of macro-tiles plus a small center glyph that encodes what those tiles should become. Three independent readings of the first solved level agree on a decode rule, and the agent writes its first goal predicate.</p>
+        <div class="quote">
+          <p>"Three independent readings agree on the rule and the four-tile minimum. The centre glyph is a downscaled code (0 &rarr; outer 8, 2 &rarr; outer 9)."</p>
+          <div class="src">verbatim, ft09 agent.log</div>
+        </div>
+        <p>It clears three levels. Then level 3 keeps the visual grammar but swaps the palette, and the absolute decode is quietly wrong. A deliberate check catches it <em>inside the twin</em>, before a single completing click, and the rule is generalized to a relative one. The plan built for the wrong rule is discarded, unspent.</p>
+        <div class="quote">
+          <p>"A deliberate check caught the level-3 curriculum twist ... I have not acted on the incomplete ten-click plan."</p>
+          <div class="src">verbatim, ft09 agent.log</div>
+        </div>
+        <p>Because completing a level advances the frame, the solved board is never written to the log. Replay the final goal_reached over all 74 logged frames and it fires zero times. The predicate is only ever checked <em>inside</em> the twin, on a predicted state, before the click. That is exactly why a wrong candidate here is retired for free: the twin, not the game, does the falsifying.</p>
+        <div class="tiles" style="margin-top:8px">
+          <div class="tile"><div class="v accent">6 / 6</div><div class="k">levels cleared</div></div>
+          <div class="tile"><div class="v">80 <span style="color:var(--muted);font-weight:500">vs 208</span></div><div class="k">TWIN actions vs human reference</div></div>
+          <div class="tile"><div class="v">0</div><div class="k">scored moves on a rejected goal</div></div>
+        </div>
+      </div>
+      <div class="case-media">
+        <figure>
+          <div class="frame gif-card"><img src="assets/ft09.gif" alt="TWIN clearing the ft09 glyph-decode game" loading="lazy" /></div>
+          <figcaption class="cap"><span class="fnum">Run</span> &nbsp;ft09, cleared 6 of 6.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </div>
+
+  <!-- tn36 -->
+  <div class="breakout rev">
+    <div class="case rev">
+      <div class="caseflow">
+        <div class="kicker">Case B &middot; tn36 &middot; goal search at retail price</div>
+        <h3 style="font-size:23px;margin:10px 0 4px">When only the game falsifies the guess</h3>
+        <p>tn36 has trivial physics and a hidden win condition. Its dynamics validate within a few clicks. On one level, the scene shows two keyboards, a reference and an editable copy, and the inherited rule ("all controls black, then submit") produces no level-up. Accurate, and stuck. The agent walks a list of rivals, one at a time, each driven with cheap real moves and each falsified by the absence of a level-up:</p>
+        <ul class="hyp">
+          <li><span class="st fail">failed</span> Reference equality: copy the left keyboard exactly, then submit.</li>
+          <li><span class="st fail">failed</span> All 24 controls black, then submit.</li>
+          <li><span class="st fail">failed</span> The black-and-gray complement of the reference, then submit.</li>
+          <li><span class="st win">solved</span> Reference equality after the correct operation-card sequence.</li>
+        </ul>
+        <p>The unlock was that the untried blue-framed cards are not submit buttons: they are operations that translate and rotate a component and, critically, edit the reference itself. Once that mechanism is modeled, the cheapest plan drives the level home. tn36 ends <strong>7 of 7</strong>, because the dynamics were never the problem. But that one level cost <strong>166 scored actions against a 26-action human reference</strong>, and a later reward-code level cost 182 against 62. Those two levels are 348 of the run's 475 moves. Goal search works here, at full price.</p>
+        <div class="tiles" style="margin-top:8px">
+          <div class="tile"><div class="v accent">7 / 7</div><div class="k">levels cleared</div></div>
+          <div class="tile"><div class="v">166 <span style="color:var(--muted);font-weight:500">vs 26</span></div><div class="k">actions on the reward-code level</div></div>
+          <div class="tile"><div class="v">69.7</div><div class="k">ARC score, a below-parity win</div></div>
+        </div>
+      </div>
+      <div class="case-media">
+        <figure>
+          <div class="frame gif-card"><img src="assets/tn36.gif" alt="TWIN clearing the tn36 hidden-reward-code game" loading="lazy" /></div>
+          <figcaption class="cap"><span class="fnum">Run</span> &nbsp;tn36, cleared 7 of 7 at retail price.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ RESIDUAL ============ -->
+<section id="residual" class="sec" style="background:var(--bg-soft)">
+  <div class="wrap sec-head rev">
+    <div class="eyebrow"><span class="num">06</span> The honest tail</div>
+    <h2>The residual is concentrated, and it is on the goal</h2>
+  </div>
+  <div class="wrap flow rev">
+    <p>TWIN's guarantee lives on the dynamics side, where every move is a labeled example and the fit gate is hard. Both of the two unfinished games fail on the <em>other</em> side, the goal, and both do so with dynamics accuracy <em>above</em> the campaign's fleet average. The twin is not confused about the physics. The run simply ends before the win condition is found.</p>
+  </div>
+
+  <div class="breakout rev" style="margin-top:26px">
+    <div class="tblwrap">
+      <table>
+        <thead>
+          <tr><th>Game</th><th>Levels</th><th>Dynamics accuracy</th><th>Spill</th><th>TWIN score</th><th>OPINE-World</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><span class="g">sc25</span> <span class="badge lost">unfinished</span></td><td>3 / 6</td><td>83.7%</td><td>647</td><td>32.7</td><td>84.0</td></tr>
+          <tr><td><span class="g">sp80</span> <span class="badge lost">unfinished</span></td><td>5 / 6</td><td>92.3%</td><td>928</td><td>82.1</td><td>100.0</td></tr>
+          <tr><td><span class="g">tn36</span> <span class="badge win">won</span></td><td>7 / 7</td><td>&mdash;</td><td>0</td><td>69.7</td><td>68.4</td></tr>
+          <tr><td><span class="g">ka59</span> <span class="badge win">won</span></td><td>7 / 7</td><td>&mdash;</td><td>0</td><td>73.3</td><td>62.5</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="cap"><span class="fnum">Table 1</span> &nbsp;The concentrated residual. Spill is the count of scored moves after the last level-up, moves paid into a goal that never arrived. sc25 and sp80 both model the physics well and still stall on an unfound win condition. tn36 and ka59 are the two below-parity wins, each having paid a long goal search on one or two deep levels.</p>
+  </div>
+
+  <div class="wrap flow rev" style="margin-top:30px">
+    <p>By the end of sc25's fourth level the twin knows the completion masks, the shrink-and-grow rule, the checkpoint that restores the timer, the gate the left endpoint clears, and the finish region. What it never learns is the <em>required order</em> that constitutes a win. That is the expected failure, not a surprise: the efficiency bound covers the dynamics loop only, the goal is learned by heuristic search that lies outside the version space and carries no counterexample bound. TWIN is sound, not complete. It certifies that a twin reproduces every observed transition. It never certifies that a goal proxy is right, and on these two games the proxy runs out. Both are cleared by the concurrent OPINE-World system, which is the honest bar to beat next.</p>
+  </div>
+</section>
+
+<!-- ============ VERIFY ============ -->
+<section id="verify" class="sec">
+  <div class="wrap sec-head rev">
+    <div class="eyebrow"><span class="num">07</span> Provenance</div>
+    <h2>Verification status</h2>
+  </div>
+  <div class="wrap rev">
+    <div class="verify">
+      <div class="top">
+        <span class="lab">Self-reported</span>
+        <span class="pill">Integrity-audited</span>
+        <span class="pill">Not ARC Prize verified</span>
+      </div>
+      <ul>
+        <li><span class="ck" aria-hidden="true">&#10003;</span><div>Every banked run passes a ground-truth <b>leakage audit</b> over both the transcript and the raw agent log. A single reference to a ground-truth source invalidates the run.</div></li>
+        <li><span class="ck" aria-hidden="true">&#10003;</span><div><b>Web search is disabled</b> during play, verified at the config level, so no external walkthrough reaches the agent.</div></li>
+        <li><span class="ck" aria-hidden="true">&#10003;</span><div>The <b>harness holds no game-specific rules</b>. The same loop, prompts, and primitives run on all 25 games. Every step function and goal predicate is written by the agent at test time.</div></li>
+        <li><span class="ck" aria-hidden="true">&#10003;</span><div>The 25 games <b>postdate the model's training cutoff</b>, so the twins are inferred, not recalled.</div></li>
+        <li><span class="ck" aria-hidden="true">&#10003;</span><div>Artifacts for each run are kept in the repository: the learned model.py, the transition log, the transcript, a replay, and a trajectory GIF. The full campaign spent <b>2.58 billion tokens across 89.4 inference hours</b>.</div></li>
+        <li><span class="ck" aria-hidden="true">&#10003;</span><div>These results are <b>self-reported</b>. They are honest and audited, and they are not verified by the ARC Prize. We say so the way a schema post would.</div></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CITE ============ -->
+<section id="cite" class="sec" style="background:var(--bg-soft)">
+  <div class="wrap sec-head rev">
+    <div class="eyebrow"><span class="num">08</span> Reference</div>
+    <h2>Cite this work</h2>
+  </div>
+  <div class="wrap rev">
+    <div class="cite">
+      <div class="bar"><span>BibTeX</span><span>misc &middot; 2026</span></div>
+<pre>@misc{twin2026,
+  author       = {<span class="k">Anonymous</span>},
+  title        = {<span class="s">TWIN: Playing an Unknown Game by Building
+                  Its Digital Twin at Test Time</span>},
+  year         = {2026},
+  howpublished = {\url{https://twin-arc.vercel.app}}
+}</pre>
+    </div>
+  </div>
+</section>
+
+<div class="wrap"><hr class="rule" /></div>
+<footer class="wrap">
+  <div class="fl">
+    <span>TWIN &middot; Test-time World-model Inference</span>
+    <span>&middot;</span>
+    <span>Anonymous authors</span>
+    <span>&middot;</span>
+    <span>Jul 2026</span>
+    <span>&middot;</span>
+    <span>Self-reported on ARC-AGI-3 public, 25 games, 183 levels</span>
+  </div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+  var ACCENT="#3E7DE8", INK="#1A2230", GRAY="#4A5568", GRAYS="#6B7688",
+      MUTED="#9AA7B8", BORDER="#E8EDF2", SOFT="#EAF1FD", LINE="#CFE0FA";
+  var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion:reduce)").matches;
+
+  /* ---------- data pulled from paper/data/four_system.json ---------- */
+  var SYSTEMS=[
+    {name:"Direct play", score:7,    kind:"work", note:"same base model"},
+    {name:"Ablation",    score:61.1, kind:"work", note:"harness removed"},
+    {name:"EWM",         score:63.8, kind:"ref",  note:"14 of 25 won"},
+    {name:"OPINE-World", score:78.4, kind:"ref",  note:"20 of 25 won"},
+    {name:"TWIN",        score:93.3, kind:"twin", note:"23 of 25 won"}
+  ];
+
+  var GAMES={
+    ar25:{t:100.0,ta:254,tc:8,n:8,o:100.0,e:100.0,h:748,won:1},
+    bp35:{t:100.0,ta:529,tc:9,n:9,o:2.6,e:17.3,h:651,won:1},
+    cd82:{t:100.0,ta:93,tc:6,n:6,o:100.0,e:100.0,h:171,won:1},
+    cn04:{t:100.0,ta:261,tc:6,n:6,o:100.0,e:100.0,h:789,won:1},
+    dc22:{t:97.1,ta:1219,tc:6,n:6,o:82.6,e:36.4,h:1228,won:1},
+    ft09:{t:100.0,ta:80,tc:6,n:6,o:100.0,e:95.1,h:208,won:1},
+    g50t:{t:90.2,ta:577,tc:7,n:7,o:61.7,e:100.0,h:879,won:1},
+    ka59:{t:73.3,ta:1138,tc:7,n:7,o:62.5,e:63.0,h:730,won:1},
+    lf52:{t:100.0,ta:829,tc:10,n:10,o:4.2,e:34.9,h:1339,won:1},
+    lp85:{t:100.0,ta:104,tc:8,n:8,o:100.0,e:100.0,h:388,won:1},
+    ls20:{t:100.0,ta:515,tc:7,n:7,o:71.2,e:98.3,h:776,won:1},
+    m0r0:{t:100.0,ta:236,tc:6,n:6,o:100.0,e:71.6,h:1107,won:1},
+    r11l:{t:100.0,ta:85,tc:6,n:6,o:100.0,e:74.3,h:233,won:1},
+    re86:{t:100.0,ta:750,tc:8,n:8,o:100.0,e:26.4,h:1255,won:1},
+    s5i5:{t:100.0,ta:348,tc:8,n:8,o:27.3,e:0.7,h:638,won:1},
+    sb26:{t:100.0,ta:137,tc:8,n:8,o:89.8,e:100.0,h:213,won:1},
+    sc25:{t:32.7,ta:701,tc:3,n:6,o:84.0,e:20.1,h:350,won:0},
+    sk48:{t:87.2,ta:752,tc:8,n:8,o:21.3,e:30.2,h:1070,won:1},
+    sp80:{t:82.1,ta:1037,tc:5,n:6,o:100.0,e:5.5,h:518,won:0},
+    su15:{t:100.0,ta:129,tc:9,n:9,o:92.1,e:88.7,h:361,won:1},
+    tn36:{t:69.7,ta:475,tc:7,n:7,o:68.4,e:26.2,h:317,won:1},
+    tr87:{t:100.0,ta:162,tc:6,n:6,o:100.0,e:86.3,h:414,won:1},
+    tu93:{t:100.0,ta:236,tc:9,n:9,o:100.0,e:100.0,h:462,won:1},
+    vc33:{t:100.0,ta:243,tc:7,n:7,o:92.4,e:19.4,h:447,won:1},
+    wa30:{t:100.0,ta:724,tc:9,n:9,o:100.0,e:100.0,h:1843,won:1}
+  };
+
+  function el(tag,attrs){
+    var e=document.createElementNS("http://www.w3.org/2000/svg",tag);
+    for(var k in attrs){ e.setAttribute(k,attrs[k]); }
+    return e;
+  }
+  function txt(x,y,s,attrs){
+    var t=el("text",attrs||{}); t.setAttribute("x",x); t.setAttribute("y",y);
+    t.textContent=s; return t;
+  }
+
+  /* ---------------- LANDSCAPE (Fig 1) ---------------- */
+  function landscape(){
+    var svg=document.getElementById("landscape-svg");
+    if(!svg) return;
+    var W=960,H=250, x0=68, x1=908, axisY=176;
+    function X(v){ return x0 + (v/100)*(x1-x0); }
+
+    // baseline track
+    svg.appendChild(el("line",{x1:x0,y1:axisY,x2:x1,y2:axisY,stroke:BORDER,"stroke-width":2}));
+    // accent progress up to TWIN
+    svg.appendChild(el("line",{x1:x0,y1:axisY,x2:X(93.3),y2:axisY,stroke:LINE,"stroke-width":6,"stroke-linecap":"round"}));
+    // ticks
+    for(var v=0; v<=100; v+=20){
+      svg.appendChild(el("line",{x1:X(v),y1:axisY-5,x2:X(v),y2:axisY+5,stroke:MUTED,"stroke-width":1}));
+      svg.appendChild(txt(X(v),axisY+22,String(v),{fill:GRAYS,"font-size":"12","font-family":"ui-monospace,Menlo,monospace","text-anchor":"middle"}));
+    }
+    svg.appendChild(txt(x0,axisY+42,"MEAN ARC SCORE, 25 GAMES",{fill:MUTED,"font-size":"10.5","letter-spacing":"1.4","font-family":"ui-monospace,Menlo,monospace"}));
+
+    // label heights per system to avoid collisions
+    var layout={
+      "Direct play":{ly:96},
+      "Ablation":{ly:118},
+      "EWM":{ly:60},
+      "OPINE-World":{ly:96},
+      "TWIN":{ly:44}
+    };
+
+    SYSTEMS.forEach(function(s){
+      var x=X(s.score), L=layout[s.name], ly=L.ly;
+      var isTwin=s.kind==="twin";
+      var col=isTwin?ACCENT:(s.kind==="ref"?MUTED:GRAY);
+
+      if(isTwin){
+        // highlight band
+        svg.appendChild(el("rect",{x:x-1.5,y:ly-4,width:3,height:axisY-ly+4,fill:SOFT}));
+      }
+      // stem
+      svg.appendChild(el("line",{x1:x,y1:axisY,x2:x,y2:ly+6,stroke:isTwin?ACCENT:BORDER,"stroke-width":isTwin?2:1.5}));
+      // node
+      svg.appendChild(el("circle",{cx:x,cy:axisY,r:isTwin?7:5,fill:isTwin?ACCENT:"#fff",stroke:col,"stroke-width":2}));
+      if(isTwin) svg.appendChild(el("circle",{cx:x,cy:axisY,r:12,fill:"none",stroke:ACCENT,"stroke-width":1.2,opacity:0.35}));
+
+      var anchor = x>820?"end":(x<120?"start":"middle");
+      // score
+      svg.appendChild(txt(x, ly, s.score.toFixed(s.score%1===0?0:1), {
+        fill:isTwin?ACCENT:INK,"font-size":isTwin?"34":"22","font-weight":isTwin?"800":"720",
+        "text-anchor":anchor,"font-family":"var(--sans)","letter-spacing":"-0.5"
+      }));
+      // name
+      svg.appendChild(txt(x, ly+ (isTwin?18:16), s.name.toUpperCase(), {
+        fill:isTwin?INK:GRAY,"font-size":"11","letter-spacing":"1","font-family":"ui-monospace,Menlo,monospace","text-anchor":anchor
+      }));
+      // note
+      svg.appendChild(txt(x, ly+ (isTwin?33:30), s.note, {
+        fill:isTwin?ACCENT:MUTED,"font-size":"10.5","font-family":"ui-monospace,Menlo,monospace","text-anchor":anchor
+      }));
+    });
+  }
+
+  /* ---------------- PER-GAME (Fig 3) ---------------- */
+  function games(){
+    var svg=document.getElementById("games-svg");
+    if(!svg) return;
+    var keys=Object.keys(GAMES).sort(function(a,b){ return GAMES[b].t-GAMES[a].t; });
+    var W=960,H=360, mL=44,mR=14,mT=16,mB=64;
+    var plotW=W-mL-mR, plotH=H-mT-mB;
+    function Y(v){ return mT + plotH - (v/100)*plotH; }
+    var n=keys.length, gap=8, bw=(plotW-gap*(n-1))/n;
+
+    // gridlines
+    [0,25,50,75,100].forEach(function(v){
+      svg.appendChild(el("line",{x1:mL,y1:Y(v),x2:W-mR,y2:Y(v),stroke:BORDER,"stroke-width":1}));
+      svg.appendChild(txt(mL-10,Y(v)+4,String(v),{fill:GRAYS,"font-size":"11","font-family":"ui-monospace,Menlo,monospace","text-anchor":"end"}));
+    });
+
+    var tt=document.getElementById("tt");
+    function show(evt,g){
+      var d=GAMES[g];
+      var ratio=(d.ta/d.h).toFixed(2);
+      tt.innerHTML='<div class="ttg">'+g+' &middot; '+d.tc+' / '+d.n+' levels</div>'+
+        '<div class="ttrow"><span>TWIN score</span><b>'+d.t.toFixed(1)+'</b></div>'+
+        '<div class="ttrow"><span>TWIN actions</span><b>'+d.ta+'</b></div>'+
+        '<div class="ttrow"><span>Human reference</span><b>'+d.h+'</b></div>'+
+        '<div class="ttrow"><span>Ratio vs human</span><b>'+ratio+'x</b></div>'+
+        '<div class="ttrow"><span>OPINE-World</span><b>'+d.o.toFixed(1)+'</b></div>'+
+        '<div class="ttrow"><span>EWM</span><b>'+d.e.toFixed(1)+'</b></div>';
+      tt.style.opacity=1; tt.setAttribute("aria-hidden","false");
+      move(evt);
+    }
+    function move(evt){
+      var pad=14, tw=tt.offsetWidth, th=tt.offsetHeight;
+      var x=evt.clientX+pad, y=evt.clientY+pad;
+      if(x+tw>window.innerWidth-8) x=evt.clientX-pad-tw;
+      if(y+th>window.innerHeight-8) y=evt.clientY-pad-th;
+      tt.style.left=x+"px"; tt.style.top=y+"px";
+    }
+    function hide(){ tt.style.opacity=0; tt.setAttribute("aria-hidden","true"); }
+
+    keys.forEach(function(g,i){
+      var d=GAMES[g];
+      var x=mL + i*(bw+gap);
+      var y=Y(d.t), h=Y(0)-y;
+      var col;
+      if(!d.won) col=MUTED;
+      else if(d.t>=99.9) col=ACCENT;
+      else col="#7FA9EE";
+      var r=el("rect",{x:x,y:y,width:bw,height:Math.max(h,1),fill:col,rx:2.5,ry:2.5,tabindex:"0",role:"img","aria-label":g+" TWIN score "+d.t.toFixed(1)});
+      r.style.cursor="pointer"; r.style.transition="fill .15s,opacity .15s";
+      r.addEventListener("mouseenter",function(e){ r.setAttribute("opacity","0.82"); show(e,g); });
+      r.addEventListener("mousemove",move);
+      r.addEventListener("mouseleave",function(){ r.removeAttribute("opacity"); hide(); });
+      r.addEventListener("focus",function(){ var b=r.getBoundingClientRect(); show({clientX:b.left+b.width/2,clientY:b.top},g); });
+      r.addEventListener("blur",hide);
+      svg.appendChild(r);
+      // game label
+      var lab=txt(x+bw/2, H-mB+18, g, {fill:d.won?GRAY:MUTED,"font-size":"10","font-family":"ui-monospace,Menlo,monospace","text-anchor":"middle"});
+      lab.setAttribute("transform","rotate(-90 "+(x+bw/2)+" "+(H-mB+18)+")");
+      lab.setAttribute("x",x+bw/2); lab.setAttribute("y",H-mB+22);
+      svg.appendChild(lab);
+    });
+    // axis title
+    svg.appendChild(txt(mL, mT-2, "", {}));
+  }
+
+  landscape();
+  games();
+
+  /* ---------------- progress bar ---------------- */
+  var bar=document.getElementById("progress");
+  function onScroll(){
+    var st=window.pageYOffset||document.documentElement.scrollTop;
+    var h=document.documentElement.scrollHeight-window.innerHeight;
+    bar.style.width=(h>0?(st/h*100):0)+"%";
+  }
+  window.addEventListener("scroll",onScroll,{passive:true}); onScroll();
+
+  /* ---------------- reveal on scroll ---------------- */
+  var revs=[].slice.call(document.querySelectorAll(".rev"));
+  if(reduce || !("IntersectionObserver" in window)){
+    revs.forEach(function(n){ n.classList.add("in"); });
+  } else {
+    var io=new IntersectionObserver(function(es){
+      es.forEach(function(en){ if(en.isIntersecting){ en.target.classList.add("in"); io.unobserve(en.target); } });
+    },{rootMargin:"0px 0px -8% 0px",threshold:0.08});
+    revs.forEach(function(n){ io.observe(n); });
+  }
+
+  /* ---------------- rail active state ---------------- */
+  var links=[].slice.call(document.querySelectorAll("#rail a"));
+  var secs=links.map(function(a){ return document.querySelector(a.getAttribute("href")); });
+  if("IntersectionObserver" in window){
+    var sio=new IntersectionObserver(function(es){
+      es.forEach(function(en){
+        if(en.isIntersecting){
+          var id="#"+en.target.id;
+          links.forEach(function(a){ a.classList.toggle("active", a.getAttribute("href")===id); });
+        }
+      });
+    },{rootMargin:"-40% 0px -55% 0px",threshold:0});
+    secs.forEach(function(s){ if(s) sio.observe(s); });
+  }
+})();
+</script>
+</body>
+</html>
