@@ -1,16 +1,15 @@
 #!/bin/bash
-# Guarded TWIN launcher — the cheapest OPINE-World-inspired fix: a STALL GUARD.
+# Guarded TWIN launcher — the cheapest reliability fix: a STALL GUARD.
 #
-# OPINE-World (App A.4) never lets synthesis thrash or hang: a stall guard stops a
-# run that stops making progress. TWIN had none — sk48 froze at step 1294 for ~2h
-# with the process alive and no recovery, blocking the whole set. This wraps each
-# run in a watchdog: if state/turn.json goes STALL_S seconds without a new tick, the
-# hung process is killed and the env is retried FRESH (up to MAXATT). No change to
-# core twin. Completed web-clean runs are auto-banked to golden by the running
-# overnight banker.
+# A run that stops making progress should be stopped, not left to thrash or hang.
+# TWIN had no such guard — sk48 froze at step 1294 for ~2h with the process alive
+# and no recovery, blocking the whole set. This wraps each run in a watchdog: if
+# state/turn.json goes STALL_S seconds without a new tick, the hung process is
+# killed and the env is retried FRESH (up to MAXATT). No change to core twin.
+# Completed web-clean runs are auto-banked to golden by the running overnight
+# banker.
 #
-# Default targets = the envs where OPINE-World beat TWIN outright (they cleared, we
-# didn't): sc25, sp80, tn36.
+# Default targets = the envs TWIN did not clear: sc25, sp80, tn36.
 #
 #   scripts/run/twin_guarded.sh             # sc25 sp80 tn36
 #   scripts/run/twin_guarded.sh sk48 ka59   # any envs

@@ -150,3 +150,5 @@ paper/sm.pdf
 # local-only: site sources and post-hoc analysis corpus
 website/
 experiment/
+paper/figures/*.pdf
+paper/figures/*.py
