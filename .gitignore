@@ -152,3 +152,5 @@ website/
 experiment/
 paper/figures/*.pdf
 paper/figures/*.py
+website/.env.local
+website/.env*.local
