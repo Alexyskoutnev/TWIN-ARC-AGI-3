@@ -28,7 +28,7 @@ time, halting the moment reality disagrees with the prediction.</sub>
 <tr>
 <td width="50%" align="center">
 <img src=".github/figures/demo/sp80.gif" width="100%" alt="TWIN playing sp80"><br>
-<sub><b>sp80</b> · five of six levels fall; the last goal resists</sub>
+<sub><b>sp80</b> · the twin stays 92% exact while the agent climbs five levels</sub>
 </td>
 <td width="50%" align="center">
 <img src=".github/figures/demo/primitives_dc22.gif" width="100%" alt="Discovering primitives on dc22"><br>
