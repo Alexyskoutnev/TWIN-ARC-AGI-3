@@ -32,7 +32,7 @@ time, halting the moment reality disagrees with the prediction.</sub>
 </td>
 <td width="50%" align="center">
 <img src=".github/figures/demo/primitives_dc22.gif" width="100%" alt="Discovering primitives on dc22"><br>
-<sub><b>dc22:</b> the agent discovering what its actions do</sub>
+<sub><b>dc22</b> · 39 of 40 frames predicted exactly; validate catches the one miss</sub>
 </td>
 </tr>
 </table>
@@ -195,7 +195,7 @@ goal is the frontier.
 <tr>
 <td align="center" width="33%"><img src=".github/figures/demo/ar25.gif" width="100%"><br><sub><b>ar25</b> · 254 actions, human 748</sub></td>
 <td align="center" width="33%"><img src=".github/figures/demo/vc33.gif" width="100%"><br><sub><b>vc33</b> · 243 actions, human 447</sub></td>
-<td align="center" width="33%"><img src=".github/figures/demo/primitives_vc33.gif" width="100%"><br><sub><b>vc33</b> · probing what each action does</sub></td>
+<td align="center" width="33%"><img src=".github/figures/demo/primitives_vc33.gif" width="100%"><br><sub><b>vc33</b> · the twin's plan, probes, and imagined win beside reality</sub></td>
 </tr>
 </table>
 
