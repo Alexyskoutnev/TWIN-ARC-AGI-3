@@ -1,8 +1,6 @@
 <div align="center">
 
-# TWIN
-
-### Test-time World-model INference
+<img src=".github/figures/banner.png" width="92%" alt="TWIN: writes the game it plays. 93.3 on ARC-AGI-3">
 
 **Playing an unknown game by building its digital twin at test time.**
 
@@ -10,14 +8,14 @@ A coding agent writes an executable copy of an [ARC-AGI-3](https://three.arcpriz
 validates it for free against every observed transition, plans inside it,<br>
 and spends scored actions only on verified plans or deliberate probes.
 
-[![Paper](https://img.shields.io/badge/paper-citation-b31b1b.svg)](#paper-and-citation)
+[![Site](https://img.shields.io/badge/site-arc--agi--3--twin-3E7DE8.svg)](https://arc-agi-3-twin.vercel.app)
 [![Benchmark](https://img.shields.io/badge/benchmark-ARC--AGI--3-6d28d9.svg)](https://three.arcprize.org)
 [![Python](https://img.shields.io/badge/python-3.12-3776ab.svg)](pyproject.toml)
 [![License](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
 
 <br>
 
-<img src="paper/figures/fig_loop_v4.png" width="92%" alt="The TWIN loop">
+<img src=".github/figures/fig_loop_v4.png" width="92%" alt="The TWIN loop">
 
 <sub><b>The loop, drawn with real states from the game ft09.</b> Everything left of the scored
 boundary is free: writing the twin, replaying it over the whole log, diagnosing what blocks
@@ -29,11 +27,11 @@ time, halting the moment reality disagrees with the prediction.</sub>
 <table>
 <tr>
 <td width="50%" align="center">
-<img src="paper/figures/demo/ft09.gif" width="100%" alt="TWIN playing ft09"><br>
+<img src=".github/figures/demo/ft09.gif" width="100%" alt="TWIN playing ft09"><br>
 <sub><b>ft09 solved in 80 actions</b>, against a human baseline of 208</sub>
 </td>
 <td width="50%" align="center">
-<img src="paper/figures/demo/primitives_dc22.gif" width="100%" alt="Discovering primitives on dc22"><br>
+<img src=".github/figures/demo/primitives_dc22.gif" width="100%" alt="Discovering primitives on dc22"><br>
 <sub><b>dc22:</b> the agent discovering what its actions do</sub>
 </td>
 </tr>
@@ -101,7 +99,7 @@ One caveat on the comparison: only the Codex ablation shares TWIN's base model
 therefore the clean attribution, and it sits 32.2 points below TWIN.
 
 <p align="center">
-  <img src="paper/figures/fig_scoremap.png" width="88%" alt="Per-game scores">
+  <img src=".github/figures/fig_scoremap.png" width="88%" alt="Per-game scores">
 </p>
 
 Per-game scores, ordered by TWIN's score. TWIN alone clears bp35, lf52, and sk48, the
@@ -110,7 +108,7 @@ failures are sc25 and sp80, where a single deep level makes every goal hypothesi
 expensive to test.
 
 <p align="center">
-  <img src="paper/figures/fig_parity.png" width="88%" alt="Action efficiency against humans">
+  <img src=".github/figures/fig_parity.png" width="88%" alt="Action efficiency against humans">
 </p>
 
 On the 23 games it wins, TWIN uses 0.61x as many actions as the human reference, and
@@ -174,7 +172,7 @@ engine, and compare the two frames cell by cell. This grading uses ground truth 
 hoc only; no agent ever saw it during play.
 
 <p align="center">
-  <img src="paper/figures/fig_wm_heatmap.png" width="88%" alt="Where the twins disagree with the engine">
+  <img src=".github/figures/fig_wm_heatmap.png" width="88%" alt="Where the twins disagree with the engine">
 </p>
 
 One panel per game: a real frame in grey, with red marking the fraction of
@@ -184,7 +182,7 @@ at that cell. Errors are local, not global. In the median game, 517 of 4,096 cel
 bottom progress bar account for 90% of its total error.
 
 <p align="center">
-  <img src="paper/figures/fig_wm_accuracy.png" width="88%" alt="World-model accuracy per game">
+  <img src=".github/figures/fig_wm_accuracy.png" width="88%" alt="World-model accuracy per game">
 </p>
 
 Per game, open circles are the accuracy of the agent's precommitted predictions at
@@ -225,9 +223,9 @@ the rest. Fitting the model is the tractable half; inferring the goal is the fro
 
 <table>
 <tr>
-<td align="center" width="33%"><img src="paper/figures/demo/ar25.gif" width="100%"><br><sub><b>ar25</b> · 254 actions, human 748</sub></td>
-<td align="center" width="33%"><img src="paper/figures/demo/vc33.gif" width="100%"><br><sub><b>vc33</b> · 243 actions, human 447</sub></td>
-<td align="center" width="33%"><img src="paper/figures/demo/primitives_vc33.gif" width="100%"><br><sub><b>vc33</b> · probing what each action does</sub></td>
+<td align="center" width="33%"><img src=".github/figures/demo/ar25.gif" width="100%"><br><sub><b>ar25</b> · 254 actions, human 748</sub></td>
+<td align="center" width="33%"><img src=".github/figures/demo/vc33.gif" width="100%"><br><sub><b>vc33</b> · 243 actions, human 447</sub></td>
+<td align="center" width="33%"><img src=".github/figures/demo/primitives_vc33.gif" width="100%"><br><sub><b>vc33</b> · probing what each action does</sub></td>
 </tr>
 </table>
 
@@ -237,7 +235,7 @@ the rest. Fitting the model is the tractable half; inferring the goal is the fro
 
 
 <p align="center">
-  <img src="paper/figures/fig_actions.png" width="88%" alt="Every scored action">
+  <img src=".github/figures/fig_actions.png" width="88%" alt="Every scored action">
 </p>
 
 Every scored action of all 25 runs, one row per game, sorted by score. Blue is a
@@ -248,7 +246,7 @@ front-loaded: probes are 19.1% of first-level actions, falling to about 5% once 
 dynamics are learned. Amber reappears in deeper levels when new mechanics arrive.
 
 <p align="center">
-  <img src="paper/figures/fig_learning2.png" width="88%" alt="Online prediction accuracy">
+  <img src=".github/figures/fig_learning2.png" width="88%" alt="Online prediction accuracy">
 </p>
 
 Before each plan action the harness hashes the twin's predicted next frame and commits
@@ -261,7 +259,7 @@ repairs from the counterexample instead of compounding the error.
 ### Do the plans hold up in the real game?
 
 <p align="center">
-  <img src="paper/figures/fig_plan_recovery.png" width="88%" alt="Plan recovery">
+  <img src=".github/figures/fig_plan_recovery.png" width="88%" alt="Plan recovery">
 </p>
 
 Rerunning the original planner (breadth-first search, depth 8, 20,000 nodes) inside each
@@ -273,7 +271,7 @@ matches the agent's next moves 73% of the time. At probe states first-action agr
 drops to 33%, so the `MODEL` and `PROBE` labels are behaviorally real.
 
 <p align="center">
-  <img src="paper/figures/fig_plan_choice.png" width="88%" alt="Plan choice">
+  <img src=".github/figures/fig_plan_choice.png" width="88%" alt="Plan choice">
 </p>
 
 Endgame plans, generated in the final twin and then executed in the real engine:
@@ -289,7 +287,7 @@ three failures may come from state reconstruction rather than from the plans.
 ## Cost
 
 <p align="center">
-  <img src="paper/figures/fig_compute_pareto.png" width="88%" alt="Score versus tokens">
+  <img src=".github/figures/fig_compute_pareto.png" width="88%" alt="Score versus tokens">
 </p>
 
 | System | Score | Levels | Tokens | Scored actions | Tokens/action |
@@ -392,7 +390,6 @@ twin/            the harness: the method itself
   replay*.py       replay artifacts written after a run
 
 scripts/         campaign helpers (stall guard, fleet status)
-paper/figures/   every figure and animation in this README
 tests/           harness tests
 pyproject.toml, uv.lock, LICENSE
 ```
@@ -400,17 +397,6 @@ pyproject.toml, uv.lock, LICENSE
 The banked run corpus is not in this release: 1.8 GB of frames, transition logs, and
 transcripts that the paper's post-hoc measurements read. Fresh runs write the same
 artifacts under `runs/`.
-
-## Paper and citation
-
-```bibtex
-@inproceedings{skoutnev2026twin,
-  title  = {{TWIN}: Playing an Unknown Game by Building Its Digital Twin at Test Time},
-  author = {Skoutnev, Alexy and Longhitano, Gaston and Udell, Madeleine
-            and Ellis, Kevin and Drori, Iddo},
-  year   = {2026}
-}
-```
 
 External per-game numbers come from EWM (Rodionov, AGI 2026, arXiv:2605.05138), whose
 published appendix tables are the source of every external per-level number quoted
