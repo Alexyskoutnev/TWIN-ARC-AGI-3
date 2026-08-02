@@ -27,8 +27,8 @@ time, halting the moment reality disagrees with the prediction.</sub>
 <table>
 <tr>
 <td width="50%" align="center">
-<img src=".github/figures/demo/ft09.gif" width="100%" alt="TWIN playing ft09"><br>
-<sub><b>ft09 solved in 80 actions</b>, against a human baseline of 208</sub>
+<img src=".github/figures/demo/sp80.gif" width="100%" alt="TWIN playing sp80"><br>
+<sub><b>sp80</b> · five of six levels fall; the last goal resists</sub>
 </td>
 <td width="50%" align="center">
 <img src=".github/figures/demo/primitives_dc22.gif" width="100%" alt="Discovering primitives on dc22"><br>
@@ -86,17 +86,10 @@ boundary confirms the hypothesis; reaching the state without a boundary kills it
 
 ## Results
 
-All 25 public ARC-AGI-3 games, 183 levels, one run per game, no parameter search. The
-human reference clears every level and defines the 100.0 point of the scale.
-
-The score is the benchmark's own action-efficiency metric. For each cleared level the
-raw factor is `min(1.15, (human_actions / agent_actions)^2)`; uncleared levels score
-zero, levels are weighted by index, and the game score is capped by the weighted
-completion fraction.
-
-One caveat on the comparison: only the Codex ablation shares TWIN's base model
-(GPT-5.6 Sol). EWM runs GPT-5.5. The ablation is
-therefore the clean attribution, and it sits 32.2 points below TWIN.
+All 25 public games, 183 levels, one run per game, no parameter search. The score is
+the benchmark's action-efficiency metric: `min(1.15, (human/agent)^2)` per cleared
+level, index-weighted, capped by completion. Only the Codex ablation shares TWIN's
+base model, so it is the clean attribution: 32.2 points below.
 
 <p align="center">
   <img src=".github/figures/fig_scoremap.png" width="88%" alt="Per-game scores">
@@ -155,31 +148,18 @@ published human baselines.
 
 </details>
 
-**Contamination controls.** Web search is disabled, and an integrity audit scans each
-run's transcript and raw agent log for web-tool use or reads of deny-listed ground-truth
-sources. The harness encodes no game-specific rules. The public games were released in
-March 2026, after the base model's February 2026 training cutoff, so every rule in a
-twin is learned from interaction.
+**Contamination controls.** Web search is disabled; an integrity audit screens every
+transcript and agent log for deny-listed reads. The games postdate the base model's
+training cutoff, so every rule in a twin is learned inside the run.
 
 ---
 
 ## Does the world model actually learn the game?
 
-Replay validation is enforced by the harness, so it cannot distinguish a general model
-from a memorized one. The honest test runs after the fact: at states the run visited,
-apply an action the agent never took, step both the final `model.py` and the real
-engine, and compare the two frames cell by cell. This grading uses ground truth post
-hoc only; no agent ever saw it during play.
-
-<p align="center">
-  <img src=".github/figures/fig_wm_heatmap.png" width="88%" alt="Where the twins disagree with the engine">
-</p>
-
-One panel per game: a real frame in grey, with red marking the fraction of
-untaken-action branches where the twin's predicted next frame disagrees with the engine
-at that cell. Errors are local, not global. In the median game, 517 of 4,096 cells hold
-90% of the disagreement mass. cd82 misses 43.3% of its frames, yet 11 cells along its
-bottom progress bar account for 90% of its total error.
+Replay validation cannot distinguish a general model from a memorized one. The honest
+test runs post hoc: at visited states, apply actions the agent never took, and compare
+the final twin against the real engine cell by cell. No agent saw ground truth during
+play.
 
 <p align="center">
   <img src=".github/figures/fig_wm_accuracy.png" width="88%" alt="World-model accuracy per game">
@@ -197,23 +177,13 @@ never took, and they order the games.
 | the same, excluding order-sensitive sp80 | 19,583 | **68.6%** | 0.9954 |
 | level- or game-crossing probes | 98 | 12.2% | 0.9009 |
 
-**Excluding sp80, the final twins predict 68.6% of never-taken actions exactly.** The
-spread across games matters more than the mean. tu93's twin reaches 98.8% on moves it
-never made: the code recovered reusable rules. wa30's twin reaches 9.9%, because it
-consults a database keyed by observed history. That twin replays its own log almost
-perfectly and knows nearly nothing off it. Both runs score 100.0 on the benchmark,
-which is exactly why the off-log number is worth measuring.
-
-sp80 is excluded because its `model.py` keeps chronological call counters and must be
-stepped in replay order. The interleaved sweep breaks it, so its 11.8% measures
-statefulness, not model quality. Cell agreement stays above 0.99 even for weak twins,
-because most of a 64x64 frame is static background. Use the exact-frame rate for claims.
-
-Two numbers from the runs themselves bound the two halves of the objective. The twins
-predict 79% of first-seen state-action pairs exactly, which is evidence of reusable
-rules rather than replayed transitions. The agent's first committed goal hypothesis is
-correct, before any reward, on 87.2% of cleared levels (156 of 179), and search covers
-the rest. Fitting the model is the tractable half; inferring the goal is the frontier.
+**Excluding order-sensitive sp80, the final twins predict 68.6% of never-taken actions
+exactly.** The spread matters more than the mean: tu93's twin generalizes at 98.8%,
+wa30's lookup-table twin replays its own log and knows almost nothing off it (9.9%),
+and both score 100.0 — which is why the off-log number is worth measuring. The twins
+also predict 79% of first-seen pairs exactly, and the first goal hypothesis is right
+on 87.2% of cleared levels. Fitting the model is the tractable half; inferring the
+goal is the frontier.
 
 ---
 
@@ -238,49 +208,19 @@ the rest. Fitting the model is the tractable half; inferring the goal is the fro
   <img src=".github/figures/fig_actions.png" width="88%" alt="Every scored action">
 </p>
 
-Every scored action of all 25 runs, one row per game, sorted by score. Blue is a
-validated plan step whose prediction held, amber a deliberate probe, red a plan step
-whose failed prediction produced a counterexample. **Probes are 7.1% of scored actions;
-the other 92.9% execute plans already tested inside the twin.** Exploration is
-front-loaded: probes are 19.1% of first-level actions, falling to about 5% once the
-dynamics are learned. Amber reappears in deeper levels when new mechanics arrive.
+Every scored action of all 25 runs, one row per game. Blue executes a validated plan,
+amber is a deliberate probe, red is a mismatch that becomes a counterexample.
+**Probes are 7.1% of scored actions and front-loaded; the other 92.9% execute plans
+already tested inside the twin.**
 
 <p align="center">
   <img src=".github/figures/fig_learning2.png" width="88%" alt="Online prediction accuracy">
 </p>
 
-Before each plan action the harness hashes the twin's predicted next frame and commits
-it, then compares against the frame the game returns. Online accuracy is the share of
-exact matches over a sliding window of 25 actions, and the dotted horizontal line is the
-campaign mean. Per game the rate runs from 98% (lf52) down to 29% (lp85). Games at the
-bottom of that range still win, because the executor halts on the first mismatch and
-repairs from the counterexample instead of compounding the error.
-
-### Do the plans hold up in the real game?
-
-<p align="center">
-  <img src=".github/figures/fig_plan_recovery.png" width="88%" alt="Plan recovery">
-</p>
-
-Rerunning the original planner (breadth-first search, depth 8, 20,000 nodes) inside each
-final twin, from 690 replay-verified states, recovers the agent's behavior. When the
-level ends within the depth-8 horizon, BFS finds a plan on 84% of decided plan-following
-states; beyond the horizon it finds one on 10%, as it must. Where a plan exists, its
-first action matches the action the agent submitted 80% of the time, and the whole plan
-matches the agent's next moves 73% of the time. At probe states first-action agreement
-drops to 33%, so the `MODEL` and `PROBE` labels are behaviorally real.
-
-<p align="center">
-  <img src=".github/figures/fig_plan_choice.png" width="88%" alt="Plan choice">
-</p>
-
-Endgame plans, generated in the final twin and then executed in the real engine:
-**82 of 100 complete their level.** Where an engine-side search certifies the true
-shortest path, 78 of 80 chosen plans are exactly optimal, and the mean excess is 0.06
-actions. The 18 failures concentrate in wa30 (the lookup-table twin) and tn36, tracing
-back to model pathologies rather than to the planner. The tn36 cases carry a caveat:
-its copied engine states fail to register completion even on a faithful replay, so those
-three failures may come from state reconstruction rather than from the plans.
+The predicted next frame is committed before each plan action, then checked against
+the frame the game returns. Per game the rate runs from 98% (lf52) to 29% (lp85);
+low-accuracy games still win because the executor halts at the first mismatch and
+repairs from the counterexample.
 
 ---
 
@@ -299,17 +239,10 @@ three failures may come from state reconstruction rather than from the plans.
 The ablation row is recomputed from the banked artifacts, which gives 61.2 and 147
 levels; the results table above quotes the paper's frozen 61.1 and 148.
 
-TWIN's campaign cost 2.60B processed tokens over 91.4 hours of wall clock. Against EWM
-that is 7.7x fewer tokens for 29.5 more score points, and fewer tokens on 24 of 25
-games; EWM's published run reports $13,300 in API costs. Against its own ablation, TWIN
-spends 2.4x the tokens and 4.7x the tokens per scored action. That thinking buys 32
-score points while submitting roughly half the actions. Efficiency in scored actions is
-not efficiency in compute.
-
-The spend follows difficulty, not size. ka59 alone burns 24% of campaign tokens for
-under 10% of its actions, and per-game usage spans 5.1M to 625M. Cached-context reads
-are 98% of processed tokens, which is what makes long validate-plan-act loops
-affordable.
+2.60B processed tokens over 91.4 hours. Against EWM: 7.7x fewer tokens for 29.5 more
+points. Against its own ablation: 2.4x the tokens, half the scored actions, +32 points
+— action efficiency is bought with compute. Cached reads are 98% of tokens, and spend
+follows difficulty: ka59 alone burns 24% of the campaign.
 
 ---
 
@@ -374,33 +307,6 @@ profile that is preflighted before play.
 </details>
 
 ---
-
-## Repository layout
-
-```
-twin/            the harness: the method itself
-  cli.py           entry point: fetch-games, play, list
-  arc.py           ArcEnv, a gym-like wrapper over the benchmark games
-  core.py          Observation / Action / Policy, registry, dispatch
-  integrity.py     the leak audit that screens a run for ground-truth reads
-  twin/            the world-model contract, explore scoring, plan
-  cliagent/        the CLI-agent policy: brief, spawn, submit gate
-  agent/           API-policy prompts and the per-run workspace
-  policies.py      the non-agent baselines (explore, randomwalk)
-  replay*.py       replay artifacts written after a run
-
-scripts/         campaign helpers (stall guard, fleet status)
-tests/           harness tests
-pyproject.toml, uv.lock, LICENSE
-```
-
-The banked run corpus is not in this release: 1.8 GB of frames, transition logs, and
-transcripts that the paper's post-hoc measurements read. Fresh runs write the same
-artifacts under `runs/`.
-
-External per-game numbers come from EWM (Rodionov, AGI 2026, arXiv:2605.05138), whose
-published appendix tables are the source of every external per-level number quoted
-here.
 
 ---
 
