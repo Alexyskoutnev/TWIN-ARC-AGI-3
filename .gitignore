@@ -134,6 +134,7 @@ paper/sm.pdf
 # README demo animations
 !paper/figures/demo/
 !paper/figures/demo/*.gif
+!.github/figures/demo/*.gif
 
 # AI/agent working artifacts and internal notes (local only)
 CLAUDE.md

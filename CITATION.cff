@@ -1,0 +1,57 @@
+cff-version: 1.2.0
+message: "If you use TWIN, please cite the AAAI 2027 paper."
+title: "TWIN: Playing an Unknown Game with a Test-Time Digital Twin"
+type: software
+authors:
+  - family-names: Skoutnev
+    given-names: Alexy
+    affiliation: Yeshiva University
+  - family-names: Acharya
+    given-names: Kirill
+    affiliation: Stanford University
+  - family-names: Longhitano
+    given-names: Gaston
+    affiliation: University of Southern California
+  - family-names: Udell
+    given-names: Madeleine
+    affiliation: Stanford University
+  - family-names: Ellis
+    given-names: Kevin
+    affiliation: Cornell University
+  - family-names: Drori
+    given-names: Iddo
+    affiliation: Yeshiva University
+repository-code: "https://github.com/Alexyskoutnev/TWIN-ARC-AGI-3"
+url: "https://arc-agi-3-twin.vercel.app/"
+license: MIT
+keywords:
+  - ARC-AGI-3
+  - world model
+  - digital twin
+  - program synthesis
+  - coding agent
+preferred-citation:
+  type: conference-paper
+  title: "TWIN: Playing an Unknown Game with a Test-Time Digital Twin"
+  authors:
+    - family-names: Skoutnev
+      given-names: Alexy
+    - family-names: Acharya
+      given-names: Kirill
+    - family-names: Longhitano
+      given-names: Gaston
+    - family-names: Udell
+      given-names: Madeleine
+    - family-names: Ellis
+      given-names: Kevin
+    - family-names: Drori
+      given-names: Iddo
+  collection-title: "Proceedings of the AAAI Conference on Artificial Intelligence"
+  conference:
+    name: "AAAI Conference on Artificial Intelligence (AAAI 2027)"
+  year: 2027
+  url: "https://arxiv.org/abs/2608.14490"
+  identifiers:
+    - type: doi
+      value: "10.48550/arXiv.2608.14490"
+      description: "arXiv preprint"
