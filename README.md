@@ -7,11 +7,11 @@
 
 # TWIN: Playing an Unknown Game with a Test-Time Digital Twin
 
-**AAAI 2027 · Main Track**<br>
+**AAAI 2027**<br>
 Alexy Skoutnev<sup>4</sup> · Kirill Acharya<sup>1</sup> · Gaston Longhitano<sup>3</sup> · Madeleine Udell<sup>1</sup> · Kevin Ellis<sup>2</sup> · Iddo Drori<sup>4</sup><br>
 <sub><sup>1</sup>Stanford University · <sup>2</sup>Cornell University · <sup>3</sup>University of Southern California · <sup>4</sup>Yeshiva University</sub>
 
-[![AAAI 2027](https://img.shields.io/badge/AAAI%202027-Main%20Track-D4500F.svg)](#citation)
+[![AAAI 2027](https://img.shields.io/badge/AAAI-2027-D4500F.svg)](#citation)
 [![arXiv](https://img.shields.io/badge/arXiv-2608.14490-b31b1b.svg)](https://arxiv.org/abs/2608.14490)
 [![Site](https://img.shields.io/badge/site-arc--agi--3--twin-3E7DE8.svg)](https://arc-agi-3-twin.vercel.app)
 [![License](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
@@ -445,7 +445,7 @@ tests/               offline unit tests
 }
 ```
 
-Accepted at AAAI 2027 (main track). The preprint is [arXiv:2608.14490](https://arxiv.org/abs/2608.14490). GitHub's "Cite this repository" button reads [`CITATION.cff`](CITATION.cff).
+Accepted at AAAI 2027. The preprint is [arXiv:2608.14490](https://arxiv.org/abs/2608.14490). GitHub's "Cite this repository" button reads [`CITATION.cff`](CITATION.cff).
 
 ## License
 
